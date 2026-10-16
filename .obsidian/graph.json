@@ -97,6 +97,13 @@
         "a": 1,
         "rgb": 3066993
       }
+    },
+    {
+      "query": "path:\"16 AI\"",
+      "color": {
+        "a": 1,
+        "rgb": 15844367
+      }
     }
   ],
   "collapse-display": false,

@@ -419,7 +419,7 @@
    "type": "text",
    "text": "## Бонус\nдля full-stack и Web3-позиций",
    "x": 0,
-   "y": 3200,
+   "y": 3520,
    "width": 300,
    "height": 110
   },
@@ -428,7 +428,7 @@
    "type": "text",
    "text": "**[[00 Frontend|Frontend]]**\nбраузер, React, Next.js, Vue",
    "x": 390,
-   "y": 3200,
+   "y": 3520,
    "width": 290,
    "height": 110
   },
@@ -437,7 +437,7 @@
    "type": "text",
    "text": "**[[00 Web3|Web3]]**\nблокчейн, контракты, L2, dApp",
    "x": 710,
-   "y": 3200,
+   "y": 3520,
    "width": 290,
    "height": 110
   },
@@ -509,6 +509,56 @@
    "y": 2560,
    "width": 290,
    "height": 110
+  },
+  {
+   "id": "orm",
+   "type": "text",
+   "text": "**[[00 ORM и миграции|ORM и миграции]]**\nTypeORM и Prisma, миграции без простоя",
+   "x": 1030,
+   "y": 1280,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "k8s",
+   "type": "text",
+   "text": "**[[00 Kubernetes|Kubernetes]]**\nPod, Service, probes, HPA, serverless",
+   "x": 1670,
+   "y": 2880,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "s_ai",
+   "type": "text",
+   "text": "## 11. AI\nвстроить LLM в продукт",
+   "x": 0,
+   "y": 3200,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "ai_llm",
+   "type": "text",
+   "text": "**[[00 LLM в бэкенде|LLM в бэкенде]]**\nAPI, streaming, tool use, стоимость, безопасность",
+   "x": 390,
+   "y": 3200,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "ai_rag",
+   "type": "text",
+   "text": "**[[00 RAG и агенты|RAG и агенты]]**\nembeddings, pgvector, RAG, агенты, MCP",
+   "x": 710,
+   "y": 3200,
+   "width": 290,
+   "height": 110,
+   "color": "3"
   }
  ],
  "edges": [
@@ -799,7 +849,7 @@
   },
   {
    "id": "e41",
-   "fromNode": "s9",
+   "fromNode": "s_ai",
    "fromSide": "bottom",
    "toNode": "bonus",
    "toSide": "top",
@@ -870,6 +920,41 @@
    "toNode": "sd_tech",
    "toSide": "left",
    "toEnd": "none"
+  },
+  {
+   "id": "e_orm",
+   "fromNode": "r4_1",
+   "fromSide": "right",
+   "toNode": "orm",
+   "toSide": "left"
+  },
+  {
+   "id": "e_k8s",
+   "fromNode": "observ",
+   "fromSide": "right",
+   "toNode": "k8s",
+   "toSide": "left"
+  },
+  {
+   "id": "e_s_ai",
+   "fromNode": "s9",
+   "fromSide": "bottom",
+   "toNode": "s_ai",
+   "toSide": "top"
+  },
+  {
+   "id": "e_ai_llm",
+   "fromNode": "s_ai",
+   "fromSide": "right",
+   "toNode": "ai_llm",
+   "toSide": "left"
+  },
+  {
+   "id": "e_ai_rag",
+   "fromNode": "ai_llm",
+   "fromSide": "right",
+   "toNode": "ai_rag",
+   "toSide": "left"
   }
  ]
 }

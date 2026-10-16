@@ -12,6 +12,7 @@
 | 3 | [[00 AWS\|AWS]] | IAM и STS, EC2, VPC, S3 и RDS, деплой, CDK, Cognito | `devops/aws` |
 | 4 | [[00 Nginx\|Nginx]] | reverse proxy для Node, location, upstream, TLS, WebSocket, 502 и 504 | `devops/nginx` |
 | 5 | [[00 Observability\|Observability]] | логи, метрики, трейсинг, перцентили, SLO, алерты, разбор инцидента | `devops/observability` |
+| 6 | [[00 Kubernetes\|Kubernetes]] | Pod и Deployment, Service и Ingress, probes, ресурсы и HPA, serverless, service mesh | `devops/k8s` |
 
 ## Самое важное, если времени нет
 Из темы 1 — merge vs rebase и reset vs revert. Из темы 2 — слои Dockerfile, multi-stage и стратегии деплоя. Из темы 3 — IAM-роли.
