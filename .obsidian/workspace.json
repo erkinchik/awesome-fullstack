@@ -1,128 +1,27 @@
 {
   "main": {
-    "id": "fc06c3ad621d3638",
+    "id": "5324373015726ba8",
     "type": "split",
     "children": [
       {
-        "id": "6ef0277383fcd8f2",
-        "type": "split",
+        "id": "4509724f8bf84da7",
+        "type": "tabs",
         "children": [
           {
-            "id": "bd508f08982bc78e",
-            "type": "tabs",
-            "dimension": 58.15085158150851,
-            "children": [
-              {
-                "id": "72cdbee8d60d631e",
-                "type": "leaf",
-                "state": {
-                  "type": "markdown",
-                  "state": {
-                    "file": "backend/architecture.md",
-                    "mode": "source",
-                    "source": false
-                  },
-                  "icon": "lucide-file",
-                  "title": "architecture"
-                }
+            "id": "e7a7b303c61786dc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00 Прогресс.md",
+                "mode": "preview",
+                "source": false
               },
-              {
-                "id": "e734cb85f79da616",
-                "type": "leaf",
-                "state": {
-                  "type": "markdown",
-                  "state": {
-                    "file": "README.md",
-                    "mode": "source",
-                    "source": false
-                  },
-                  "icon": "lucide-file",
-                  "title": "README"
-                }
-              },
-              {
-                "id": "d3fe95f8c7b4e34f",
-                "type": "leaf",
-                "state": {
-                  "type": "webviewer",
-                  "state": {
-                    "url": "https://github.com/tikhomirowww/microservices-course/commit/ce8202b0",
-                    "title": "feat: saga orchestration · tikhomirowww/microservices-course@ce8202b · GitHub",
-                    "mode": "webview"
-                  },
-                  "icon": "globe-2",
-                  "title": "feat: saga orchestration · tikhomirowww/microservices-course@ce8202b · GitHub"
-                }
-              },
-              {
-                "id": "298a0e8ffe762a76",
-                "type": "leaf",
-                "state": {
-                  "type": "webviewer",
-                  "state": {
-                    "url": "https://github.com/tikhomirowww/microservices-course/blob/main/.gitignore",
-                    "title": "microservices-course/.gitignore at main · tikhomirowww/microservices-course · GitHub",
-                    "mode": "webview"
-                  },
-                  "icon": "globe-2",
-                  "title": "microservices-course/.gitignore at main · tikhomirowww/microservices-course · GitHub"
-                }
-              }
-            ],
-            "currentTab": 1
-          },
-          {
-            "id": "b62d59b7e2eb366a",
-            "type": "tabs",
-            "dimension": 41.84914841849148,
-            "children": [
-              {
-                "id": "9364759c4f4ba004",
-                "type": "leaf",
-                "pinned": true,
-                "state": {
-                  "type": "terminal:terminal",
-                  "state": {
-                    "terminal:terminal": {
-                      "cwd": "/Users/iliatikhomirov/Documents/Knowledge base",
-                      "focus": false,
-                      "profile": {
-                        "args": [
-                          "--login",
-                          "-l"
-                        ],
-                        "executable": "/bin/zsh",
-                        "followTheme": true,
-                        "name": "zsh",
-                        "platforms": {
-                          "darwin": true
-                        },
-                        "pythonExecutable": "/opt/homebrew/bin/python3",
-                        "restoreHistory": false,
-                        "rightClickAction": "copyPaste",
-                        "successExitCodes": [
-                          "0",
-                          "SIGINT",
-                          "SIGTERM"
-                        ],
-                        "terminalOptions": {
-                          "documentOverride": null
-                        },
-                        "type": "integrated",
-                        "useWin32Conhost": true
-                      },
-                      "serial": null
-                    }
-                  },
-                  "pinned": true,
-                  "icon": "terminal",
-                  "title": "Terminal: zsh"
-                }
-              }
-            ]
+              "icon": "lucide-file",
+              "title": "00 Прогресс"
+            }
           }
-        ],
-        "direction": "horizontal"
+        ]
       }
     ],
     "direction": "vertical"
@@ -142,10 +41,12 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
-              "title": "Файловый менеджер"
+              "title": "Files"
             }
           },
           {
@@ -195,7 +96,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "backend/README.md",
+                "file": "CS/README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -251,8 +152,33 @@
               "icon": "lucide-list",
               "title": "Структура Добро пожаловать"
             }
+          },
+          {
+            "id": "b8716d6e77d40990",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
+          },
+          {
+            "id": "8dd7510fd54dcb8c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -261,56 +187,59 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:Создать новую базу": false,
-      "switcher:Меню быстрого перехода": false,
-      "graph:Граф": false,
-      "canvas:Создать новый холст": false,
-      "daily-notes:Сегодняшняя заметка": false,
-      "templates:Вставить шаблон": false,
-      "command-palette:Открыть палитру команд": false,
-      "obsidian-excalidraw-plugin:Создать новый чертеж": false,
+      "homepage:Open homepage": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "obsidian-spaced-repetition:Review flashcards": false,
+      "obsidian-excalidraw-plugin:New drawing": false,
       "terminal:Open terminal": false
     }
   },
-  "active": "9364759c4f4ba004",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "README.md",
-    "backend/architecture.md",
-    "DSA/algorithms.md",
-    "frontend/Frontend Table of Contents.md",
-    "frontend/interview-architecture.md",
-    "frontend/interview-browser-web.md",
-    "frontend/interview-general.md",
-    "frontend/interview-html-css.md",
-    "frontend/interview-javascript.md",
-    "frontend/interview-nextjs.md",
-    "frontend/interview-react.md",
-    "frontend/interview-README.md",
-    "frontend/interview-testing-quality.md",
-    "frontend/interview-typescript.md",
-    "frontend/interview-vue.md",
-    "frontend/interview-web-protocols.md",
-    "frontend/Browser Rendering.md",
-    "DSA/real-interview.md",
-    "backend/typescript.md",
-    "backend/testing.md",
-    "DevOps/DevOps Table of Contents.md",
-    "frontend/Tooling/Webpack.md",
-    "frontend/Caching/Service Worker Cache.md",
-    "frontend/Caching/HTTP Cache.md",
-    "frontend/Caching/Caching in the Browser.md",
-    "frontend/Caching/Caching Strategies.md",
-    "frontend/Tooling",
-    "frontend/JavaScript Runtime",
-    "frontend/Caching",
-    "frontend/Browser Request Lifecycle",
-    "frontend",
-    "DSA",
-    "backend/interview",
-    "general",
-    "backend",
-    "DevOps/AWS",
-    "ChatGPT Image Feb 12, 2026, 02_23_38 PM.png",
-    "Без названия.canvas"
+    "15 Testing/Тестирование/01 Пирамида и трофей тестирования.md",
+    "15 Testing/Тестирование/00 Тестирование.md",
+    "00 Прогресс.md",
+    "07 Архитектура/Надёжность и консистентность/06 Списание денег без гонок.md",
+    "07 Архитектура/Надёжность и консистентность/00 Надёжность и консистентность.md",
+    "00 Роадмап бэкенда.canvas",
+    "00 Как пользоваться базой.md",
+    "09 CS/Операционные системы/00 Операционные системы.md",
+    "09 CS/Теория вычислений/00 Теория вычислений.md",
+    "12 DevOps/CI-CD и Docker/01 CI Continuous Delivery и Deployment.md",
+    "05 Базы данных/PostgreSQL/01 Транзакции и ACID.md",
+    "05 Базы данных/MongoDB/01 Что такое MongoDB.md",
+    "00 Старт.md",
+    "14 Security/Безопасность бэкенда/00 Безопасность бэкенда.md",
+    "08 System Design/Разборы задач/05 Разбор Uber.md",
+    "08 System Design/Разборы задач/12 Разбор планировщика задач.md",
+    "08 System Design/Разборы задач/10 Разбор Top-K и агрегатора кликов.md",
+    "08 System Design/Разборы задач/04 Разбор Dropbox.md",
+    "08 System Design/00 System Design.md",
+    "08 System Design/Паттерны System Design/08 Поиск рядом geohash и quadtree.md",
+    "08 System Design/Паттерны System Design/00 Паттерны System Design.md",
+    "08 System Design/Основы System Design/10 Проектирование URL shortener.md",
+    "08 System Design/Основы System Design/00 Основы System Design.md",
+    "08 System Design/Ключевые технологии/05 ZooKeeper и etcd.md",
+    "08 System Design/Ключевые технологии/04 Temporal и workflow engines.md",
+    "08 System Design/Ключевые технологии/03 DynamoDB.md",
+    "08 System Design/Ключевые технологии/02 Cassandra и wide-column базы.md",
+    "06 Очереди/Kafka",
+    "12 DevOps/Nginx",
+    "07 Архитектура/Real-time и WebSockets",
+    "12 DevOps/Observability",
+    "Без названия.canvas",
+    "10 Frontend/Next.js",
+    "10 Frontend/HTML и CSS",
+    "10 Frontend/React",
+    "10 Frontend/Браузер",
+    "10 Frontend/Архитектура фронтенда",
+    "10 Frontend/Vue",
+    "ChatGPT Image Feb 12, 2026, 02_23_38 PM.png"
   ]
 }

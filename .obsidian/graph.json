@@ -1,22 +1,114 @@
 {
   "collapse-filter": true,
-  "search": "",
+  "search": "tag:#карта-бэкенда",
   "showTags": false,
   "showAttachments": false,
-  "hideUnresolved": false,
+  "hideUnresolved": true,
   "showOrphans": true,
-  "collapse-color-groups": true,
-  "colorGroups": [],
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"01 JavaScript\"",
+      "color": {
+        "a": 1,
+        "rgb": 16244510
+      }
+    },
+    {
+      "query": "path:\"02 TypeScript\"",
+      "color": {
+        "a": 1,
+        "rgb": 16244510
+      }
+    },
+    {
+      "query": "path:\"03 Node.js\"",
+      "color": {
+        "a": 1,
+        "rgb": 6856803
+      }
+    },
+    {
+      "query": "path:\"04 NestJS\"",
+      "color": {
+        "a": 1,
+        "rgb": 6856803
+      }
+    },
+    {
+      "query": "path:\"05 Базы данных\"",
+      "color": {
+        "a": 1,
+        "rgb": 4886745
+      }
+    },
+    {
+      "query": "path:\"06 Очереди\"",
+      "color": {
+        "a": 1,
+        "rgb": 16747520
+      }
+    },
+    {
+      "query": "path:\"07 Архитектура\"",
+      "color": {
+        "a": 1,
+        "rgb": 10181046
+      }
+    },
+    {
+      "query": "path:\"08 System Design\"",
+      "color": {
+        "a": 1,
+        "rgb": 15158332
+      }
+    },
+    {
+      "query": "path:\"09 CS\"",
+      "color": {
+        "a": 1,
+        "rgb": 1752220
+      }
+    },
+    {
+      "query": "path:\"12 DevOps\"",
+      "color": {
+        "a": 1,
+        "rgb": 9807270
+      }
+    },
+    {
+      "query": "path:\"13 Алгоритмы\"",
+      "color": {
+        "a": 1,
+        "rgb": 15277667
+      }
+    },
+    {
+      "query": "path:\"14 Security\"",
+      "color": {
+        "a": 1,
+        "rgb": 9109504
+      }
+    },
+    {
+      "query": "path:\"15 Testing\"",
+      "color": {
+        "a": 1,
+        "rgb": 3066993
+      }
+    }
+  ],
   "collapse-display": false,
   "showArrow": true,
-  "textFadeMultiplier": 0.3,
-  "nodeSizeMultiplier": 2.02639756944444,
-  "lineSizeMultiplier": 2.29330295138889,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.6,
+  "lineSizeMultiplier": 1,
   "collapse-forces": true,
-  "centerStrength": 0.554991319444445,
-  "repelStrength": 10,
+  "centerStrength": 0.4,
+  "repelStrength": 14,
   "linkStrength": 1,
-  "linkDistance": 485,
-  "scale": 0.46349909673032214,
+  "linkDistance": 220,
+  "scale": 1.0264271858874396,
   "close": true
 }
