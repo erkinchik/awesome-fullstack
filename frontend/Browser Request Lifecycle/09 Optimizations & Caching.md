@@ -1,0 +1,6 @@
+- HTTP caching (ETag, Cache-Control)
+- Compression (gzip, brotli)
+- CDN usage
+- Lazy loading
+- Code splitting
+- Service workers

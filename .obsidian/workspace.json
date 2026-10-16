@@ -1,0 +1,316 @@
+{
+  "main": {
+    "id": "fc06c3ad621d3638",
+    "type": "split",
+    "children": [
+      {
+        "id": "6ef0277383fcd8f2",
+        "type": "split",
+        "children": [
+          {
+            "id": "bd508f08982bc78e",
+            "type": "tabs",
+            "dimension": 58.15085158150851,
+            "children": [
+              {
+                "id": "72cdbee8d60d631e",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "backend/architecture.md",
+                    "mode": "source",
+                    "source": false
+                  },
+                  "icon": "lucide-file",
+                  "title": "architecture"
+                }
+              },
+              {
+                "id": "e734cb85f79da616",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "README.md",
+                    "mode": "source",
+                    "source": false
+                  },
+                  "icon": "lucide-file",
+                  "title": "README"
+                }
+              },
+              {
+                "id": "d3fe95f8c7b4e34f",
+                "type": "leaf",
+                "state": {
+                  "type": "webviewer",
+                  "state": {
+                    "url": "https://github.com/tikhomirowww/microservices-course/commit/ce8202b0",
+                    "title": "feat: saga orchestration · tikhomirowww/microservices-course@ce8202b · GitHub",
+                    "mode": "webview"
+                  },
+                  "icon": "globe-2",
+                  "title": "feat: saga orchestration · tikhomirowww/microservices-course@ce8202b · GitHub"
+                }
+              },
+              {
+                "id": "298a0e8ffe762a76",
+                "type": "leaf",
+                "state": {
+                  "type": "webviewer",
+                  "state": {
+                    "url": "https://github.com/tikhomirowww/microservices-course/blob/main/.gitignore",
+                    "title": "microservices-course/.gitignore at main · tikhomirowww/microservices-course · GitHub",
+                    "mode": "webview"
+                  },
+                  "icon": "globe-2",
+                  "title": "microservices-course/.gitignore at main · tikhomirowww/microservices-course · GitHub"
+                }
+              }
+            ],
+            "currentTab": 1
+          },
+          {
+            "id": "b62d59b7e2eb366a",
+            "type": "tabs",
+            "dimension": 41.84914841849148,
+            "children": [
+              {
+                "id": "9364759c4f4ba004",
+                "type": "leaf",
+                "pinned": true,
+                "state": {
+                  "type": "terminal:terminal",
+                  "state": {
+                    "terminal:terminal": {
+                      "cwd": "/Users/iliatikhomirov/Documents/Knowledge base",
+                      "focus": false,
+                      "profile": {
+                        "args": [
+                          "--login",
+                          "-l"
+                        ],
+                        "executable": "/bin/zsh",
+                        "followTheme": true,
+                        "name": "zsh",
+                        "platforms": {
+                          "darwin": true
+                        },
+                        "pythonExecutable": "/opt/homebrew/bin/python3",
+                        "restoreHistory": false,
+                        "rightClickAction": "copyPaste",
+                        "successExitCodes": [
+                          "0",
+                          "SIGINT",
+                          "SIGTERM"
+                        ],
+                        "terminalOptions": {
+                          "documentOverride": null
+                        },
+                        "type": "integrated",
+                        "useWin32Conhost": true
+                      },
+                      "serial": null
+                    }
+                  },
+                  "pinned": true,
+                  "icon": "terminal",
+                  "title": "Terminal: zsh"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "horizontal"
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "02b8553154a6e050",
+    "type": "split",
+    "children": [
+      {
+        "id": "a8060e71026ffd58",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "69ceb32b2ab848a6",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "b4815ca4930fd7b7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "f9e9bd4e07a71fa6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "7afb7a4eb84bad6a",
+    "type": "split",
+    "children": [
+      {
+        "id": "a6c33837e106537a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "49341df4dd1ebbf6",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "backend/README.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки для README"
+            }
+          },
+          {
+            "id": "5242c72726269813",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Добро пожаловать.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки из Добро пожаловать"
+            }
+          },
+          {
+            "id": "a069eb2114d36229",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "74fef0044040d792",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Добро пожаловать.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура Добро пожаловать"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "bases:Создать новую базу": false,
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "obsidian-excalidraw-plugin:Создать новый чертеж": false,
+      "terminal:Open terminal": false
+    }
+  },
+  "active": "9364759c4f4ba004",
+  "lastOpenFiles": [
+    "README.md",
+    "backend/architecture.md",
+    "DSA/algorithms.md",
+    "frontend/Frontend Table of Contents.md",
+    "frontend/interview-architecture.md",
+    "frontend/interview-browser-web.md",
+    "frontend/interview-general.md",
+    "frontend/interview-html-css.md",
+    "frontend/interview-javascript.md",
+    "frontend/interview-nextjs.md",
+    "frontend/interview-react.md",
+    "frontend/interview-README.md",
+    "frontend/interview-testing-quality.md",
+    "frontend/interview-typescript.md",
+    "frontend/interview-vue.md",
+    "frontend/interview-web-protocols.md",
+    "frontend/Browser Rendering.md",
+    "DSA/real-interview.md",
+    "backend/typescript.md",
+    "backend/testing.md",
+    "DevOps/DevOps Table of Contents.md",
+    "frontend/Tooling/Webpack.md",
+    "frontend/Caching/Service Worker Cache.md",
+    "frontend/Caching/HTTP Cache.md",
+    "frontend/Caching/Caching in the Browser.md",
+    "frontend/Caching/Caching Strategies.md",
+    "frontend/Tooling",
+    "frontend/JavaScript Runtime",
+    "frontend/Caching",
+    "frontend/Browser Request Lifecycle",
+    "frontend",
+    "DSA",
+    "backend/interview",
+    "general",
+    "backend",
+    "DevOps/AWS",
+    "ChatGPT Image Feb 12, 2026, 02_23_38 PM.png",
+    "Без названия.canvas"
+  ]
+}
