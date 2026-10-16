@@ -1,0 +1,875 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "text": "# 🎯 Роадмап бэкенда\nСверху вниз, этап за этапом. Каждый блок — ссылка на тему: открой, пройди страницы, проверь себя карточками.\n\n📊 Сколько уже прошёл — [[00 Прогресс|Прогресс]]. Пройденную тему можно покрасить в зелёный: клик по блоку → палитра.",
+   "x": -170,
+   "y": -480,
+   "width": 640,
+   "height": 250,
+   "color": "6"
+  },
+  {
+   "id": "legend",
+   "type": "text",
+   "text": "🟨 **основная тема** — нужна на любом бэкенд-собесе\n🟥 **приоритет** — твои пробелы с собесов и практика System Design\n⬜ **по желанию** — углубление, если есть время",
+   "x": -170,
+   "y": -200,
+   "width": 640,
+   "height": 150
+  },
+  {
+   "id": "s0",
+   "type": "text",
+   "text": "## 1. Фундамент\nкак устроены сеть и компьютер",
+   "x": 0,
+   "y": 0,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r0_0",
+   "type": "text",
+   "text": "**[[00 Сети|Сети]]**\nTCP/IP, handshake, TCP vs UDP, HTTP/3",
+   "x": 390,
+   "y": 0,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r0_1",
+   "type": "text",
+   "text": "**[[00 Операционные системы|Операционные системы]]**\nпроцесс и поток, память, deadlock",
+   "x": 710,
+   "y": 0,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r0_2",
+   "type": "text",
+   "text": "**[[00 Представление данных|Представление данных]]**\nfloat, UTF-8, переполнение",
+   "x": 1030,
+   "y": 0,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "o0_0",
+   "type": "text",
+   "text": "**[[00 Архитектура компьютера|Архитектура компьютера]]**\nCPU, кэш, стек и куча",
+   "x": -380,
+   "y": 0,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "o0_1",
+   "type": "text",
+   "text": "**[[00 Как выполняется код|Как выполняется код]]**\nJIT в V8, сборка мусора",
+   "x": -700,
+   "y": 0,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "text": "## 2. Язык\nJavaScript и TypeScript",
+   "x": 0,
+   "y": 320,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r1_0",
+   "type": "text",
+   "text": "**[[00 Ядро JavaScript|Ядро JavaScript]]**\nтипы, замыкания, this, прототипы",
+   "x": 390,
+   "y": 320,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r1_1",
+   "type": "text",
+   "text": "**[[00 Асинхронный JavaScript|Асинхронный JavaScript]]**\nevent loop, промисы, async/await",
+   "x": 710,
+   "y": 320,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r1_2",
+   "type": "text",
+   "text": "**[[00 TypeScript|TypeScript]]**\ngenerics, narrowing, utility types",
+   "x": 1030,
+   "y": 320,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "text": "## 3. Платформа\nрантайм и фреймворк",
+   "x": 0,
+   "y": 640,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r2_0",
+   "type": "text",
+   "text": "**[[00 Node.js|Node.js]]**\nevent loop, streams, worker threads",
+   "x": 390,
+   "y": 640,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r2_1",
+   "type": "text",
+   "text": "**[[00 NestJS|NestJS]]**\nDI, lifecycle, guards, pipes",
+   "x": 710,
+   "y": 640,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "text": "## 4. Инструменты\nто, без чего не пройти live-coding",
+   "x": 0,
+   "y": 960,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r3_0",
+   "type": "text",
+   "text": "**[[00 Git|Git]]**\nmerge и rebase, reset и revert",
+   "x": 390,
+   "y": 960,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r3_1",
+   "type": "text",
+   "text": "**[[00 Структуры данных|Структуры данных]]**\nBig O, хеш-таблица, деревья",
+   "x": 710,
+   "y": 960,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r3_2",
+   "type": "text",
+   "text": "**[[00 Алгоритмы и паттерны задач|Паттерны задач]]**\ntwo pointers, sliding window, BFS/DFS",
+   "x": 1030,
+   "y": 960,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "o3_0",
+   "type": "text",
+   "text": "**[[00 Теория вычислений|Теория вычислений]]**\nP и NP, автоматы",
+   "x": -380,
+   "y": 960,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "s4",
+   "type": "text",
+   "text": "## 5. Базы данных\nхранить данные и не терять их",
+   "x": 0,
+   "y": 1280,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r4_0",
+   "type": "text",
+   "text": "**[[00 PostgreSQL|SQL и PostgreSQL]]**\nтранзакции, isolation, FOR UPDATE, индексы",
+   "x": 390,
+   "y": 1280,
+   "width": 290,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "r4_1",
+   "type": "text",
+   "text": "**[[00 Redis|Redis]]**\nкэш, TTL, распределённый lock",
+   "x": 710,
+   "y": 1280,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "o4_0",
+   "type": "text",
+   "text": "**[[00 MongoDB|MongoDB]]**\nдокументы, индексы, шардинг",
+   "x": -380,
+   "y": 1280,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "s5",
+   "type": "text",
+   "text": "## 6. API и безопасность\nотдать данные наружу безопасно",
+   "x": 0,
+   "y": 1600,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r5_0",
+   "type": "text",
+   "text": "**[[00 API|API]]**\nREST, HTTP-методы, коды, gRPC",
+   "x": 390,
+   "y": 1600,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r5_1",
+   "type": "text",
+   "text": "**[[00 Безопасность бэкенда|Безопасность]]**\nJWT, OAuth, OWASP, инъекции",
+   "x": 710,
+   "y": 1600,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r5_2",
+   "type": "text",
+   "text": "**[[00 Тестирование|Тестирование]]**\nunit, integration, моки, e2e",
+   "x": 1030,
+   "y": 1600,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "o5_0",
+   "type": "text",
+   "text": "**[[00 Браузер|Браузер]]**\nпуть от URL до ответа, DNS, HTTP-кэш",
+   "x": -1020,
+   "y": 0,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "s6",
+   "type": "text",
+   "text": "## 7. Архитектура кода\nкод, который легко менять и сложно сломать",
+   "x": 0,
+   "y": 1920,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r6_0",
+   "type": "text",
+   "text": "**[[00 Принципы и паттерны кода|Принципы и паттерны]]**\nSOLID, DI, Repository",
+   "x": 390,
+   "y": 1920,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r6_1",
+   "type": "text",
+   "text": "**[[00 Конкурентность|Конкурентность]]**\nrace condition, mutex",
+   "x": 710,
+   "y": 1920,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r6_2",
+   "type": "text",
+   "text": "**[[00 Надёжность и консистентность|Надёжность]]**\nidempotency, outbox, saga, ledger",
+   "x": 1030,
+   "y": 1920,
+   "width": 290,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "s7",
+   "type": "text",
+   "text": "## 8. Распределённые системы\nкогда сервисов и серверов много",
+   "x": 0,
+   "y": 2240,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r7_0",
+   "type": "text",
+   "text": "**[[00 RabbitMQ|RabbitMQ]]**\nexchange, ack, DLX, vs Kafka",
+   "x": 390,
+   "y": 2240,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r7_1",
+   "type": "text",
+   "text": "**[[00 Распределённые системы|Распределённые системы]]**\nCAP, репликация, консенсус",
+   "x": 710,
+   "y": 2240,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r7_2",
+   "type": "text",
+   "text": "**[[00 Микросервисы|Микросервисы]]**\nDDD, API Gateway, CQRS",
+   "x": 1030,
+   "y": 2240,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "s8",
+   "type": "text",
+   "text": "## 9. System Design\nсобрать всё в одну схему",
+   "x": 0,
+   "y": 2560,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r8_0",
+   "type": "text",
+   "text": "**[[00 Основы System Design|Основы System Design]]**\nфреймворк ответа, числа, масштабирование, кэш",
+   "x": 390,
+   "y": 2560,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "s9",
+   "type": "text",
+   "text": "## 10. Production\nдовезти код до пользователей",
+   "x": 0,
+   "y": 2880,
+   "width": 300,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r9_0",
+   "type": "text",
+   "text": "**[[00 CI-CD и Docker|CI/CD и Docker]]**\nобразы, multi-stage, деплой",
+   "x": 390,
+   "y": 2880,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "r9_1",
+   "type": "text",
+   "text": "**[[00 AWS|AWS]]**\nIAM, EC2, VPC, S3, CDK",
+   "x": 710,
+   "y": 2880,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "bonus",
+   "type": "text",
+   "text": "## Бонус\nдля full-stack и Web3-позиций",
+   "x": 0,
+   "y": 3200,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "b0",
+   "type": "text",
+   "text": "**[[00 Frontend|Frontend]]**\nбраузер, React, Next.js, Vue",
+   "x": 390,
+   "y": 3200,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "b1",
+   "type": "text",
+   "text": "**[[00 Web3|Web3]]**\nблокчейн, контракты, L2, dApp",
+   "x": 710,
+   "y": 3200,
+   "width": 290,
+   "height": 110
+  },
+  {
+   "id": "kafka",
+   "type": "text",
+   "text": "**[[00 Kafka|Kafka]]**\nпартиции, consumer groups, offset, exactly-once",
+   "x": 1350,
+   "y": 2240,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "nginx",
+   "type": "text",
+   "text": "**[[00 Nginx|Nginx]]**\nreverse proxy, upstream, TLS, 502 и 504",
+   "x": 1030,
+   "y": 2880,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "observ",
+   "type": "text",
+   "text": "**[[00 Observability|Observability]]**\nлоги, метрики, трейсинг, SLO",
+   "x": 1350,
+   "y": 2880,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "ws",
+   "type": "text",
+   "text": "**[[00 Real-time и WebSockets|Real-time и WebSockets]]**\npolling, SSE, WebSocket, Socket.IO",
+   "x": 1350,
+   "y": 1600,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "sd_pat",
+   "type": "text",
+   "text": "**[[00 Паттерны System Design|Паттерны]]**\ncontention, чтение и запись, файлы, real-time",
+   "x": 710,
+   "y": 2560,
+   "width": 290,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "sd_cases",
+   "type": "text",
+   "text": "**[[00 Разборы задач|Разборы задач]]**\n12 задач: News Feed, Ticketmaster, Uber…",
+   "x": 1030,
+   "y": 2560,
+   "width": 290,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "sd_tech",
+   "type": "text",
+   "text": "**[[00 Ключевые технологии|Ключевые технологии]]**\nElasticsearch, Cassandra, Temporal, Flink",
+   "x": 1350,
+   "y": 2560,
+   "width": 290,
+   "height": 110
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "legend",
+   "fromSide": "bottom",
+   "toNode": "s0",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "s0",
+   "fromSide": "right",
+   "toNode": "r0_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "r0_0",
+   "fromSide": "right",
+   "toNode": "r0_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e4",
+   "fromNode": "r0_1",
+   "fromSide": "right",
+   "toNode": "r0_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e5",
+   "fromNode": "s0",
+   "fromSide": "left",
+   "toNode": "o0_0",
+   "toSide": "right",
+   "toEnd": "none"
+  },
+  {
+   "id": "e6",
+   "fromNode": "o0_0",
+   "fromSide": "left",
+   "toNode": "o0_1",
+   "toSide": "right",
+   "toEnd": "none"
+  },
+  {
+   "id": "e7",
+   "fromNode": "s0",
+   "fromSide": "bottom",
+   "toNode": "s1",
+   "toSide": "top"
+  },
+  {
+   "id": "e8",
+   "fromNode": "s1",
+   "fromSide": "right",
+   "toNode": "r1_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e9",
+   "fromNode": "r1_0",
+   "fromSide": "right",
+   "toNode": "r1_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e10",
+   "fromNode": "r1_1",
+   "fromSide": "right",
+   "toNode": "r1_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e11",
+   "fromNode": "s1",
+   "fromSide": "bottom",
+   "toNode": "s2",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "fromNode": "s2",
+   "fromSide": "right",
+   "toNode": "r2_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e13",
+   "fromNode": "r2_0",
+   "fromSide": "right",
+   "toNode": "r2_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e14",
+   "fromNode": "s2",
+   "fromSide": "bottom",
+   "toNode": "s3",
+   "toSide": "top"
+  },
+  {
+   "id": "e15",
+   "fromNode": "s3",
+   "fromSide": "right",
+   "toNode": "r3_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e16",
+   "fromNode": "r3_0",
+   "fromSide": "right",
+   "toNode": "r3_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e17",
+   "fromNode": "r3_1",
+   "fromSide": "right",
+   "toNode": "r3_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e18",
+   "fromNode": "s3",
+   "fromSide": "left",
+   "toNode": "o3_0",
+   "toSide": "right",
+   "toEnd": "none"
+  },
+  {
+   "id": "e19",
+   "fromNode": "s3",
+   "fromSide": "bottom",
+   "toNode": "s4",
+   "toSide": "top"
+  },
+  {
+   "id": "e20",
+   "fromNode": "s4",
+   "fromSide": "right",
+   "toNode": "r4_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e21",
+   "fromNode": "r4_0",
+   "fromSide": "right",
+   "toNode": "r4_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e22",
+   "fromNode": "s4",
+   "fromSide": "left",
+   "toNode": "o4_0",
+   "toSide": "right",
+   "toEnd": "none"
+  },
+  {
+   "id": "e23",
+   "fromNode": "s4",
+   "fromSide": "bottom",
+   "toNode": "s5",
+   "toSide": "top"
+  },
+  {
+   "id": "e24",
+   "fromNode": "s5",
+   "fromSide": "right",
+   "toNode": "r5_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e25",
+   "fromNode": "r5_0",
+   "fromSide": "right",
+   "toNode": "r5_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e26",
+   "fromNode": "r5_1",
+   "fromSide": "right",
+   "toNode": "r5_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e27",
+   "fromNode": "o0_1",
+   "fromSide": "left",
+   "toNode": "o5_0",
+   "toSide": "right",
+   "toEnd": "none"
+  },
+  {
+   "id": "e28",
+   "fromNode": "s5",
+   "fromSide": "bottom",
+   "toNode": "s6",
+   "toSide": "top"
+  },
+  {
+   "id": "e29",
+   "fromNode": "s6",
+   "fromSide": "right",
+   "toNode": "r6_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e30",
+   "fromNode": "r6_0",
+   "fromSide": "right",
+   "toNode": "r6_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e31",
+   "fromNode": "r6_1",
+   "fromSide": "right",
+   "toNode": "r6_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e32",
+   "fromNode": "s6",
+   "fromSide": "bottom",
+   "toNode": "s7",
+   "toSide": "top"
+  },
+  {
+   "id": "e33",
+   "fromNode": "s7",
+   "fromSide": "right",
+   "toNode": "r7_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e34",
+   "fromNode": "r7_0",
+   "fromSide": "right",
+   "toNode": "r7_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e35",
+   "fromNode": "r7_1",
+   "fromSide": "right",
+   "toNode": "r7_2",
+   "toSide": "left"
+  },
+  {
+   "id": "e36",
+   "fromNode": "s7",
+   "fromSide": "bottom",
+   "toNode": "s8",
+   "toSide": "top"
+  },
+  {
+   "id": "e37",
+   "fromNode": "s8",
+   "fromSide": "right",
+   "toNode": "r8_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e38",
+   "fromNode": "s8",
+   "fromSide": "bottom",
+   "toNode": "s9",
+   "toSide": "top"
+  },
+  {
+   "id": "e39",
+   "fromNode": "s9",
+   "fromSide": "right",
+   "toNode": "r9_0",
+   "toSide": "left"
+  },
+  {
+   "id": "e40",
+   "fromNode": "r9_0",
+   "fromSide": "right",
+   "toNode": "r9_1",
+   "toSide": "left"
+  },
+  {
+   "id": "e41",
+   "fromNode": "s9",
+   "fromSide": "bottom",
+   "toNode": "bonus",
+   "toSide": "top",
+   "toEnd": "none"
+  },
+  {
+   "id": "e42",
+   "fromNode": "bonus",
+   "fromSide": "right",
+   "toNode": "b0",
+   "toSide": "left",
+   "toEnd": "none"
+  },
+  {
+   "id": "e43",
+   "fromNode": "b0",
+   "fromSide": "right",
+   "toNode": "b1",
+   "toSide": "left",
+   "toEnd": "none"
+  },
+  {
+   "id": "e_kafka",
+   "fromNode": "r7_2",
+   "fromSide": "right",
+   "toNode": "kafka",
+   "toSide": "left"
+  },
+  {
+   "id": "e_nginx",
+   "fromNode": "r9_1",
+   "fromSide": "right",
+   "toNode": "nginx",
+   "toSide": "left"
+  },
+  {
+   "id": "e_observ",
+   "fromNode": "nginx",
+   "fromSide": "right",
+   "toNode": "observ",
+   "toSide": "left"
+  },
+  {
+   "id": "e_ws",
+   "fromNode": "r5_2",
+   "fromSide": "right",
+   "toNode": "ws",
+   "toSide": "left"
+  },
+  {
+   "id": "e_sd_pat",
+   "fromNode": "r8_0",
+   "fromSide": "right",
+   "toNode": "sd_pat",
+   "toSide": "left"
+  },
+  {
+   "id": "e_sd_cases",
+   "fromNode": "sd_pat",
+   "fromSide": "right",
+   "toNode": "sd_cases",
+   "toSide": "left"
+  },
+  {
+   "id": "e_sd_tech",
+   "fromNode": "sd_cases",
+   "fromSide": "right",
+   "toNode": "sd_tech",
+   "toSide": "left",
+   "toEnd": "none"
+  }
+ ]
+}
