@@ -28,8 +28,10 @@ status: 🔴 не начал
 // orders
 {
   _id: 1,
-  userId: ObjectId("..."),                  // reference: user lives on its own
-  items: [                                  // embed: read with the order, bounded
+  // reference: user lives on its own
+  userId: ObjectId("..."),
+  // embed: read with the order, bounded
+  items: [
     { productId: 101, name: "Mouse", price: 25, qty: 2 },
     { productId: 102, name: "Pad",   price: 10, qty: 1 },
   ],

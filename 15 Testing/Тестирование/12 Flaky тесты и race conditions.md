@@ -37,7 +37,7 @@ it('does not overdraw balance under concurrent withdrawals', async () => {
 
   const ok = results.filter((r) => r.status === 'fulfilled').length;
   const { balance } = await accounts.findOne(1);
-  expect(ok).toBe(3);         // 3 * 30 = 90, the 4th must fail
+  expect(ok).toBe(3); // 3 * 30 = 90, the 4th must fail
   expect(balance).toBe(10);
 });
 ```

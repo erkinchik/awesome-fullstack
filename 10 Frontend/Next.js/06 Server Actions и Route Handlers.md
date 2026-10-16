@@ -32,18 +32,26 @@ import { redirect } from 'next/navigation';
 
 export async function createPost(formData: FormData) {
   const session = await auth();
-  if (!session?.user) throw new Error('Unauthorized'); // check inside every action
+  // check inside every action
+  if (!session?.user) throw new Error('Unauthorized');
 
   const title = String(formData.get('title'));
-  const post = await db.post.create({ data: { title, authorId: session.user.id } });
+  const post = await db.post.create({
+    data: { title, authorId: session.user.id },
+  });
 
-  updateTag('posts');           // the list of posts must show the new one
+  updateTag('posts'); // the list of posts must show the new one
   redirect(`/posts/${post.id}`); // throws: code below never runs
 }
 
 // app/posts/new/page.tsx
 export default function NewPost() {
-  return <form action={createPost}><input name="title" /><button>Publish</button></form>;
+  return (
+    <form action={createPost}>
+      <input name="title" />
+      <button>Publish</button>
+    </form>
+  );
 }
 ```
 

@@ -27,7 +27,11 @@ await consumer.run({
   eachMessage: async ({ topic, partition, message }) => {
     await payments.apply(parseEvent(message.value)); // idempotent by eventId
     await consumer.commitOffsets([
-      { topic, partition, offset: (BigInt(message.offset) + 1n).toString() },
+      {
+        topic,
+        partition,
+        offset: (BigInt(message.offset) + 1n).toString(),
+      },
     ]);
   },
 });

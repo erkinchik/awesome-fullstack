@@ -26,12 +26,16 @@ const { Writable } = require('node:stream');
 
 const slow = new Writable({
   highWaterMark: 5, // bytes
-  write(_chunk, _enc, cb) { setTimeout(cb, 10); },
+  write(_chunk, _enc, cb) {
+    setTimeout(cb, 10);
+  },
 });
-console.log(slow.write('abc'));   // true
-console.log(slow.write('def'));   // false
+console.log(slow.write('abc')); // true
+console.log(slow.write('def')); // false
 console.log(slow.writableLength); // 6
-slow.once('drain', () => console.log('drain, buffered:', slow.writableLength));
+slow.once('drain', () =>
+  console.log('drain, buffered:', slow.writableLength),
+);
 // drain, buffered: 0
 ```
 
@@ -46,7 +50,8 @@ slow.once('drain', () => console.log('drain, buffered:', slow.writableLength));
 const { once } = require('node:events');
 
 for (const row of rows) {
-  if (!out.write(serialize(row))) await once(out, 'drain'); // wait instead of piling up
+  // wait instead of piling up
+  if (!out.write(serialize(row))) await once(out, 'drain');
 }
 out.end();
 ```

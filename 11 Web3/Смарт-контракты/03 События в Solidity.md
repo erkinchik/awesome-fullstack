@@ -32,8 +32,10 @@ import { parseAbiItem } from 'viem';
 
 const logs = await publicClient.getLogs({
   address: USDC,
-  event: parseAbiItem('event Transfer(address indexed from, address indexed to, uint256 value)'),
-  args: { to: myAddress },             // filter by indexed topic
+  event: parseAbiItem(
+    'event Transfer(address indexed from, address indexed to, uint256 value)',
+  ),
+  args: { to: myAddress }, // filter by indexed topic
   fromBlock: 120_000_000n,
   toBlock: 'latest',
 });

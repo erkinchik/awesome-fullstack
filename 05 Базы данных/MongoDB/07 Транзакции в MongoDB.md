@@ -36,8 +36,13 @@ try {
       { $inc: { balance: -amount } },
       { session },
     );
-    if (debit.modifiedCount === 0) throw new Error('Insufficient funds'); // aborts
-    await accounts.updateOne({ _id: to }, { $inc: { balance: amount } }, { session });
+    if (debit.modifiedCount === 0)
+      throw new Error('Insufficient funds'); // aborts
+    await accounts.updateOne(
+      { _id: to },
+      { $inc: { balance: amount } },
+      { session },
+    );
   });
 } finally {
   await session.endSession();

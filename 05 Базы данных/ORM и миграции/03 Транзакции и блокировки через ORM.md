@@ -27,12 +27,14 @@ status: 🔴 не начал
 ```ts
 // TypeORM
 await dataSource.transaction(async (manager) => {
-  const acc = await manager.getRepository(Account)
+  const acc = await manager
+    .getRepository(Account)
     .createQueryBuilder('a')
-    .setLock('pessimistic_write')            // SELECT ... FOR UPDATE
+    .setLock('pessimistic_write') // SELECT ... FOR UPDATE
     .where('a.id = :id', { id })
     .getOneOrFail();
-  if (acc.balance < amount) throw new BadRequestException('Insufficient funds');
+  if (acc.balance < amount)
+    throw new BadRequestException('Insufficient funds');
   await manager.decrement(Account, { id }, 'balance', amount);
 });
 
@@ -40,8 +42,12 @@ await dataSource.transaction(async (manager) => {
 await prisma.$transaction(async (tx) => {
   const [acc] = await tx.$queryRaw<{ balance: number }[]>`
     SELECT balance FROM accounts WHERE id = ${id} FOR UPDATE`;
-  if (acc.balance < amount) throw new BadRequestException('Insufficient funds');
-  await tx.account.update({ where: { id }, data: { balance: { decrement: amount } } });
+  if (acc.balance < amount)
+    throw new BadRequestException('Insufficient funds');
+  await tx.account.update({
+    where: { id },
+    data: { balance: { decrement: amount } },
+  });
 });
 ```
 

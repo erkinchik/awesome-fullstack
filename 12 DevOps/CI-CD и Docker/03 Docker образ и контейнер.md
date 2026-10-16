@@ -33,7 +33,8 @@ docker run -d --name api -p 3000:3000 \
 docker ps                               # running containers
 docker logs -f api
 docker stop api                         # SIGTERM, then SIGKILL after 10 s
-docker rm api                           # writable layer is gone, volume "uploads" stays
+# writable layer is gone, volume "uploads" stays
+docker rm api
 ```
 
 **Почему так:**

@@ -23,26 +23,40 @@ status: 🔴 не начал
 
 ```ts
 const CONFIRMATIONS = 10n;
-const BATCH = 2_000n;   // providers limit the block range per getLogs call
+const BATCH = 2_000n; // providers limit the block range per getLogs call
 
 async function tick() {
   const head = await publicClient.getBlockNumber();
   const safeTip = head - CONFIRMATIONS;
   const from = (await db.cursor.get('usdc-transfers')) + 1n;
   if (from > safeTip) return;
-  const to = from + BATCH - 1n < safeTip ? from + BATCH - 1n : safeTip;
+  const to =
+    from + BATCH - 1n < safeTip ? from + BATCH - 1n : safeTip;
 
-  const logs = await publicClient.getLogs({ address: USDC, event: transferEvent, fromBlock: from, toBlock: to });
+  const logs = await publicClient.getLogs({
+    address: USDC,
+    event: transferEvent,
+    fromBlock: from,
+    toBlock: to,
+  });
 
   await db.transaction(async (tx) => {
     for (const log of logs) {
       await tx.query(
         `INSERT INTO transfers (tx_hash, log_index, "from", "to", value, block)
          VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (tx_hash, log_index) DO NOTHING`,
-        [log.transactionHash, log.logIndex, log.args.from, log.args.to, log.args.value, log.blockNumber],
+        [
+          log.transactionHash,
+          log.logIndex,
+          log.args.from,
+          log.args.to,
+          log.args.value,
+          log.blockNumber,
+        ],
       );
     }
-    await tx.cursor.set('usdc-transfers', to);   // same DB transaction as the inserts
+    // same DB transaction as the inserts
+    await tx.cursor.set('usdc-transfers', to);
   });
 }
 ```

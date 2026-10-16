@@ -29,7 +29,9 @@ status: 🔴 не начал
 ```html
 <header style="position: relative; z-index: 2">Шапка</header>
 <main style="position: relative; z-index: 1">
-  <div class="modal" style="position: fixed; z-index: 9999">Модалка</div>
+  <div class="modal" style="position: fixed; z-index: 9999">
+    Модалка
+  </div>
 </main>
 ```
 

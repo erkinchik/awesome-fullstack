@@ -25,7 +25,8 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-const producer = kafka.producer({ idempotent: true }); // kafkajs: off by default
+// kafkajs: off by default
+const producer = kafka.producer({ idempotent: true });
 
 await producer.send({
   topic: 'orders',

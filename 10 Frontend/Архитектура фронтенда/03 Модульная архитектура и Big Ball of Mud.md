@@ -33,7 +33,7 @@ src/modules/auth/
 ```
 
 ```ts
-import { useAuth } from '@/modules/auth';                     // ✅ public API
+import { useAuth } from '@/modules/auth'; // ✅ public API
 import { tokenUtils } from '@/modules/auth/store/tokenUtils'; // ❌ internals
 ```
 

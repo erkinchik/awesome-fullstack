@@ -18,14 +18,26 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-const producer = kafka.producer({ transactionalId: 'invoicer-1', idempotent: true, maxInFlightRequests: 1 });
+const producer = kafka.producer({
+  transactionalId: 'invoicer-1',
+  idempotent: true,
+  maxInFlightRequests: 1,
+});
 
 const tx = await producer.transaction();
 try {
-  await tx.send({ topic: 'invoices', messages: [{ key: order.id, value: invoice }] });
+  await tx.send({
+    topic: 'invoices',
+    messages: [{ key: order.id, value: invoice }],
+  });
   await tx.sendOffsets({
     consumerGroupId: 'invoicer',
-    topics: [{ topic: 'orders', partitions: [{ partition, offset: nextOffset }] }],
+    topics: [
+      {
+        topic: 'orders',
+        partitions: [{ partition, offset: nextOffset }],
+      },
+    ],
   });
   await tx.commit();
 } catch (err) {

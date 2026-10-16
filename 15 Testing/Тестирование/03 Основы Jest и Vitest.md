@@ -28,13 +28,13 @@ describe('PriceService', () => {
   let service: PriceService;
 
   beforeEach(() => {
-    rates = { get: jest.fn() };          // fresh mock for every test
+    rates = { get: jest.fn() }; // fresh mock for every test
     service = new PriceService(rates);
   });
 
   it('converts price using current rate', async () => {
-    rates.get.mockResolvedValue(90);                     // Arrange
-    const result = await service.convert(10, 'USD');     // Act
+    rates.get.mockResolvedValue(90); // Arrange
+    const result = await service.convert(10, 'USD'); // Act
     expect(result).toEqual({ amount: 900, currency: 'RUB' }); // Assert
     expect(rates.get).toHaveBeenCalledWith('USD');
   });

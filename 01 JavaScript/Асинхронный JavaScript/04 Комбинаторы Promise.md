@@ -27,15 +27,26 @@ status: 🔴 не начал
 
 ```js
 const ok = (v, ms) => new Promise((r) => setTimeout(() => r(v), ms));
-const fail = (msg, ms) => new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms));
+const fail = (msg, ms) =>
+  new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms));
 (async () => {
   console.log(await Promise.all([ok('a', 20), ok('b', 10)]));
-  await Promise.all([ok('a', 20), fail('b failed', 10)]).catch((e) => console.log('all:', e.message));
-  const settled = await Promise.allSettled([ok('a', 10), fail('b failed', 5)]);
+  await Promise.all([ok('a', 20), fail('b failed', 10)]).catch((e) =>
+    console.log('all:', e.message),
+  );
+  const settled = await Promise.allSettled([
+    ok('a', 10),
+    fail('b failed', 5),
+  ]);
   console.log(settled.map((r) => r.status));
-  console.log('race:', await Promise.race([ok('slow', 20), ok('fast', 5)]));
+  console.log(
+    'race:',
+    await Promise.race([ok('slow', 20), ok('fast', 5)]),
+  );
   console.log('any:', await Promise.any([fail('x', 5), ok('y', 10)]));
-  await Promise.any([fail('x', 5)]).catch((e) => console.log(e.constructor.name));
+  await Promise.any([fail('x', 5)]).catch((e) =>
+    console.log(e.constructor.name),
+  );
 })();
 ```
 

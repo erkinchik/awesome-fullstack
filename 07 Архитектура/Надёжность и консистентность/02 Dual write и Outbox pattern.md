@@ -26,7 +26,10 @@ Relay бывает двух видов: polling (запрос к таблице 
 async create(dto: CreateOrderDto) {
   return this.dataSource.transaction(async (m) => {
     const order = await m.save(Order, { ...dto, status: 'pending' });
-    await m.save(Outbox, { event: 'order_created', payload: { orderId: order.id } });
+    await m.save(Outbox, {
+      event: 'order_created',
+      payload: { orderId: order.id },
+    });
     return order;
   });
 }
@@ -37,7 +40,7 @@ async publishPending() {
   await this.dataSource.transaction(async (m) => {
     const rows: Outbox[] = await m.query(
       `SELECT * FROM outbox WHERE published = false
-       ORDER BY created_at LIMIT 100 FOR UPDATE SKIP LOCKED`,
+     ORDER BY created_at LIMIT 100 FOR UPDATE SKIP LOCKED`,
     );
     for (const row of rows) {
       await lastValueFrom(this.client.emit(row.event, row.payload));

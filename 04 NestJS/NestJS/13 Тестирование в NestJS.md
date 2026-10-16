@@ -38,7 +38,9 @@ describe('OrdersService', () => {
 
   it('does not create order when payment fails', async () => {
     payments.charge.mockRejectedValue(new Error('card declined'));
-    await expect(service.create({ amount: 100 })).rejects.toThrow('card declined');
+    await expect(service.create({ amount: 100 })).rejects.toThrow(
+      'card declined',
+    );
   });
 });
 ```

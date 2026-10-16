@@ -30,10 +30,10 @@ async handle(@Payload() data: OrderCreated, @Ctx() ctx: RmqContext) {
   const msg = ctx.getMessage();
   try {
     await this.billing.charge(data.orderId);
-    channel.ack(msg);                       // ack AFTER the work succeeded
+    channel.ack(msg); // ack AFTER the work succeeded
   } catch (err) {
     this.logger.error(`charge failed for order ${data.orderId}`, err);
-    channel.nack(msg, false, false);        // no requeue → goes to DLX
+    channel.nack(msg, false, false); // no requeue → goes to DLX
   }
 }
 ```

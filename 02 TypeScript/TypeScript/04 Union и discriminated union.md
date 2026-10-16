@@ -29,7 +29,7 @@ function render(r: ApiResult<string[]>): string {
     case 'success':
       return r.data.join(', '); // r is { status: 'success'; data: string[] }
     case 'error':
-      return r.error;           // r is { status: 'error'; error: string }
+      return r.error; // r is { status: 'error'; error: string }
   }
 }
 

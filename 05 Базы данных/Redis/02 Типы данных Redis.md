@@ -25,7 +25,7 @@ status: 🔴 не начал
 ```ts
 await redis.zadd('board', 1500, 'user:1');
 await redis.zadd('board', 2300, 'user:2');
-await redis.zincrby('board', 100, 'user:1');                     // +100 points
+await redis.zincrby('board', 100, 'user:1'); // +100 points
 const top = await redis.zrevrange('board', 0, 9, 'WITHSCORES');
 // ['user:2', '2300', 'user:1', '1600']
 ```

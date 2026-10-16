@@ -28,7 +28,9 @@ function TodoList() {
   const [todos, setTodos] = useState(['Buy milk', 'Call mom']);
   return (
     <>
-      <button onClick={() => setTodos(['Walk dog', ...todos])}>Add first</button>
+      <button onClick={() => setTodos(['Walk dog', ...todos])}>
+        Add first
+      </button>
       {todos.map((text, i) => (
         <label key={i}>
           <input type="checkbox" /> {text}

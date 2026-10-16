@@ -26,7 +26,8 @@ status: 🔴 не начал
 ```ts
 // RED: describe the behavior first, the function does not exist yet
 describe('discount', () => {
-  it('gives no discount below 1000', () => expect(discount(999)).toBe(0));
+  it('gives no discount below 1000', () =>
+    expect(discount(999)).toBe(0));
   it('gives 5% from 1000', () => expect(discount(1000)).toBe(50));
   it('gives 10% from 5000', () => expect(discount(5000)).toBe(500));
 });
@@ -39,7 +40,10 @@ function discount(total: number): number {
 }
 
 // REFACTOR: replaces the GREEN version, thresholds move to data, tests stay green
-const TIERS = [{ from: 5000, rate: 0.1 }, { from: 1000, rate: 0.05 }];
+const TIERS = [
+  { from: 5000, rate: 0.1 },
+  { from: 1000, rate: 0.05 },
+];
 function discount(total: number): number {
   return total * (TIERS.find((t) => total >= t.from)?.rate ?? 0);
 }

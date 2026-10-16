@@ -23,14 +23,28 @@ status: 🔴 не начал
 ## Пример: те же клиенты в Node
 
 ```ts
-import { createPublicClient, createWalletClient, http, parseAbi } from 'viem';
+import {
+  createPublicClient,
+  createWalletClient,
+  http,
+  parseAbi,
+} from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { optimism } from 'viem/chains';
 
-const publicClient = createPublicClient({ chain: optimism, transport: http(RPC_URL) });
+const publicClient = createPublicClient({
+  chain: optimism,
+  transport: http(RPC_URL),
+});
 
-const account = privateKeyToAccount(process.env.RELAYER_PK as `0x${string}`);
-const walletClient = createWalletClient({ chain: optimism, transport: http(RPC_URL), account });
+const account = privateKeyToAccount(
+  process.env.RELAYER_PK as `0x${string}`,
+);
+const walletClient = createWalletClient({
+  chain: optimism,
+  transport: http(RPC_URL),
+  account,
+});
 
 const abi = parseAbi([
   'function balanceOf(address) view returns (uint256)',
@@ -38,10 +52,16 @@ const abi = parseAbi([
 ]);
 
 const { request } = await publicClient.simulateContract({
-  account, address: USDC, abi, functionName: 'transfer', args: [to, 1_000_000n],
-});                                                    // dry run: reverts here, for free
+  account,
+  address: USDC,
+  abi,
+  functionName: 'transfer',
+  args: [to, 1_000_000n],
+}); // dry run: reverts here, for free
 const hash = await walletClient.writeContract(request);
-const receipt = await publicClient.waitForTransactionReceipt({ hash });
+const receipt = await publicClient.waitForTransactionReceipt({
+  hash,
+});
 ```
 
 **Почему так:**

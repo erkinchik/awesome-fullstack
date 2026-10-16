@@ -26,13 +26,22 @@ status: 🔴 не начал
 type Case = { question: string; relevantIds: string[] };
 
 async function evalRetrieval(cases: Case[], k = 10) {
-  let hits = 0, rrSum = 0;
+  let hits = 0,
+    rrSum = 0;
   for (const c of cases) {
-    const ids = (await retriever.search(c.question, { topK: k })).map((d) => d.id);
+    const ids = (await retriever.search(c.question, { topK: k })).map(
+      (d) => d.id,
+    );
     const pos = ids.findIndex((id) => c.relevantIds.includes(id));
-    if (pos >= 0) { hits++; rrSum += 1 / (pos + 1); }
+    if (pos >= 0) {
+      hits++;
+      rrSum += 1 / (pos + 1);
+    }
   }
-  return { recallAtK: hits / cases.length, mrr: rrSum / cases.length };
+  return {
+    recallAtK: hits / cases.length,
+    mrr: rrSum / cases.length,
+  };
 }
 ```
 

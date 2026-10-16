@@ -24,20 +24,20 @@ status: 🔴 не начал
 function reactive(target) {
   return new Proxy(target, {
     get(t, key, receiver) {
-      track(t, key);                       // remember who reads
+      track(t, key); // remember who reads
       return Reflect.get(t, key, receiver);
     },
     set(t, key, value, receiver) {
       const ok = Reflect.set(t, key, value, receiver);
-      trigger(t, key);                     // re-run dependent effects
+      trigger(t, key); // re-run dependent effects
       return ok;
     },
   });
 }
 
 const state = reactive({ items: [] });
-state.items[0] = 'a';     // Vue 3: tracked; Vue 2: not tracked without Vue.set
-state.newField = 1;       // Vue 3: tracked as well
+state.items[0] = 'a'; // Vue 3: tracked; Vue 2: not tracked without Vue.set
+state.newField = 1; // Vue 3: tracked as well
 ```
 
 **Почему так:** `Proxy` перехватывает операции над объектом целиком, а не над заранее известными свойствами. Поэтому новое поле или запись по индексу тоже проходят через `set` и вызывают `trigger`. В Vue 2 у нового поля просто не было setter'а.

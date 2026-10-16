@@ -28,13 +28,24 @@ eachMessage: async ({ topic, message }) => {
   try {
     await handle(message);
   } catch (err) {
-    const attempt = Number(message.headers?.attempt?.toString() ?? 0) + 1;
+    const attempt =
+      Number(message.headers?.attempt?.toString() ?? 0) + 1;
     const retryTopic = RETRY_TOPICS[attempt - 1];
-    const target = isRetryable(err) && retryTopic ? retryTopic : 'orders.dlq';
+    const target =
+      isRetryable(err) && retryTopic ? retryTopic : 'orders.dlq';
     await producer.send({
       topic: target,
-      messages: [{ key: message.key, value: message.value,
-        headers: { attempt: String(attempt), error: String(err), sourceTopic: topic } }],
+      messages: [
+        {
+          key: message.key,
+          value: message.value,
+          headers: {
+            attempt: String(attempt),
+            error: String(err),
+            sourceTopic: topic,
+          },
+        },
+      ],
     });
   }
 };

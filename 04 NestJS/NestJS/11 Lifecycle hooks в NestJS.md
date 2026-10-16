@@ -32,11 +32,15 @@ app.enableShutdownHooks(); // listen for SIGTERM / SIGINT
 await app.listen(3000);
 
 @Injectable()
-export class DbService implements OnModuleInit, OnApplicationShutdown {
+export class DbService
+  implements OnModuleInit, OnApplicationShutdown
+{
   private pool!: Pool; // assigned in onModuleInit before any request arrives
 
   async onModuleInit() {
-    this.pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    this.pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+    });
     await this.pool.query('SELECT 1'); // fail fast if DB is unreachable
   }
 

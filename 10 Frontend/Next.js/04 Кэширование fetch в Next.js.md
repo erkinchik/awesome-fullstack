@@ -31,9 +31,11 @@ status: 🔴 не начал
 import { cookies } from 'next/headers';
 
 export default async function Products() {
-  // const theme = (await cookies()).get('theme'); // (2) makes the page dynamic
+  // (2) makes the page dynamic
+  // const theme = (await cookies()).get('theme');
   const products = await fetch('https://api.shop.dev/products', {
-    // next: { revalidate: 60, tags: ['products'] }, // (3) ISR + on-demand reset
+    // (3) ISR + on-demand reset
+    // next: { revalidate: 60, tags: ['products'] },
   }).then((r) => r.json());
   return <List items={products} />;
 }

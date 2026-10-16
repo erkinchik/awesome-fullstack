@@ -26,16 +26,29 @@ status: 🔴 не начал
 
 ```tsx
 // atoms
-const Input = (props: InputProps) => <input className="input" {...props} />;
+const Input = (props: InputProps) => (
+  <input className="input" {...props} />
+);
 const Button = ({ children, ...props }: ButtonProps) => (
-  <button className="btn" {...props}>{children}</button>
+  <button className="btn" {...props}>
+    {children}
+  </button>
 );
 
 // molecule: still presentational, no API calls
-export function SearchBar({ onSearch }: { onSearch: (q: string) => void }) {
+export function SearchBar({
+  onSearch,
+}: {
+  onSearch: (q: string) => void;
+}) {
   const [q, setQ] = useState('');
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSearch(q); }}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSearch(q);
+      }}
+    >
       <Input value={q} onChange={(e) => setQ(e.target.value)} />
       <Button type="submit">Search</Button>
     </form>

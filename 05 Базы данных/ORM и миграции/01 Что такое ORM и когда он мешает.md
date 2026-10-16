@@ -28,7 +28,10 @@ TypeORM поддерживает оба паттерна (`BaseEntity` для Ac
 
 ```ts
 // ✅ ORM: simple CRUD, typed result
-const users = await userRepo.find({ where: { isActive: true }, take: 20 });
+const users = await userRepo.find({
+  where: { isActive: true },
+  take: 20,
+});
 
 // ✅ Raw SQL: report with window function, still parameterized
 const rows = await dataSource.query(

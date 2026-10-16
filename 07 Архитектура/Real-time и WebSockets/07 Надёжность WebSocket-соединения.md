@@ -25,14 +25,18 @@ wss.on('connection', (ws) => {
 
 setInterval(() => {
   for (const ws of wss.clients) {
-    if (!alive.has(ws)) { ws.terminate(); continue; }
+    if (!alive.has(ws)) {
+      ws.terminate();
+      continue;
+    }
     alive.delete(ws);
     ws.ping();
   }
 }, 30_000);
 
 function safeSend(ws: WebSocket, data: string) {
-  if (ws.bufferedAmount > 1_000_000) return ws.close(1013, 'slow consumer');
+  if (ws.bufferedAmount > 1_000_000)
+    return ws.close(1013, 'slow consumer');
   ws.send(data);
 }
 ```

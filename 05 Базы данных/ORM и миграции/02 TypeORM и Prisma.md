@@ -32,10 +32,16 @@ status: 🔴 не начал
 
 ```ts
 // TypeORM: type is User, orders is typed as Order[] even when not loaded
-const user = await userRepo.findOne({ where: { id }, relations: { orders: true } });
+const user = await userRepo.findOne({
+  where: { id },
+  relations: { orders: true },
+});
 
 // Prisma: type includes orders only because of include
-const user2 = await prisma.user.findUnique({ where: { id }, include: { orders: true } });
+const user2 = await prisma.user.findUnique({
+  where: { id },
+  include: { orders: true },
+});
 ```
 
 **Почему так:**

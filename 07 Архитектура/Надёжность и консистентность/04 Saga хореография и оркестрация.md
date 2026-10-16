@@ -27,18 +27,28 @@ status: 🔴 не начал
 
 ```ts
 async runCreateOrderSaga(userId: string, amount: number) {
-  const order = await firstValueFrom(this.orders.send('create_order', { userId }));
+  const order = await firstValueFrom(
+    this.orders.send('create_order', { userId }),
+  );
   await this.sagas.save({ id: order.id, step: 'ORDER_CREATED' });
 
   const payment = await firstValueFrom(
-    this.payments.send('process_payment', { orderId: order.id, amount, idempotencyKey: order.id }),
+    this.payments.send('process_payment', {
+      orderId: order.id,
+      amount,
+      idempotencyKey: order.id,
+    }),
   );
   if (!payment.success) {
-    await firstValueFrom(this.orders.send('cancel_order', { orderId: order.id })); // compensation
+    await firstValueFrom(
+      this.orders.send('cancel_order', { orderId: order.id }),
+    ); // compensation
     await this.sagas.update(order.id, { step: 'CANCELLED' });
     return { orderId: order.id, status: 'cancelled' };
   }
-  await firstValueFrom(this.orders.send('confirm_order', { orderId: order.id }));
+  await firstValueFrom(
+    this.orders.send('confirm_order', { orderId: order.id }),
+  );
   await this.sagas.update(order.id, { step: 'CONFIRMED' });
   return { orderId: order.id, status: 'confirmed' };
 }

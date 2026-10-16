@@ -33,9 +33,10 @@ spec:
         perTryTimeout: 1s
         retryOn: 5xx,connect-failure
       route:
-        - destination: { host: payments, subset: v1 }  # subsets come from a DestinationRule
+        # subsets come from a DestinationRule
+        - destination: { host: payments, subset: v1 }
           weight: 90
-        - destination: { host: payments, subset: v2 }  # canary
+        - destination: { host: payments, subset: v2 } # canary
           weight: 10
 ```
 

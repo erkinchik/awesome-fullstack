@@ -19,15 +19,33 @@ status: 🔴 не начал
 ```ts
 // ❌ three reasons to change: registration, email copy, PDF layout
 class UserService {
-  createUser(dto: CreateUserDto) { /* ... */ }
-  sendWelcomeEmail(user: User) { /* ... */ }
-  generatePdfReport(user: User) { /* ... */ }
+  createUser(dto: CreateUserDto) {
+    /* ... */
+  }
+  sendWelcomeEmail(user: User) {
+    /* ... */
+  }
+  generatePdfReport(user: User) {
+    /* ... */
+  }
 }
 
 // ✅ one reason to change per class
-class UserService   { createUser(dto: CreateUserDto) { /* ... */ } }
-class EmailService  { sendWelcome(user: User) { /* ... */ } }
-class ReportService { generatePdf(user: User) { /* ... */ } }
+class UserService {
+  createUser(dto: CreateUserDto) {
+    /* ... */
+  }
+}
+class EmailService {
+  sendWelcome(user: User) {
+    /* ... */
+  }
+}
+class ReportService {
+  generatePdf(user: User) {
+    /* ... */
+  }
+}
 ```
 
 ## Пример: OCP
@@ -35,16 +53,26 @@ class ReportService { generatePdf(user: User) { /* ... */ } }
 ```ts
 // ❌ every new provider means editing this function
 function pay(type: string, amount: number) {
-  if (type === 'stripe') { /* ... */ }
-  else if (type === 'paypal') { /* ... */ }
+  if (type === 'stripe') {
+    /* ... */
+  } else if (type === 'paypal') {
+    /* ... */
+  }
 }
 
 // ✅ a new provider is a new class, pay() stays untouched
-interface PaymentProvider { charge(amount: number): Promise<void>; }
-class StripeProvider implements PaymentProvider { /* ... */ }
-class PaypalProvider implements PaymentProvider { /* ... */ }
+interface PaymentProvider {
+  charge(amount: number): Promise<void>;
+}
+class StripeProvider implements PaymentProvider {
+  /* ... */
+}
+class PaypalProvider implements PaymentProvider {
+  /* ... */
+}
 
-const pay = (provider: PaymentProvider, amount: number) => provider.charge(amount);
+const pay = (provider: PaymentProvider, amount: number) =>
+  provider.charge(amount);
 ```
 
 **Почему так:**

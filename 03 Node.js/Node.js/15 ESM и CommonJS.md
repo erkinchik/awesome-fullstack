@@ -30,17 +30,25 @@ status: 🔴 не начал
 ```js
 // counter.mjs
 export let count = 0;
-export function inc() { count++; }
+export function inc() {
+  count++;
+}
 
 // counter.cjs
 let count = 0;
-module.exports = { count, inc() { count++; } };
+module.exports = {
+  count,
+  inc() {
+    count++;
+  },
+};
 
 // main.mjs
 import { count, inc } from './counter.mjs';
 const cjs = require('./counter.cjs'); // via createRequire(import.meta.url)
-inc(); cjs.inc();
-console.log('esm:', count);     // esm: 1
+inc();
+cjs.inc();
+console.log('esm:', count); // esm: 1
 console.log('cjs:', cjs.count); // cjs: 0
 ```
 

@@ -24,7 +24,11 @@ status: 🔴 не начал
 ## Пример: декоратор метода
 
 ```ts
-function Log(target: object, key: string, descriptor: PropertyDescriptor) {
+function Log(
+  target: object,
+  key: string,
+  descriptor: PropertyDescriptor,
+) {
   const original = descriptor.value;
   descriptor.value = function (...args: unknown[]) {
     console.log(`Calling ${key} with`, args);

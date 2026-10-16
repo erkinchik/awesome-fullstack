@@ -22,8 +22,18 @@ status: 🔴 не начал
 ## Пример: поиск по большому списку
 
 ```tsx
-const SlowList = memo(function SlowList({ filter }: { filter: string }) {
-  return <ul>{filterItems(filter).map((i) => <li key={i.id}>{i.name}</li>)}</ul>;
+const SlowList = memo(function SlowList({
+  filter,
+}: {
+  filter: string;
+}) {
+  return (
+    <ul>
+      {filterItems(filter).map((i) => (
+        <li key={i.id}>{i.name}</li>
+      ))}
+    </ul>
+  );
 });
 
 function SearchPage() {

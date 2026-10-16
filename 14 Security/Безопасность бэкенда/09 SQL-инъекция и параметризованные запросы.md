@@ -27,14 +27,23 @@ POST /login
 
 ```ts
 // ❌ builds: SELECT * FROM users WHERE email = '' OR 1=1 --' AND ...
-await db.query(`SELECT * FROM users WHERE email = '${email}' AND active = true`);
+await db.query(
+  `SELECT * FROM users WHERE email = '${email}' AND active = true`,
+);
 
 // ✅ node-postgres: SQL text and values travel separately
-await db.query('SELECT * FROM users WHERE email = $1 AND active = true', [email]);
+await db.query(
+  'SELECT * FROM users WHERE email = $1 AND active = true',
+  [email],
+);
 
 // ✅ ORDER BY cannot be a parameter — use an allowlist
-const column = ({ name: 'name', date: 'created_at' } as const)[dto.sort] ?? 'created_at';
-await db.query(`SELECT * FROM users ORDER BY ${column} LIMIT $1`, [dto.limit]);
+const column =
+  ({ name: 'name', date: 'created_at' } as const)[dto.sort] ??
+  'created_at';
+await db.query(`SELECT * FROM users ORDER BY ${column} LIMIT $1`, [
+  dto.limit,
+]);
 ```
 
 **Почему так:**

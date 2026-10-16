@@ -35,8 +35,12 @@ status: 🔴 не начал
 <div class="btn" onclick="openMenu()">Меню</div>
 
 <!-- ✅ focusable, keyboard works, screen reader says "button, collapsed" -->
-<button type="button" aria-expanded="false" aria-controls="menu">Меню</button>
-<ul id="menu" hidden>...</ul>
+<button type="button" aria-expanded="false" aria-controls="menu">
+  Меню
+</button>
+<ul id="menu" hidden>
+  ...
+</ul>
 ```
 
 **Почему так:**

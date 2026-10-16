@@ -19,16 +19,30 @@ status: 🔴 не начал
 
 ```css
 /* ❌ layout + paint on every frame */
-.panel       { position: fixed; left: -300px; transition: left .3s; }
-.panel.open  { left: 0; }
+.panel {
+  position: fixed;
+  left: -300px;
+  transition: left 0.3s;
+}
+.panel.open {
+  left: 0;
+}
 
 /* ✅ composite only */
-.panel       { position: fixed; left: 0; transform: translateX(-100%);
-               transition: transform .3s ease-out; }
-.panel.open  { transform: translateX(0); }
+.panel {
+  position: fixed;
+  left: 0;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+}
+.panel.open {
+  transform: translateX(0);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .panel { transition: none; }
+  .panel {
+    transition: none;
+  }
 }
 ```
 

@@ -26,8 +26,8 @@ status: 🔴 не начал
 ## Пример: шардируем заказы
 
 ```js
-sh.shardCollection("shop.orders", { createdAt: 1 });        // bad
-sh.shardCollection("shop.orders", { customerId: "hashed" }); // better
+sh.shardCollection('shop.orders', { createdAt: 1 }); // bad
+sh.shardCollection('shop.orders', { customerId: 'hashed' }); // better
 ```
 
 **Почему так:**

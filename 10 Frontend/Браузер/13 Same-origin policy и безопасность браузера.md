@@ -31,8 +31,12 @@ Content-Security-Policy: script-src 'nonce-r4nd0m' 'strict-dynamic'; object-src 
 ```
 
 ```html
-<script nonce="r4nd0m" src="/app.js"></script>  <!-- runs -->
-<script>stealCookies()</script>                 <!-- injected, no nonce: blocked -->
+<script nonce="r4nd0m" src="/app.js"></script>
+<!-- runs -->
+<script>
+  stealCookies()
+</script>
+<!-- injected, no nonce: blocked -->
 ```
 
 **Почему так:** сервер на каждый ответ генерирует новый случайный nonce. Свои скрипты он помечает этим значением, а атакующий его не знает. Даже если XSS прошла в разметку, браузер не выполнит скрипт без правильного nonce.

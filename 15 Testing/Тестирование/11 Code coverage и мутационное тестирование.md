@@ -34,12 +34,15 @@ function divide(a: number, b: number): number {
 // 100% line and branch coverage, but asserts nothing
 it('divide', () => {
   divide(10, 2);
-  try { divide(10, 0); } catch {}
+  try {
+    divide(10, 0);
+  } catch {}
 });
 
 // Same coverage, real checks
 it('divides', () => expect(divide(10, 2)).toBe(5));
-it('throws on zero', () => expect(() => divide(10, 0)).toThrow('Division by zero'));
+it('throws on zero', () =>
+  expect(() => divide(10, 0)).toThrow('Division by zero'));
 ```
 
 ```ts

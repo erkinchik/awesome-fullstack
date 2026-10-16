@@ -25,13 +25,31 @@ status: 🔴 не начал
 
 ```js
 db.orders.aggregate([
-  { $match: { status: "paid", createdAt: { $gte: ISODate("2026-10-01") } } },
-  { $group: { _id: "$userId", total: { $sum: "$amount" }, orders: { $sum: 1 } } },
+  {
+    $match: {
+      status: 'paid',
+      createdAt: { $gte: ISODate('2026-10-01') },
+    },
+  },
+  {
+    $group: {
+      _id: '$userId',
+      total: { $sum: '$amount' },
+      orders: { $sum: 1 },
+    },
+  },
   { $sort: { total: -1 } },
   { $limit: 5 },
-  { $lookup: { from: "users", localField: "_id", foreignField: "_id", as: "user" } },
-  { $unwind: "$user" },                       // user: [ {...} ] -> user: {...}
-  { $project: { _id: 0, name: "$user.name", total: 1, orders: 1 } },
+  {
+    $lookup: {
+      from: 'users',
+      localField: '_id',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+  { $unwind: '$user' }, // user: [ {...} ] -> user: {...}
+  { $project: { _id: 0, name: '$user.name', total: 1, orders: 1 } },
 ]);
 ```
 

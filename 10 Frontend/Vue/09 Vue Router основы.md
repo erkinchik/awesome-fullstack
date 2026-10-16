@@ -24,7 +24,11 @@ Guard возвращает: `false` — отменить переход, объ�
 
 ```js
 const routes = [
-  { path: '/login', name: 'Login', component: () => import('./Login.vue') },
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('./Login.vue'),
+  },
   {
     path: '/users/:id',
     component: () => import('./UserPage.vue'),
@@ -33,7 +37,11 @@ const routes = [
 ];
 
 router.beforeEach((to) => {
-  if (to.meta.requiresAuth && !auth.isLoggedIn && to.name !== 'Login') {
+  if (
+    to.meta.requiresAuth &&
+    !auth.isLoggedIn &&
+    to.name !== 'Login'
+  ) {
     return { name: 'Login', query: { redirect: to.fullPath } };
   }
 });
@@ -42,7 +50,11 @@ router.beforeEach((to) => {
 ```js
 // UserPage.vue: /users/1 -> /users/2 reuses the same instance
 const route = useRoute();
-watch(() => route.params.id, (id) => loadUser(id), { immediate: true });
+watch(
+  () => route.params.id,
+  (id) => loadUser(id),
+  { immediate: true },
+);
 ```
 
 **Почему так:**

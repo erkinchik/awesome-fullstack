@@ -19,7 +19,10 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-@WebSocketGateway({ namespace: '/chat', cors: { origin: ['https://app.example.com'] } })
+@WebSocketGateway({
+  namespace: '/chat',
+  cors: { origin: ['https://app.example.com'] },
+})
 export class ChatGateway implements OnGatewayConnection {
   @WebSocketServer() server: Namespace;
 
@@ -32,7 +35,10 @@ export class ChatGateway implements OnGatewayConnection {
   @UseGuards(WsJwtGuard)
   @UsePipes(new ValidationPipe())
   @SubscribeMessage('message')
-  async onMessage(@MessageBody() dto: SendMessageDto, @ConnectedSocket() client: Socket) {
+  async onMessage(
+    @MessageBody() dto: SendMessageDto,
+    @ConnectedSocket() client: Socket,
+  ) {
     const msg = await this.chat.save(client.data.userId, dto);
     this.server.to(`room:${dto.roomId}`).emit('message', msg);
     return { ok: true, id: msg.id };

@@ -24,16 +24,18 @@ import { generateSiweNonce, parseSiweMessage } from 'viem/siwe';
 
 // GET /auth/nonce
 const nonce = generateSiweNonce();
-await redis.set(`siwe:${nonce}`, '1', 'EX', 300);           // valid for 5 minutes
+await redis.set(`siwe:${nonce}`, '1', 'EX', 300); // valid for 5 minutes
 
 // POST /auth/verify  { message, signature }
 const valid = await publicClient.verifySiweMessage({
-  message, signature,
-  domain: 'app.example.com',                                // reject messages for other sites
+  message,
+  signature,
+  domain: 'app.example.com', // reject messages for other sites
 });
 const { address, nonce: n } = parseSiweMessage(message);
-const fresh = await redis.del(`siwe:${n}`);                 // 1 only the first time
-if (!valid || fresh !== 1 || !address) throw new UnauthorizedException();
+const fresh = await redis.del(`siwe:${n}`); // 1 only the first time
+if (!valid || fresh !== 1 || !address)
+  throw new UnauthorizedException();
 
 return issueJwt({ sub: address });
 ```

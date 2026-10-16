@@ -36,17 +36,27 @@ status: 🔴 не начал
 @use 'sass:math';
 
 @mixin respond($bp) {
-  @media (min-width: $bp) { @content; }
+  @media (min-width: $bp) {
+    @content;
+  }
 }
 
-:root { --accent: #3498db; }
-[data-theme='dark'] { --accent: #5dade2; }
+:root {
+  --accent: #3498db;
+}
+[data-theme='dark'] {
+  --accent: #5dade2;
+}
 
 .card {
   padding: math.div(24px, 2);
   border-color: var(--accent);
-  &__title { font-weight: 600; }
-  @include respond(768px) { padding: 24px; }
+  &__title {
+    font-weight: 600;
+  }
+  @include respond(768px) {
+    padding: 24px;
+  }
 }
 ```
 

@@ -19,7 +19,8 @@ status: 🔴 не начал
 
 ```ts
 const ws = new WebSocket('wss://api.example.com/ws');
-ws.onopen = () => ws.send(JSON.stringify({ type: 'join', room: 'general' }));
+ws.onopen = () =>
+  ws.send(JSON.stringify({ type: 'join', room: 'general' }));
 ws.onmessage = (e) => console.log(JSON.parse(e.data));
 ws.onclose = (e) => console.log('closed', e.code, e.reason);
 ```

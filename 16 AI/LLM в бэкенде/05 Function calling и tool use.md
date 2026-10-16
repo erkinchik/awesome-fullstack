@@ -25,25 +25,64 @@ status: 🔴 не начал
 ## Пример: статус заказа
 
 ```ts
-const tools: Anthropic.Tool[] = [{
-  name: 'get_order_status', strict: true,
-  description: 'Get delivery status of one order of the current user by order number.',
-  input_schema: { type: 'object', properties: { orderNumber: { type: 'string' } },
-    required: ['orderNumber'], additionalProperties: false },
-}];
-async function runTool(b: Anthropic.ToolUseBlock, userId: string): Promise<Anthropic.ToolResultBlockParam> {
-  const args = z.object({ orderNumber: z.string().max(32) }).safeParse(b.input);
-  if (!args.success) return { type: 'tool_result', tool_use_id: b.id, is_error: true, content: 'Invalid orderNumber' };
-  const order = await orders.findOne({ number: args.data.orderNumber, userId }); // userId from session
-  return { type: 'tool_result', tool_use_id: b.id, content: order ? JSON.stringify({ status: order.status }) : 'Order not found' };
+const tools: Anthropic.Tool[] = [
+  {
+    name: 'get_order_status',
+    strict: true,
+    description:
+      'Get delivery status of one order of the current user by order number.',
+    input_schema: {
+      type: 'object',
+      properties: { orderNumber: { type: 'string' } },
+      required: ['orderNumber'],
+      additionalProperties: false,
+    },
+  },
+];
+async function runTool(
+  b: Anthropic.ToolUseBlock,
+  userId: string,
+): Promise<Anthropic.ToolResultBlockParam> {
+  const args = z
+    .object({ orderNumber: z.string().max(32) })
+    .safeParse(b.input);
+  if (!args.success)
+    return {
+      type: 'tool_result',
+      tool_use_id: b.id,
+      is_error: true,
+      content: 'Invalid orderNumber',
+    };
+  const order = await orders.findOne({
+    number: args.data.orderNumber,
+    userId,
+  }); // userId from session
+  return {
+    type: 'tool_result',
+    tool_use_id: b.id,
+    content: order
+      ? JSON.stringify({ status: order.status })
+      : 'Order not found',
+  };
 }
 
-for (let step = 0; step < 5; step++) {                               // hard cap on loop
-  const res = await client.messages.create({ model: 'claude-sonnet-5-5', max_tokens: 2048, tools, messages });
+for (let step = 0; step < 5; step++) {
+  // hard cap on loop
+  const res = await client.messages.create({
+    model: 'claude-sonnet-5-5',
+    max_tokens: 2048,
+    tools,
+    messages,
+  });
   messages.push({ role: 'assistant', content: res.content });
   if (res.stop_reason !== 'tool_use') break;
-  const calls = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use');
-  messages.push({ role: 'user', content: await Promise.all(calls.map((b) => runTool(b, userId))) });
+  const calls = res.content.filter(
+    (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use',
+  );
+  messages.push({
+    role: 'user',
+    content: await Promise.all(calls.map((b) => runTool(b, userId))),
+  });
 }
 ```
 

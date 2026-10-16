@@ -25,7 +25,10 @@ status: 🔴 не начал
 
 ```js
 const start = Date.now();
-setTimeout(() => console.log(`timer fired after ${Date.now() - start} ms`), 10);
+setTimeout(
+  () => console.log(`timer fired after ${Date.now() - start} ms`),
+  10,
+);
 
 const evil = /^(a+)+$/;
 const input = 'a'.repeat(25) + '!';

@@ -21,7 +21,11 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-interface User { id: number; name: string; email: string }
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
 
 type MyPartial<T> = { [K in keyof T]?: T[K] };
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
@@ -35,11 +39,13 @@ type UserGetters = Getters<User>;
 type PickByValue<T, V> = {
   [K in keyof T as T[K] extends V ? K : never]: T[K];
 };
-type StringFields = PickByValue<User, string>; // { name: string; email: string }
+// { name: string; email: string }
+type StringFields = PickByValue<User, string>;
 
 type CssValue = `${number}${'px' | 'rem'}`;
 const ok: CssValue = '16px';
-const bad: CssValue = '16vw'; // Error: not assignable to '`${number}px` | `${number}rem`'
+// Error: not assignable to '`${number}px` | `${number}rem`'
+const bad: CssValue = '16vw';
 ```
 
 **Почему так:**

@@ -33,13 +33,14 @@ function findUser(id: number): { name: string } | undefined {
 }
 
 const user = findUser(2);
-console.log(user.name);   // Error: 'user' is possibly 'undefined'
-console.log(user?.name);  // OK
+console.log(user.name); // Error: 'user' is possibly 'undefined'
+console.log(user?.name); // OK
 
-function process(data) {} // Error: Parameter 'data' implicitly has an 'any' type
+// Error: Parameter 'data' implicitly has an 'any' type
+function process(data) {}
 
 class Service {
-  private repo: string;   // Error: Property 'repo' has no initializer
+  private repo: string; // Error: Property 'repo' has no initializer
 }
 ```
 

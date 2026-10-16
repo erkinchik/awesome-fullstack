@@ -21,7 +21,10 @@ status: 🔴 не начал
 ```ts
 // Decorator: same interface, adds caching
 class CachedRates implements RatesProvider {
-  constructor(private readonly inner: RatesProvider, private readonly cache: Cache) {}
+  constructor(
+    private readonly inner: RatesProvider,
+    private readonly cache: Cache,
+  ) {}
   async getRate(currency: string) {
     const hit = await this.cache.get(currency);
     if (hit) return Number(hit);
@@ -43,7 +46,9 @@ export class OrderService {
 @Injectable()
 export class EmailListener {
   @OnEvent('order.placed')
-  sendReceipt(order: Order) { /* ... */ }
+  sendReceipt(order: Order) {
+    /* ... */
+  }
 }
 ```
 

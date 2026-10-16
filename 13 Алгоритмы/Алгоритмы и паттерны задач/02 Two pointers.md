@@ -31,13 +31,13 @@ function pairWithSum(nums, target) {
     const sum = nums[left] + nums[right];
     if (sum === target) return [left, right];
     if (sum < target) left++; // need a bigger sum
-    else right--;             // need a smaller sum
+    else right--; // need a smaller sum
   }
   return null;
 }
 
 pairWithSum([1, 2, 4, 7, 11, 15], 15); // [ 2, 4 ]  (4 + 11)
-pairWithSum([1, 2, 3], 10);            // null
+pairWithSum([1, 2, 3], 10); // null
 ```
 
 **Почему так:**

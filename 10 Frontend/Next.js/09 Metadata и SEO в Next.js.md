@@ -22,12 +22,16 @@ SEO держится на том, что поисковик получает г�
 ```tsx
 // lib/data.ts
 import { cache } from 'react';
-export const getProduct = cache(async (id: string) => db.product.findUnique({ where: { id } }));
+export const getProduct = cache(async (id: string) =>
+  db.product.findUnique({ where: { id } }),
+);
 
 // app/products/[id]/page.tsx
 type Props = { params: Promise<{ id: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
   const { id } = await params;
   const product = await getProduct(id);
   return {

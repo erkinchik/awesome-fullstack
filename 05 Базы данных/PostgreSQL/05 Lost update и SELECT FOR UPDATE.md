@@ -31,11 +31,15 @@ status: 🔴 не начал
 ```ts
 await client.query('BEGIN');
 const { rows } = await client.query(
-  'SELECT balance FROM accounts WHERE id = $1 FOR UPDATE', [accountId],
+  'SELECT balance FROM accounts WHERE id = $1 FOR UPDATE',
+  [accountId],
 ); // B blocks here until A commits, then reads the fresh value
 const balance = Number(rows[0].balance);
 if (balance < amount) throw new Error('Insufficient funds');
-await client.query('UPDATE accounts SET balance = $1 WHERE id = $2', [balance - amount, accountId]);
+await client.query('UPDATE accounts SET balance = $1 WHERE id = $2', [
+  balance - amount,
+  accountId,
+]);
 await client.query('COMMIT');
 ```
 

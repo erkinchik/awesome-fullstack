@@ -27,15 +27,17 @@ status: 🔴 не начал
 
 ```ts
 crypto.randomBytes(16).toString('hex'); // 32 hex chars: 16 bytes = 128 bits
-(255).toString(16);  // 'ff'
-parseInt('ff', 16);  // 255
-(5).toString(2);     // '101'
+(255).toString(16); // 'ff'
+parseInt('ff', 16); // 255
+(5).toString(2); // '101'
 
 // bit flags: each permission is one bit
-const READ = 0b001, WRITE = 0b010, DELETE = 0b100;
-let perms = READ | WRITE;            // 0b011 = 3
+const READ = 0b001,
+  WRITE = 0b010,
+  DELETE = 0b100;
+let perms = READ | WRITE; // 0b011 = 3
 const canWrite = (perms & WRITE) !== 0; // true
-perms &= ~WRITE;                     // remove WRITE -> 0b001
+perms &= ~WRITE; // remove WRITE -> 0b001
 ```
 
 **Почему так:**

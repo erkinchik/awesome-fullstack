@@ -28,9 +28,15 @@ status: 🔴 не начал
 ```ts
 // ❌ two parallel requests both read balance 100 and both pass the check
 async function withdraw(id: string, amount: number) {
-  const { rows } = await db.query('SELECT balance FROM accounts WHERE id = $1', [id]);
+  const { rows } = await db.query(
+    'SELECT balance FROM accounts WHERE id = $1',
+    [id],
+  );
   if (rows[0].balance < amount) throw new Error('Insufficient funds');
-  await db.query('UPDATE accounts SET balance = $1 WHERE id = $2', [rows[0].balance - amount, id]);
+  await db.query('UPDATE accounts SET balance = $1 WHERE id = $2', [
+    rows[0].balance - amount,
+    id,
+  ]);
 }
 
 // ✅ check and write in one atomic statement

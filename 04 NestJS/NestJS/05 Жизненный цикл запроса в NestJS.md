@@ -33,12 +33,12 @@ Exception anywhere after middleware → Exception filters: route → controller 
 ## Пример: куда что положить
 
 ```ts
-app.use(helmet());                          // middleware: generic HTTP concerns
-app.useGlobalPipes(new ValidationPipe());  // pipe: validate DTOs
+app.use(helmet()); // middleware: generic HTTP concerns
+app.useGlobalPipes(new ValidationPipe()); // pipe: validate DTOs
 
-@UseGuards(JwtAuthGuard)                    // guard: who is allowed
-@UseInterceptors(LoggingInterceptor)        // interceptor: timing, response shape
-@UseFilters(HttpExceptionFilter)            // filter: error format
+@UseGuards(JwtAuthGuard) // guard: who is allowed
+@UseInterceptors(LoggingInterceptor) // interceptor: timing, response shape
+@UseFilters(HttpExceptionFilter) // filter: error format
 @Controller('orders')
 export class OrdersController {}
 ```

@@ -23,10 +23,10 @@ status: 🔴 не начал
 
 ```html
 <!-- ❌ size unknown until loaded: text below jumps down -->
-<img src="hero.jpg" alt="Hero">
+<img src="hero.jpg" alt="Hero" />
 
 <!-- ✅ browser reserves space from width/height ratio -->
-<img src="hero.jpg" alt="Hero" width="1200" height="600">
+<img src="hero.jpg" alt="Hero" width="1200" height="600" />
 ```
 
 **Почему так:** без размеров браузер выделяет картинке 0 px высоты. Когда она загрузится, весь контент ниже сдвинется — это и есть layout shift. С `width`/`height` браузер заранее знает пропорции и резервирует место (то же даёт CSS `aspect-ratio`).

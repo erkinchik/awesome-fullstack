@@ -27,8 +27,9 @@ status: 🔴 не начал
 await ch.assertExchange('orders', 'topic', { durable: true });
 
 await ch.bindQueue('billing', 'orders', 'order.created.*'); // every region
-await ch.bindQueue('eu-audit', 'orders', 'order.*.eu');     // every event in EU
-await ch.bindQueue('analytics', 'orders', 'order.#');       // everything about orders
+await ch.bindQueue('eu-audit', 'orders', 'order.*.eu'); // every event in EU
+// everything about orders
+await ch.bindQueue('analytics', 'orders', 'order.#');
 
 ch.publish('orders', 'order.created.eu', payload);
 // delivered to: billing, eu-audit, analytics (one copy each)

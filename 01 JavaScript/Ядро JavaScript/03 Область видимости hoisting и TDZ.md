@@ -30,8 +30,14 @@ status: 🔴 не начал
 console.log(a);
 var a = 5;
 console.log(greet());
-function greet() { return 'hi'; }
-try { console.log(b); } catch (e) { console.log(e.message); }
+function greet() {
+  return 'hi';
+}
+try {
+  console.log(b);
+} catch (e) {
+  console.log(e.message);
+}
 let b = 10;
 if (true) {
   var x = 1;

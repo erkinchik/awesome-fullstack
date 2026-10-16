@@ -15,7 +15,8 @@ status: 🔴 не начал
 
 **Цикл работы:**
 ```bash
-cdk bootstrap   # once per account and region: creates resources CDK needs for deploys
+# once per account and region: creates resources CDK needs for deploys
+cdk bootstrap
 cdk synth       # TypeScript → CloudFormation template
 cdk diff        # what will change compared to the deployed stack
 cdk deploy      # apply changes through CloudFormation
@@ -30,7 +31,9 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
 const app = new App();
-const stack = new Stack(app, 'UploadsStack', { env: { region: 'eu-central-1' } });
+const stack = new Stack(app, 'UploadsStack', {
+  env: { region: 'eu-central-1' },
+});
 
 const bucket = new s3.Bucket(stack, 'Uploads', {
   blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,

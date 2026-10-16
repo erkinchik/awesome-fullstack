@@ -22,7 +22,10 @@ status: 🔴 не начал
 <!-- Parent.vue -->
 <MyInput v-model="username" />
 <!-- same as: -->
-<MyInput :modelValue="username" @update:modelValue="username = $event" />
+<MyInput
+  :modelValue="username"
+  @update:modelValue="username = $event"
+/>
 ```
 
 ```vue
@@ -32,7 +35,10 @@ defineProps({ modelValue: String });
 const emit = defineEmits(['update:modelValue']);
 </script>
 <template>
-  <input :value="modelValue" @input="emit('update:modelValue', $event.target.value)" />
+  <input
+    :value="modelValue"
+    @input="emit('update:modelValue', $event.target.value)"
+  />
 </template>
 ```
 

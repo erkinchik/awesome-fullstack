@@ -26,7 +26,8 @@ const cartSlice = createSlice({
   initialState: { items: [] as CartItem[], coupon: '' },
   reducers: {
     itemAdded(state, action: PayloadAction<CartItem>) {
-      state.items.push(action.payload); // Immer turns this into an immutable update
+      // Immer turns this into an immutable update
+      state.items.push(action.payload);
     },
     couponSet(state, action: PayloadAction<string>) {
       state.coupon = action.payload;
@@ -40,7 +41,9 @@ function CartBadge() {
 }
 
 function ExpensiveItems() {
-  const items = useSelector((s: RootState) => s.cart.items.filter((i) => i.price > 100));
+  const items = useSelector((s: RootState) =>
+    s.cart.items.filter((i) => i.price > 100),
+  );
   return <List items={items} />;
 }
 ```

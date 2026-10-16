@@ -22,11 +22,14 @@ Payload JWT не шифруется, а только кодируется в bas
 
 ```ts
 @Controller('admin')
-@UseGuards(JwtAuthGuard, RolesGuard) // authentication first, then authorization
+// authentication first, then authorization
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class AdminController {
   @Get('stats')
   @Roles(Role.Admin)
-  getStats() { /* ... */ }
+  getStats() {
+    /* ... */
+  }
 }
 ```
 

@@ -24,13 +24,18 @@ status: 🔴 не начал
 Два воркера обновляют одну строку с оптимистичной блокировкой (`version`). Оба получили конфликт и повторяют попытку ровно через 100 мс. Снова конфликт, снова 100 мс — и так по кругу.
 
 ```ts
-async function withRetry<T>(fn: () => Promise<T>, attempts = 5): Promise<T> {
+async function withRetry<T>(
+  fn: () => Promise<T>,
+  attempts = 5,
+): Promise<T> {
   for (let i = 0; ; i++) {
-    try { return await fn(); }
-    catch (err) {
+    try {
+      return await fn();
+    } catch (err) {
       if (i + 1 >= attempts) throw err;
       const backoff = 100 * 2 ** i;
-      await sleep(backoff + Math.random() * backoff); // jitter breaks the lockstep
+      // jitter breaks the lockstep
+      await sleep(backoff + Math.random() * backoff);
     }
   }
 }

@@ -27,9 +27,20 @@ const ChatWidget = dynamic(() => import('./chat-widget'));
 export default function Home({ user }: { user: User }) {
   return (
     <main className={inter.className}>
-      <Image src="/hero.jpg" alt="Hero" width={1200} height={600}
-        loading="eager" fetchPriority="high" />
-      <Image src={user.avatarUrl} alt={user.name} width={64} height={64} />
+      <Image
+        src="/hero.jpg"
+        alt="Hero"
+        width={1200}
+        height={600}
+        loading="eager"
+        fetchPriority="high"
+      />
+      <Image
+        src={user.avatarUrl}
+        alt={user.name}
+        width={64}
+        height={64}
+      />
       <ChatWidget />
     </main>
   );

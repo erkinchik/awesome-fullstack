@@ -34,11 +34,12 @@ function price(qty: number, unit: number) {
 }
 
 console.time('cold');
-for (let i = 0; i < 1e3; i++) price(i, 2);   // interpreter, still collecting feedback
+// interpreter, still collecting feedback
+for (let i = 0; i < 1e3; i++) price(i, 2);
 console.timeEnd('cold');
 
 console.time('warm');
-for (let i = 0; i < 1e7; i++) price(i, 2);   // hot: compiled to machine code
+for (let i = 0; i < 1e7; i++) price(i, 2); // hot: compiled to machine code
 console.timeEnd('warm');
 ```
 

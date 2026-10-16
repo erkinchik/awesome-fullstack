@@ -24,9 +24,10 @@ status: 🔴 не начал
 ## Пример
 
 ```js
-localStorage.setItem('theme', 'dark');            // survives browser restart
-sessionStorage.setItem('step', '2');               // gone when the tab closes
-localStorage.setItem('user', JSON.stringify(u));   // only strings: serialize objects
+localStorage.setItem('theme', 'dark'); // survives browser restart
+sessionStorage.setItem('step', '2'); // gone when the tab closes
+// only strings: serialize objects
+localStorage.setItem('user', JSON.stringify(u));
 
 // Session cookie is set by the server, JS cannot read it:
 // Set-Cookie: sid=abc; HttpOnly; Secure; SameSite=Lax; Path=/

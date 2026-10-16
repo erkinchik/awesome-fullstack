@@ -31,18 +31,30 @@ export class LlmService {
 
   constructor(config: ConfigService) {
     const apiKey = config.getOrThrow<string>('ANTHROPIC_API_KEY');
-    this.client = new Anthropic({ apiKey, timeout: 30_000, maxRetries: 2 }); // timeout in ms
+    this.client = new Anthropic({
+      apiKey,
+      timeout: 30_000,
+      maxRetries: 2,
+    }); // timeout in ms
   }
 
   async answer(question: string): Promise<string> {
     const res = await this.client.messages.create({
       model: 'claude-sonnet-5-5',
       max_tokens: 1024,
-      system: 'You are a support assistant of an online marketplace. Answer in Russian, briefly.',
+      system:
+        'You are a support assistant of an online marketplace. Answer in Russian, briefly.',
       messages: [{ role: 'user', content: question }],
     });
-    if (res.stop_reason === 'max_tokens') this.logger.warn({ msg: 'LLM answer truncated', usage: res.usage });
-    return res.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map((b) => b.text).join('');
+    if (res.stop_reason === 'max_tokens')
+      this.logger.warn({
+        msg: 'LLM answer truncated',
+        usage: res.usage,
+      });
+    return res.content
+      .filter((b): b is Anthropic.TextBlock => b.type === 'text')
+      .map((b) => b.text)
+      .join('');
   }
 }
 ```

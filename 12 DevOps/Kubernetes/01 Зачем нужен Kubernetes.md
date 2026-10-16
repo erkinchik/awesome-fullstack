@@ -26,7 +26,8 @@ status: 🔴 не начал
 kubectl apply -f deployment.yaml   # desired state: replicas: 3
 kubectl get pods -o wide           # 3 pods on node-a, node-b, node-c
 # node-b goes down
-kubectl get pods -o wide           # after a while: 3 pods again, one moved to node-a or node-c
+# after a while: 3 pods again, one moved to node-a or node-c
+kubectl get pods -o wide
 ```
 
 **Почему так:**

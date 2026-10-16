@@ -23,12 +23,16 @@ status: 🔴 не начал
 ```js
 function shortestPath(n, edges, source, target) {
   const adj = Array.from({ length: n }, () => []);
-  for (const [a, b] of edges) { adj[a].push(b); adj[b].push(a); }
+  for (const [a, b] of edges) {
+    adj[a].push(b);
+    adj[b].push(a);
+  }
 
   const dist = new Array(n).fill(-1); // -1 = not visited
   dist[source] = 0;
   const queue = [source];
-  for (let head = 0; head < queue.length; head++) { // head index instead of shift()
+  for (let head = 0; head < queue.length; head++) {
+    // head index instead of shift()
     const node = queue[head];
     if (node === target) return dist[node];
     for (const next of adj[node]) {
@@ -41,7 +45,13 @@ function shortestPath(n, edges, source, target) {
   return -1;
 }
 
-const edges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
+const edges = [
+  [0, 1],
+  [0, 2],
+  [1, 3],
+  [2, 3],
+  [3, 4],
+];
 shortestPath(5, edges, 0, 4); // 3
 shortestPath(5, edges, 0, 0); // 0
 shortestPath(6, edges, 0, 5); // -1 (vertex 5 is isolated)

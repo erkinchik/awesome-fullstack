@@ -18,19 +18,21 @@ status: 🔴 не начал
 
 ```ts
 let a: any = 42;
-a.toUpperCase();          // compiles, crashes at runtime
+a.toUpperCase(); // compiles, crashes at runtime
 
 let u: unknown = 42;
-u.toFixed();              // Error: 'u' is of type 'unknown'
+u.toFixed(); // Error: 'u' is of type 'unknown'
 if (typeof u === 'number') u.toFixed(); // OK after narrowing
-const s: string = u;      // Error: 'unknown' is not assignable to 'string'
+const s: string = u; // Error: 'unknown' is not assignable to 'string'
 
 type Status = 'active' | 'inactive' | 'suspended';
 
 function label(s: Status): string {
   switch (s) {
-    case 'active': return 'Активен';
-    case 'inactive': return 'Неактивен';
+    case 'active':
+      return 'Активен';
+    case 'inactive':
+      return 'Неактивен';
     default: {
       const unhandled: never = s; // Error: 'suspended' is not handled
       throw new Error(`Unhandled status: ${unhandled}`);

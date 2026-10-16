@@ -28,11 +28,17 @@ async function getHot(key: string) {
   const gotLock = await redis.set(`lock:${key}`, '1', 'EX', 5, 'NX');
   if (gotLock) {
     const value = await db.load(key);
-    await redis.set(key, value, 'EX', 60 + Math.floor(Math.random() * 10)); // jitter
-    return value; // the lock expires by itself; others already find the value in cache
+    await redis.set(
+      key,
+      value,
+      'EX',
+      60 + Math.floor(Math.random() * 10),
+    ); // jitter
+    // the lock expires by itself; others already find the value in cache
+    return value;
   }
 
-  await sleep(50);           // someone else is loading it
+  await sleep(50); // someone else is loading it
   return getHot(key);
 }
 ```

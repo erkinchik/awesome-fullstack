@@ -26,7 +26,9 @@ new Promise((resolve) => {
   resolve(1);
 })
   .then((x) => x + 1)
-  .then(() => { throw new Error('boom'); })
+  .then(() => {
+    throw new Error('boom');
+  })
   .catch(() => 1)
   .then((x) => console.log('result', x + 1))
   .finally(() => console.log('finally'));

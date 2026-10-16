@@ -32,7 +32,8 @@ function lengthOfLongestSubstring(s) {
   for (let right = 0; right < s.length; right++) {
     const ch = s[right];
     // repeat inside the window: jump left past its previous position
-    if (lastSeen.has(ch) && lastSeen.get(ch) >= left) left = lastSeen.get(ch) + 1;
+    if (lastSeen.has(ch) && lastSeen.get(ch) >= left)
+      left = lastSeen.get(ch) + 1;
     lastSeen.set(ch, right);
     best = Math.max(best, right - left + 1);
   }
@@ -40,9 +41,9 @@ function lengthOfLongestSubstring(s) {
 }
 
 lengthOfLongestSubstring('abcabcbb'); // 3 ("abc")
-lengthOfLongestSubstring('bbbbb');    // 1
-lengthOfLongestSubstring('pwwkew');   // 3 ("wke")
-lengthOfLongestSubstring('abba');     // 2
+lengthOfLongestSubstring('bbbbb'); // 1
+lengthOfLongestSubstring('pwwkew'); // 3 ("wke")
+lengthOfLongestSubstring('abba'); // 2
 ```
 
 **Почему так:**

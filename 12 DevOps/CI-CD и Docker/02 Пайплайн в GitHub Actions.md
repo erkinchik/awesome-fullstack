@@ -37,10 +37,10 @@ jobs:
       - run: npm test
 
   deploy:
-    needs: test                          # only after tests pass
-    if: github.ref == 'refs/heads/main'  # not for pull requests
+    needs: test # only after tests pass
+    if: github.ref == 'refs/heads/main' # not for pull requests
     runs-on: ubuntu-latest
-    environment: production              # can require a manual approval
+    environment: production # can require a manual approval
     steps:
       - run: ./deploy.sh
         env:

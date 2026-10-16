@@ -35,7 +35,8 @@ WITH ranked AS (
   SELECT o.*,
          ROW_NUMBER() OVER (
            PARTITION BY user_id
-           ORDER BY created_at DESC, id DESC   -- tiebreaker makes the result stable
+           -- tiebreaker makes the result stable
+           ORDER BY created_at DESC, id DESC
          ) AS rn
   FROM orders o
 )

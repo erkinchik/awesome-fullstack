@@ -33,8 +33,10 @@ pick f0a1b2c address review comments
 ## Пример: чистая ветка перед PR
 
 ```bash
-git commit --fixup a1b2c3d             # creates "fixup! feat(auth): add login endpoint"
-git rebase -i --autosquash origin/main # fixup line is moved under a1b2c3d automatically
+# creates "fixup! feat(auth): add login endpoint"
+git commit --fixup a1b2c3d
+# fixup line is moved under a1b2c3d automatically
+git rebase -i --autosquash origin/main
 git push --force-with-lease
 ```
 

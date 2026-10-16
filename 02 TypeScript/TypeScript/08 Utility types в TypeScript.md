@@ -37,17 +37,17 @@ interface User {
   role: 'admin' | 'user' | 'guest';
 }
 
-type CreateUserDto = Omit<User, 'id'>;                // email, name, role
-type UpdateUserDto = Partial<CreateUserDto>;          // all optional
-type UserPreview = Pick<User, 'id' | 'name'>;         // { id: number; name: string }
-type Permissions = Record<User['role'], string[]>;    // admin, user, guest keys
-type StaffRole = Exclude<User['role'], 'guest'>;      // 'admin' | 'user'
+type CreateUserDto = Omit<User, 'id'>; // email, name, role
+type UpdateUserDto = Partial<CreateUserDto>; // all optional
+type UserPreview = Pick<User, 'id' | 'name'>; // { id: number; name: string }
+type Permissions = Record<User['role'], string[]>; // admin, user, guest keys
+type StaffRole = Exclude<User['role'], 'guest'>; // 'admin' | 'user'
 
 async function fetchUser(id: number): Promise<User> {
   return { id, email: 'a@b.com', name: 'A', role: 'user' };
 }
-type FetchArgs = Parameters<typeof fetchUser>;               // [id: number]
-type Loaded = Awaited<ReturnType<typeof fetchUser>>;         // User
+type FetchArgs = Parameters<typeof fetchUser>; // [id: number]
+type Loaded = Awaited<ReturnType<typeof fetchUser>>; // User
 ```
 
 **Почему так:**

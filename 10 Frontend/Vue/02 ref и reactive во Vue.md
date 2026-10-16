@@ -27,14 +27,14 @@ import { reactive, ref, toRefs } from 'vue';
 
 const state = reactive({ count: 0 });
 
-let { count } = state;          // plain number, disconnected
-count++;                        // state.count is still 0
+let { count } = state; // plain number, disconnected
+count++; // state.count is still 0
 
 const { count: countRef } = toRefs(state);
-countRef.value++;               // state.count === 1
+countRef.value++; // state.count === 1
 
 const user = ref({ name: 'Ann' });
-user.value = { name: 'Bob' };   // replacing the whole object is fine with ref
+user.value = { name: 'Bob' }; // replacing the whole object is fine with ref
 ```
 
 **Почему так:** реактивность живёт в `Proxy` и срабатывает при обращении к свойству через него. Деструктуризация один раз читает значение и кладёт копию примитива в обычную переменную, и дальше `Proxy` уже не участвует. `toRefs` создаёт ref'ы, которые читают и пишут через исходный объект. `ref` можно целиком переприсвоить, потому что отслеживается сама запись в `.value`.

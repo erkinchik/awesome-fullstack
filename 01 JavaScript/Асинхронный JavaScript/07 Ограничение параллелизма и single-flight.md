@@ -21,9 +21,10 @@ status: 🔴 не начал
 ```js
 const inflight = new Map();
 function fetchUser(id) {
-  if (inflight.has(id)) return inflight.get(id);              // share the in-flight promise
+  // share the in-flight promise
+  if (inflight.has(id)) return inflight.get(id);
   const p = fetchFromDB(id).finally(() => inflight.delete(id));
-  inflight.set(id, p);                                         // stored synchronously, before any await
+  inflight.set(id, p); // stored synchronously, before any await
   return p;
 }
 ```
@@ -42,12 +43,22 @@ async function runWithConcurrency(tasks, limit) {
       results[cur] = await tasks[cur]();
     }
   }
-  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(limit, tasks.length) }, worker),
+  );
   return results;
 }
 // task(id, ms) sleeps for ms, tracks how many run at once and returns id
-const tasks = [task(1, 30), task(2, 10), task(3, 20), task(4, 5), task(5, 10)];
-runWithConcurrency(tasks, 2).then((r) => console.log(r, 'max in flight:', maxRunning));
+const tasks = [
+  task(1, 30),
+  task(2, 10),
+  task(3, 20),
+  task(4, 5),
+  task(5, 10),
+];
+runWithConcurrency(tasks, 2).then((r) =>
+  console.log(r, 'max in flight:', maxRunning),
+);
 ```
 
 ```text

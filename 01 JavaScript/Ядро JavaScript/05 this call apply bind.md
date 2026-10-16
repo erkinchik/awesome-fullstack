@@ -29,8 +29,12 @@ status: 🔴 не начал
 'use strict';
 const user = {
   name: 'Alice',
-  greet() { return this?.name; },
-  later() { setTimeout(() => console.log('arrow:', this.name)); },
+  greet() {
+    return this?.name;
+  },
+  later() {
+    setTimeout(() => console.log('arrow:', this.name));
+  },
 };
 const fn = user.greet;
 console.log(user.greet());

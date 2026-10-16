@@ -25,15 +25,17 @@ status: 🔴 не начал
 @Injectable()
 export class OrdersService {
   constructor(
-    private readonly payments: PaymentsService,   // resolved by class type
-    @Inject('CONFIG') private readonly config: AppConfig, // resolved by string token
+    private readonly payments: PaymentsService, // resolved by class type
+    // resolved by string token
+    @Inject('CONFIG') private readonly config: AppConfig,
   ) {}
 }
 
 @Module({
   providers: [
     OrdersService,
-    PaymentsService, // shorthand for { provide: PaymentsService, useClass: PaymentsService }
+    // shorthand for { provide: PaymentsService, useClass: PaymentsService }
+    PaymentsService,
     { provide: 'CONFIG', useValue: { currency: 'USD' } },
   ],
 })

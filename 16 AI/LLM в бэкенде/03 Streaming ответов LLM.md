@@ -23,8 +23,15 @@ status: 🔴 не начал
 
 ```ts
 @Post('chat/stream')
-async stream(@Body() dto: ChatDto, @Res() res: Response): Promise<void> {
-  res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no' });
+async stream(
+  @Body() dto: ChatDto,
+  @Res() res: Response,
+): Promise<void> {
+  res.set({
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache',
+    'X-Accel-Buffering': 'no',
+  });
   res.flushHeaders();
 
   const stream = this.client.messages.stream({
@@ -33,16 +40,27 @@ async stream(@Body() dto: ChatDto, @Res() res: Response): Promise<void> {
     messages: dto.messages,
   });
   let clientGone = false;
-  res.on('close', () => { clientGone = true; stream.abort(); }); // stop paying for unread tokens
+  res.on('close', () => {
+    clientGone = true;
+    stream.abort();
+  }); // stop paying for unread tokens
 
-  stream.on('text', (delta) => res.write(`data: ${JSON.stringify({ delta })}\n\n`));
+  stream.on('text', (delta) =>
+    res.write(`data: ${JSON.stringify({ delta })}\n\n`),
+  );
   try {
     const final = await stream.finalMessage();
-    res.write(`event: done\ndata: ${JSON.stringify({ stopReason: final.stop_reason })}\n\n`);
+    res.write(
+      `event: done\ndata: ${JSON.stringify({
+        stopReason: final.stop_reason,
+      })}\n\n`,
+    );
   } catch (err) {
     if (!clientGone) {
       this.logger.error({ msg: 'LLM stream failed', err });
-      res.write(`event: error\ndata: {"message":"generation failed"}\n\n`);
+      res.write(
+        `event: error\ndata: {"message":"generation failed"}\n\n`,
+      );
     }
   } finally {
     res.end();

@@ -28,7 +28,11 @@ status: 🔴 не начал
 const { readFile } = require('node:fs/promises');
 
 console.log('start');
-const p = Promise.all([readFile('a.txt'), readFile('b.txt'), readFile('c.txt')]);
+const p = Promise.all([
+  readFile('a.txt'),
+  readFile('b.txt'),
+  readFile('c.txt'),
+]);
 console.log('reading started');
 p.then(() => console.log('all files read'));
 // start → reading started → all files read

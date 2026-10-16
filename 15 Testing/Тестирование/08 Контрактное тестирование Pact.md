@@ -22,7 +22,10 @@ status: 🔴 не начал
 ## Пример: сторона потребителя
 
 ```ts
-const provider = new PactV3({ consumer: 'OrderService', provider: 'UserService' });
+const provider = new PactV3({
+  consumer: 'OrderService',
+  provider: 'UserService',
+});
 
 it('gets user profile', async () => {
   await provider

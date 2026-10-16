@@ -23,17 +23,21 @@ import { shallowRef, triggerRef } from 'vue';
 const rows = shallowRef([]);
 
 async function load() {
-  rows.value = await api.getRows();     // ✅ replacing .value triggers update
+  rows.value = await api.getRows(); // ✅ replacing .value triggers update
 }
 
 function addRow(row) {
-  rows.value.push(row);                  // ❌ not tracked by shallowRef
-  triggerRef(rows);                      // ✅ force the update manually
+  rows.value.push(row); // ❌ not tracked by shallowRef
+  triggerRef(rows); // ✅ force the update manually
 }
 ```
 
 ```vue
-<div v-for="row in rows" :key="row.id" v-memo="[row.id === selectedId]">
+<div
+  v-for="row in rows"
+  :key="row.id"
+  v-memo="[row.id === selectedId]"
+>
   <HeavyRow :row="row" :selected="row.id === selectedId" />
 </div>
 ```

@@ -28,7 +28,8 @@ mapping(address => uint256) public balances;
 function withdrawBad() external {
     uint256 amount = balances[msg.sender];
     require(amount > 0, "nothing");
-    (bool ok, ) = msg.sender.call{value: amount}("");  // attacker re-enters here
+    // attacker re-enters here
+    (bool ok, ) = msg.sender.call{value: amount}("");
     require(ok, "send failed");
     balances[msg.sender] = 0;                          // too late
 }

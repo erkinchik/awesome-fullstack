@@ -21,20 +21,27 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-enum Role { Admin = 'ADMIN', User = 'USER' }
+enum Role {
+  Admin = 'ADMIN',
+  User = 'USER',
+}
 function canEdit(role: Role) {}
-canEdit(Role.Admin);  // OK
-canEdit('ADMIN');     // Error: '"ADMIN"' is not assignable to parameter of type 'Role'
+canEdit(Role.Admin); // OK
+// Error: '"ADMIN"' is not assignable to parameter of type 'Role'
+canEdit('ADMIN');
 
 const ROLE = { Admin: 'ADMIN', User: 'USER' } as const;
 type RoleValue = (typeof ROLE)[keyof typeof ROLE]; // 'ADMIN' | 'USER'
 function canView(role: RoleValue) {}
-canView(ROLE.Admin);  // OK
-canView('ADMIN');     // OK: raw string from the API fits too
-Object.values(ROLE);  // ['ADMIN', 'USER'] — iterable at runtime
+canView(ROLE.Admin); // OK
+canView('ADMIN'); // OK: raw string from the API fits too
+Object.values(ROLE); // ['ADMIN', 'USER'] — iterable at runtime
 
-enum Status { Draft, Published }
-Status[0];            // 'Draft' — reverse mapping, numeric enums only
+enum Status {
+  Draft,
+  Published,
+}
+Status[0]; // 'Draft' — reverse mapping, numeric enums only
 ```
 
 **Почему так:**

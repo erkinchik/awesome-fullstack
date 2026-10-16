@@ -31,14 +31,36 @@ status: 🔴 не начал
 ## Пример: mobile-first
 
 ```css
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
-.cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
 
-@media (min-width: 768px)  { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
-h1 { font-size: clamp(1.5rem, 4vw, 3rem); }
-img { max-width: 100%; height: auto; }
+h1 {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
 ```
 
 **Почему так:**

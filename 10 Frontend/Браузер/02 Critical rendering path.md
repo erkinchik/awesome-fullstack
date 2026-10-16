@@ -24,16 +24,24 @@ status: 🔴 не начал
 ```html
 <head>
   <!-- 1. Critical above-the-fold styles inline: no extra round trip -->
-  <style>body { margin: 0 } .hero { min-height: 60vh }</style>
+  <style>
+    body { margin: 0 } .hero { min-height: 60vh }
+  </style>
 
   <!-- 2. Non-critical CSS does not block rendering -->
-  <link rel="stylesheet" href="print.css" media="print">
+  <link rel="stylesheet" href="print.css" media="print" />
 
   <!-- 3. App script does not block the parser -->
   <script defer src="app.js"></script>
 
   <!-- 4. Start the font download early -->
-  <link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+  <link
+    rel="preload"
+    as="font"
+    href="/inter.woff2"
+    type="font/woff2"
+    crossorigin
+  />
 </head>
 ```
 

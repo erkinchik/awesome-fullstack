@@ -27,10 +27,14 @@ status: 🔴 не начал
 
 ```ts
 const hash = await walletClient.writeContract({
-  address: USDC, abi: erc20Abi, functionName: 'transfer',
+  address: USDC,
+  abi: erc20Abi,
+  functionName: 'transfer',
   args: [bob, 1_000_000_000n], // more than the balance
 });
-const receipt = await publicClient.waitForTransactionReceipt({ hash });
+const receipt = await publicClient.waitForTransactionReceipt({
+  hash,
+});
 console.log(receipt.status); // 'reverted'
 ```
 

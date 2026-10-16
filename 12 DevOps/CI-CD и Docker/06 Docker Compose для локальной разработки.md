@@ -21,9 +21,10 @@ status: 🔴 не начал
 services:
   api:
     build: .
-    ports: ["3000:3000"]
+    ports: ['3000:3000']
     environment:
-      DATABASE_URL: postgresql://app:app@db:5432/app   # "db" is the service name
+      # "db" is the service name
+      DATABASE_URL: postgresql://app:app@db:5432/app
     depends_on:
       db:
         condition: service_healthy
@@ -37,7 +38,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "app"]
+      test: ['CMD', 'pg_isready', '-U', 'app']
       interval: 5s
       retries: 5
 

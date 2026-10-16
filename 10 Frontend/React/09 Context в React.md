@@ -18,7 +18,9 @@ status: 🔴 не начал
 ## Пример: один большой контекст
 
 ```tsx
-const AppContext = createContext<{ user: User; theme: Theme } | null>(null);
+const AppContext = createContext<{ user: User; theme: Theme } | null>(
+  null,
+);
 
 function AppProvider({ children }: { children: React.ReactNode }) {
   const [user] = useState(initialUser);

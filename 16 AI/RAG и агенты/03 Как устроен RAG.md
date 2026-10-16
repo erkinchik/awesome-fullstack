@@ -28,20 +28,23 @@ const chunks = await this.retriever.search(question, { topK: 5 });
 const response = await this.anthropic.messages.create({
   model: 'claude-sonnet-5-5',
   max_tokens: 1024,
-  system: 'Answer only from the provided sources. If they do not contain the answer, say so.',
-  messages: [{
-    role: 'user',
-    content: [
-      ...chunks.map((c) => ({
-        type: 'search_result' as const,
-        source: c.url,
-        title: c.title,
-        content: [{ type: 'text' as const, text: c.text }],
-        citations: { enabled: true },
-      })),
-      { type: 'text' as const, text: question },
-    ],
-  }],
+  system:
+    'Answer only from the provided sources. If they do not contain the answer, say so.',
+  messages: [
+    {
+      role: 'user',
+      content: [
+        ...chunks.map((c) => ({
+          type: 'search_result' as const,
+          source: c.url,
+          title: c.title,
+          content: [{ type: 'text' as const, text: c.text }],
+          citations: { enabled: true },
+        })),
+        { type: 'text' as const, text: question },
+      ],
+    },
+  ],
 });
 ```
 

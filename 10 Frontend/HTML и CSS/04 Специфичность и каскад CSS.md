@@ -35,11 +35,21 @@ status: 🔴 не начал
 ```
 
 ```css
-p                { color: black;  } /* (0,0,1) */
-.container p     { color: green;  } /* (0,1,1) */
-#box .paragraph  { color: purple; } /* (1,1,0) */
-#text.special    { color: pink;   } /* (1,1,0) */
-#box #text       { color: red;    } /* (2,0,0) */
+p {
+  color: black;
+} /* (0,0,1) */
+.container p {
+  color: green;
+} /* (0,1,1) */
+#box .paragraph {
+  color: purple;
+} /* (1,1,0) */
+#text.special {
+  color: pink;
+} /* (1,1,0) */
+#box #text {
+  color: red;
+} /* (2,0,0) */
 ```
 
 **Почему так:**

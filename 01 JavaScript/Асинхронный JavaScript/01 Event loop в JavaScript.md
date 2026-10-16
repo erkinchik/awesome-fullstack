@@ -29,7 +29,10 @@ Promise.resolve().then(() => console.log('3 - microtask'));
 console.log('2 - sync end');
 
 const start = Date.now();
-setTimeout(() => console.log('timer late:', Date.now() - start >= 200), 0);
+setTimeout(
+  () => console.log('timer late:', Date.now() - start >= 200),
+  0,
+);
 while (Date.now() - start < 200) {} // blocks the only thread
 ```
 

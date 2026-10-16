@@ -29,7 +29,9 @@ describe('POST /users', () => {
   let app: INestApplication;
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const moduleRef = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
     app = moduleRef.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
     await app.init();
@@ -42,12 +44,18 @@ describe('POST /users', () => {
       .post('/users')
       .send({ email: 'new@test.com', password: 'Password1!' })
       .expect(201);
-    expect(res.body).toMatchObject({ id: expect.any(Number), email: 'new@test.com' });
+    expect(res.body).toMatchObject({
+      id: expect.any(Number),
+      email: 'new@test.com',
+    });
     expect(res.body).not.toHaveProperty('password');
   });
 
   it('returns 400 for invalid email', () =>
-    request(app.getHttpServer()).post('/users').send({ email: 'nope' }).expect(400));
+    request(app.getHttpServer())
+      .post('/users')
+      .send({ email: 'nope' })
+      .expect(400));
 });
 ```
 

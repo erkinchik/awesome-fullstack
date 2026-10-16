@@ -27,7 +27,7 @@ status: 🔴 не начал
 ```ts
 // the health check says "alive", yet users are suffering
 app.get('/health/ready', async (_req, res) => {
-  await db.ping();               // DB responds -> 200
+  await db.ping(); // DB responds -> 200
   res.json({ status: 'ok' });
 });
 // meanwhile: p99 latency of POST /orders = 8s, 12% of payments fail

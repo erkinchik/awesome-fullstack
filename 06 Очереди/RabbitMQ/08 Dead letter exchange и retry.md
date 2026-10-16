@@ -25,22 +25,29 @@ status: 🔴 не начал
 ## Пример: три попытки с паузой 10 секунд
 
 ```ts
-await ch.assertQueue('orders', { durable: true,
-  arguments: { 'x-dead-letter-exchange': 'orders.dlx' } });   // final failures
-await ch.assertQueue('orders.retry', { durable: true, arguments: {
-  'x-message-ttl': 10_000,                                    // wait 10 s
-  'x-dead-letter-exchange': '',                               // then back via default exchange
-  'x-dead-letter-routing-key': 'orders',
-} });
+await ch.assertQueue('orders', {
+  durable: true,
+  arguments: { 'x-dead-letter-exchange': 'orders.dlx' },
+}); // final failures
+await ch.assertQueue('orders.retry', {
+  durable: true,
+  arguments: {
+    'x-message-ttl': 10_000, // wait 10 s
+    'x-dead-letter-exchange': '', // then back via default exchange
+    'x-dead-letter-routing-key': 'orders',
+  },
+});
 
 // in the consumer, on error:
 const attempt = Number(msg.properties.headers?.['x-attempt'] ?? 0);
 if (attempt < 3) {
-  ch.sendToQueue('orders.retry', msg.content,
-    { persistent: true, headers: { 'x-attempt': attempt + 1 } });
-  ch.ack(msg);                       // original is replaced by the retry copy
+  ch.sendToQueue('orders.retry', msg.content, {
+    persistent: true,
+    headers: { 'x-attempt': attempt + 1 },
+  });
+  ch.ack(msg); // original is replaced by the retry copy
 } else {
-  ch.nack(msg, false, false);        // give up → orders.dlx → orders.dlq
+  ch.nack(msg, false, false); // give up → orders.dlx → orders.dlq
 }
 ```
 

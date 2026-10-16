@@ -24,13 +24,13 @@ status: 🔴 не начал
 ```js
 const s = 'привет';
 const buf = Buffer.from(s, 'utf8');
-console.log(s.length, buf.length);  // 6 12
+console.log(s.length, buf.length); // 6 12
 console.log(buf.toString('base64')); // 0L/RgNC40LLQtdGC
 
 const full = Buffer.from('Hello World');
-const part = full.subarray(0, 5);    // view, not a copy
-part[0] = 0x4a;                      // 'J'
-console.log(full.toString());        // Jello World
+const part = full.subarray(0, 5); // view, not a copy
+part[0] = 0x4a; // 'J'
+console.log(full.toString()); // Jello World
 ```
 
 **Почему так:**

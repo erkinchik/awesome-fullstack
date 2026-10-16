@@ -28,7 +28,12 @@ status: 🔴 не начал
 ```js
 // counter.cjs
 let count = 0;
-module.exports = { count, inc: () => { count++; } };
+module.exports = {
+  count,
+  inc: () => {
+    count++;
+  },
+};
 // main.cjs
 const counter = require('./counter.cjs');
 counter.inc();
@@ -36,7 +41,9 @@ console.log('cjs:', counter.count);
 
 // counter.mjs
 export let count = 0;
-export function inc() { count++; }
+export function inc() {
+  count++;
+}
 // main.mjs
 import { count, inc } from './counter.mjs';
 inc();

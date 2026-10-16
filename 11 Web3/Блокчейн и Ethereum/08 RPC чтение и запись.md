@@ -27,12 +27,18 @@ status: 🔴 не начал
 ```ts
 // read: one RPC call, free, no wallet
 const balance = await publicClient.readContract({
-  address: USDC, abi: erc20Abi, functionName: 'balanceOf', args: [user],
+  address: USDC,
+  abi: erc20Abi,
+  functionName: 'balanceOf',
+  args: [user],
 });
 
 // write: signed by the wallet, costs gas, waits for a block
 const hash = await walletClient.writeContract({
-  address: USDC, abi: erc20Abi, functionName: 'transfer', args: [bob, 1_000_000n],
+  address: USDC,
+  abi: erc20Abi,
+  functionName: 'transfer',
+  args: [bob, 1_000_000n],
 });
 await publicClient.waitForTransactionReceipt({ hash });
 ```

@@ -39,8 +39,8 @@ function isAnagram(s, t) {
 }
 
 isAnagram('anagram', 'nagaram'); // true
-isAnagram('rat', 'car');         // false
-isAnagram('aab', 'abb');         // false
+isAnagram('rat', 'car'); // false
+isAnagram('aab', 'abb'); // false
 ```
 
 **Почему так:**

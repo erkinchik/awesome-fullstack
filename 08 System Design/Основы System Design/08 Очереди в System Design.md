@@ -30,16 +30,24 @@ Client → API ──► queue "resize-image" ──► worker 1..N ──► S3
 const resizeQueue = new Queue('resize-image', { connection });
 
 // API: enqueue and return immediately
-await resizeQueue.add('resize', { imageId }, {
-  attempts: 3,
-  backoff: { type: 'exponential', delay: 1000 },
-});
+await resizeQueue.add(
+  'resize',
+  { imageId },
+  {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 1000 },
+  },
+);
 return { status: 202, jobId };
 
 // Worker: a separate process
-new Worker('resize-image', async (job) => {
-  await resizeAndUpload(job.data.imageId); // must be idempotent
-}, { connection });
+new Worker(
+  'resize-image',
+  async (job) => {
+    await resizeAndUpload(job.data.imageId); // must be idempotent
+  },
+  { connection },
+);
 ```
 
 **Почему так:**

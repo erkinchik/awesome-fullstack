@@ -26,17 +26,23 @@ status: 🔴 не начал
 ```ts
 // ethers v6
 const contract = new ethers.Contract(USDC, erc20Abi, provider);
-const balance: bigint = await contract.balanceOf(user);           // types are loose
+const balance: bigint = await contract.balanceOf(user); // types are loose
 
 // viem
 const balance = await publicClient.readContract({
-  address: USDC, abi: erc20Abi, functionName: 'balanceOf', args: [user],
-});                                                               // bigint, inferred from ABI
+  address: USDC,
+  abi: erc20Abi,
+  functionName: 'balanceOf',
+  args: [user],
+}); // bigint, inferred from ABI
 
 // wagmi (React)
 const { data: balance, isLoading } = useReadContract({
-  address: USDC, abi: erc20Abi, functionName: 'balanceOf', args: [user],
-});                                                               // cached, deduped, refetched
+  address: USDC,
+  abi: erc20Abi,
+  functionName: 'balanceOf',
+  args: [user],
+}); // cached, deduped, refetched
 ```
 
 **Почему так:**

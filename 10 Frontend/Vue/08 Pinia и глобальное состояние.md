@@ -25,7 +25,9 @@ status: 🔴 не начал
 export const useUserStore = defineStore('user', () => {
   const user = ref(null);
   const isLoggedIn = computed(() => user.value !== null);
-  async function login(creds) { user.value = await api.login(creds); }
+  async function login(creds) {
+    user.value = await api.login(creds);
+  }
   return { user, isLoggedIn, login };
 });
 ```
@@ -34,9 +36,9 @@ export const useUserStore = defineStore('user', () => {
 // in a component
 const store = useUserStore();
 
-const { user } = store;                          // ❌ loses reactivity
+const { user } = store; // ❌ loses reactivity
 const { user: userRef, isLoggedIn } = storeToRefs(store); // ✅ refs
-const { login } = store;                         // functions can be destructured
+const { login } = store; // functions can be destructured
 ```
 
 **Почему так:** store — это reactive-объект. Деструктуризация читает значение один раз и теряет связь, как у любого `reactive`. `storeToRefs` превращает state и getters в ref'ы, связанные со store. Actions — обычные функции, им реактивность не нужна.

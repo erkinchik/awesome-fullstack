@@ -26,10 +26,10 @@ status: 🔴 не начал
 export default function BlogPage() {
   return (
     <>
-      <h1>Our Blog</h1>                     {/* static: in the shell */}
-      <BlogPosts />                         {/* cached: in the shell */}
+      <h1>Our Blog</h1> {/* static: in the shell */}
+      <BlogPosts /> {/* cached: in the shell */}
       <Suspense fallback={<p>Loading preferences...</p>}>
-        <UserPreferences />                 {/* per request: streamed */}
+        <UserPreferences /> {/* per request: streamed */}
       </Suspense>
     </>
   );
@@ -40,7 +40,13 @@ async function BlogPosts() {
   cacheLife('hours');
   cacheTag('posts');
   const posts = await db.post.findMany();
-  return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;
+  return (
+    <ul>
+      {posts.map((p) => (
+        <li key={p.id}>{p.title}</li>
+      ))}
+    </ul>
+  );
 }
 
 async function UserPreferences() {

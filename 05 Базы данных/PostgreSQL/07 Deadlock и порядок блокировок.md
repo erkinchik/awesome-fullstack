@@ -37,8 +37,14 @@ async function transfer(from: number, to: number, amount: number) {
     'SELECT id FROM accounts WHERE id = ANY($1) ORDER BY id FOR UPDATE',
     [[from, to]],
   );
-  await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [amount, from]);
-  await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [amount, to]);
+  await client.query(
+    'UPDATE accounts SET balance = balance - $1 WHERE id = $2',
+    [amount, from],
+  );
+  await client.query(
+    'UPDATE accounts SET balance = balance + $1 WHERE id = $2',
+    [amount, to],
+  );
   await client.query('COMMIT');
 }
 ```

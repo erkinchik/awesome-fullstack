@@ -22,7 +22,11 @@ status: 🔴 не начал
 ## Пример
 
 ```js
-const original = { name: 'Alice', address: { city: 'NYC' }, created: new Date(0) };
+const original = {
+  name: 'Alice',
+  address: { city: 'NYC' },
+  created: new Date(0),
+};
 
 const shallow = { ...original };
 shallow.address.city = 'LA';

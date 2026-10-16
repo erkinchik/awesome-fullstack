@@ -18,7 +18,8 @@ git cherry-pick a1b2c3d              # one commit
 git cherry-pick a1b2c3d..f6e5d4c     # range, a1b2c3d itself NOT included
 git cherry-pick a1b2c3d^..f6e5d4c    # range, a1b2c3d included
 git cherry-pick -n a1b2c3d           # apply changes, don't commit yet
-git cherry-pick -x a1b2c3d           # add "(cherry picked from commit ...)" to message
+# add "(cherry picked from commit ...)" to message
+git cherry-pick -x a1b2c3d
 ```
 
 ## Пример: hotfix в старый релиз

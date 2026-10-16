@@ -29,21 +29,25 @@ function insert(root, val) {
 }
 
 function search(root, val) {
-  while (root && root.val !== val) root = val < root.val ? root.left : root.right;
+  while (root && root.val !== val)
+    root = val < root.val ? root.left : root.right;
   return root;
 }
 
 function inorder(root, out = []) {
   if (!root) return out;
-  inorder(root.left, out); out.push(root.val); inorder(root.right, out);
+  inorder(root.left, out);
+  out.push(root.val);
+  inorder(root.right, out);
   return out;
 }
 
 let root = null;
-for (const v of [8, 3, 10, 1, 6, 14, 4, 7, 13]) root = insert(root, v);
-inorder(root);    // [1, 3, 4, 6, 7, 8, 10, 13, 14]
-search(root, 6);  // node with val 6
-search(root, 5);  // null
+for (const v of [8, 3, 10, 1, 6, 14, 4, 7, 13])
+  root = insert(root, v);
+inorder(root); // [1, 3, 4, 6, 7, 8, 10, 13, 14]
+search(root, 6); // node with val 6
+search(root, 5); // null
 ```
 
 **Почему так:**

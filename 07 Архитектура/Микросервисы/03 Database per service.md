@@ -28,12 +28,14 @@ order-service хранит только `userId`, а имя живёт в user-s
 
 ```ts
 @EventPattern('user_updated')
-async onUserUpdated(@Payload() e: { userId: string; name: string; version: number }) {
+async onUserUpdated(
+  @Payload() e: { userId: string; name: string; version: number },
+) {
   await this.dataSource.query(
     `INSERT INTO customer_view (user_id, name, version) VALUES ($1, $2, $3)
-     ON CONFLICT (user_id) DO UPDATE
-       SET name = EXCLUDED.name, version = EXCLUDED.version
-       WHERE customer_view.version < EXCLUDED.version`,
+   ON CONFLICT (user_id) DO UPDATE
+     SET name = EXCLUDED.name, version = EXCLUDED.version
+     WHERE customer_view.version < EXCLUDED.version`,
     [e.userId, e.name, e.version],
   );
 }

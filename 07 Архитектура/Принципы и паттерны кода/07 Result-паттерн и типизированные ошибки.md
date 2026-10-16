@@ -24,19 +24,27 @@ type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
 type ChargeError = 'INSUFFICIENT_FUNDS' | 'CARD_EXPIRED';
 
-function charge(card: Card, amount: number): Result<Receipt, ChargeError> {
-  if (card.expiresAt < new Date()) return { ok: false, error: 'CARD_EXPIRED' };
-  if (card.balance < amount) return { ok: false, error: 'INSUFFICIENT_FUNDS' };
+function charge(
+  card: Card,
+  amount: number,
+): Result<Receipt, ChargeError> {
+  if (card.expiresAt < new Date())
+    return { ok: false, error: 'CARD_EXPIRED' };
+  if (card.balance < amount)
+    return { ok: false, error: 'INSUFFICIENT_FUNDS' };
   return { ok: true, value: { amount, at: new Date() } };
 }
 
 const result = charge(card, 100);
 if (!result.ok) {
   switch (result.error) {
-    case 'INSUFFICIENT_FUNDS': throw new UnprocessableEntityException('Not enough money');
-    case 'CARD_EXPIRED':       throw new BadRequestException('Card expired');
+    case 'INSUFFICIENT_FUNDS':
+      throw new UnprocessableEntityException('Not enough money');
+    case 'CARD_EXPIRED':
+      throw new BadRequestException('Card expired');
     default: {
-      const unreachable: never = result.error; // compile error if a new code is added
+      // compile error if a new code is added
+      const unreachable: never = result.error;
       throw new Error(`Unhandled: ${unreachable}`);
     }
   }

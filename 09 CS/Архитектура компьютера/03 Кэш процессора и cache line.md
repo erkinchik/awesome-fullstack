@@ -28,10 +28,18 @@ const n = 4096;
 const m = new Float64Array(n * n); // row-major: row 0, then row 1, ...
 
 let sum = 0;
-for (let i = 0; i < n; i++)          // ✅ by rows: neighbours in memory
+for (
+  let i = 0;
+  i < n;
+  i++ // ✅ by rows: neighbours in memory
+)
   for (let j = 0; j < n; j++) sum += m[i * n + j];
 
-for (let j = 0; j < n; j++)          // ❌ by columns: jump of n * 8 bytes each step
+for (
+  let j = 0;
+  j < n;
+  j++ // ❌ by columns: jump of n * 8 bytes each step
+)
   for (let i = 0; i < n; i++) sum += m[i * n + j];
 ```
 

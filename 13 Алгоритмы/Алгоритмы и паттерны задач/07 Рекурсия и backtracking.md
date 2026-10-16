@@ -30,23 +30,23 @@ function chooseBestSum(t, k, ls) {
   let best = null;
   const path = [];
   function backtrack(start, sum) {
-    if (sum > t) return;                // prune: already too far
+    if (sum > t) return; // prune: already too far
     if (path.length === k) {
       if (best === null || sum > best) best = sum;
       return;
     }
     for (let i = start; i < ls.length; i++) {
-      path.push(ls[i]);                 // choose
-      backtrack(i + 1, sum + ls[i]);    // explore
-      path.pop();                       // un-choose
+      path.push(ls[i]); // choose
+      backtrack(i + 1, sum + ls[i]); // explore
+      path.pop(); // un-choose
     }
   }
   backtrack(0, 0);
   return best;
 }
 
-chooseBestSum(163, 3, [50, 55, 56, 57, 58]);       // 163
-chooseBestSum(163, 3, [50]);                       // null
+chooseBestSum(163, 3, [50, 55, 56, 57, 58]); // 163
+chooseBestSum(163, 3, [50]); // null
 chooseBestSum(230, 3, [91, 74, 73, 85, 73, 81, 87]); // 228
 ```
 

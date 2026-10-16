@@ -27,13 +27,14 @@ const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 
 <Suspense fallback={<Loader />}>
   <AboutPage />
-</Suspense>
+</Suspense>;
 ```
 
 ```js
 // tree shaking: import only what you use
-import { debounce } from 'lodash-es';  // ✅ ESM: only debounce gets into the bundle
-import _ from 'lodash';                // ❌ CommonJS: the whole library is bundled
+// ✅ ESM: only debounce gets into the bundle
+import { debounce } from 'lodash-es';
+import _ from 'lodash'; // ❌ CommonJS: the whole library is bundled
 ```
 
 **Почему так:**

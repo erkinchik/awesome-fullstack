@@ -30,7 +30,10 @@ const verifier = CognitoJwtVerifier.create({
 export async function authenticate(token: string) {
   // checks signature against the pool's JWKS, expiry, issuer, token_use and client_id
   const payload = await verifier.verify(token);
-  return { userId: payload.sub, groups: payload['cognito:groups'] ?? [] };
+  return {
+    userId: payload.sub,
+    groups: payload['cognito:groups'] ?? [],
+  };
 }
 ```
 

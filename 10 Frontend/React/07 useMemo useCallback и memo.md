@@ -18,14 +18,19 @@ status: 🔴 не начал
 ## Пример: memo без стабильной функции
 
 ```tsx
-const Child = memo(function Child({ onClick }: { onClick: () => void }) {
+const Child = memo(function Child({
+  onClick,
+}: {
+  onClick: () => void;
+}) {
   console.log('Child render');
   return <button onClick={onClick}>Child</button>;
 });
 
 function Parent() {
   const [count, setCount] = useState(0);
-  const handleClick = () => console.log('clicked'); // new function on every render
+  // new function on every render
+  const handleClick = () => console.log('clicked');
   // const handleClick = useCallback(() => console.log('clicked'), []);
   return (
     <>

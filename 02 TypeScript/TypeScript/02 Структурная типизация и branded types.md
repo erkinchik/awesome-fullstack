@@ -21,7 +21,10 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-interface User { name: string; email: string }
+interface User {
+  name: string;
+  email: string;
+}
 function sendWelcome(u: User) {}
 
 const c = { name: 'Bob', email: 'b@b.com', orders: [] };
@@ -34,9 +37,10 @@ type OrderId = string & { readonly __brand: 'OrderId' };
 const toUserId = (s: string) => s as UserId; // the only place with a cast
 
 function getUser(id: UserId) {}
-getUser(toUserId('u_1'));      // OK
-getUser('u_1');                // Error: 'string' is not assignable to 'UserId'
-getUser('o_9' as OrderId);     // Error: '"OrderId"' is not assignable to '"UserId"'
+getUser(toUserId('u_1')); // OK
+getUser('u_1'); // Error: 'string' is not assignable to 'UserId'
+// Error: '"OrderId"' is not assignable to '"UserId"'
+getUser('o_9' as OrderId);
 ```
 
 **Почему так:**

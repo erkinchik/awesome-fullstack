@@ -30,16 +30,16 @@ spec:
       app: api
   strategy:
     rollingUpdate:
-      maxSurge: 1        # one extra pod during rollout
-      maxUnavailable: 0  # never go below 3 ready pods
+      maxSurge: 1 # one extra pod during rollout
+      maxUnavailable: 0 # never go below 3 ready pods
   template:
     metadata:
       labels:
-        app: api         # must match the selector
+        app: api # must match the selector
     spec:
       containers:
         - name: api
-          image: registry.example.com/api:1.4.2   # immutable tag, not latest
+          image: registry.example.com/api:1.4.2 # immutable tag, not latest
           ports: [{ containerPort: 3000 }]
 ```
 

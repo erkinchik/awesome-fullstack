@@ -31,9 +31,11 @@ window              ← BOM, global object
 
 ```js
 const live = document.getElementsByClassName('item'); // live HTMLCollection
-const snap = document.querySelectorAll('.item');      // static NodeList
+const snap = document.querySelectorAll('.item'); // static NodeList
 
-document.body.append(Object.assign(document.createElement('div'), { className: 'item' }));
+document.body.append(
+  Object.assign(document.createElement('div'), { className: 'item' }),
+);
 
 live.length; // grew by 1
 snap.length; // unchanged

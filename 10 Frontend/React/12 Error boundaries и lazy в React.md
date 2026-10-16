@@ -29,12 +29,16 @@ type Props = { fallback: ReactNode; children: ReactNode };
 
 class ErrorBoundary extends Component<Props, { hasError: boolean }> {
   state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
   componentDidCatch(error: Error, info: ErrorInfo) {
     logError(error, info.componentStack);
   }
   render() {
-    return this.state.hasError ? this.props.fallback : this.props.children;
+    return this.state.hasError
+      ? this.props.fallback
+      : this.props.children;
   }
 }
 

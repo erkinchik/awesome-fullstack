@@ -26,10 +26,14 @@ status: 🔴 не начал
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const s3 = new S3Client({ region: 'eu-central-1' }); // credentials from the IAM role
+// credentials from the IAM role
+const s3 = new S3Client({ region: 'eu-central-1' });
 
 export async function getUploadUrl(userId: string) {
-  const command = new PutObjectCommand({ Bucket: 'my-app-uploads', Key: `avatars/${userId}.png` });
+  const command = new PutObjectCommand({
+    Bucket: 'my-app-uploads',
+    Key: `avatars/${userId}.png`,
+  });
   return getSignedUrl(s3, command, { expiresIn: 300 }); // valid for 5 minutes
 }
 ```

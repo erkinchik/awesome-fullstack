@@ -33,7 +33,9 @@ it('throws for missing user', () => {
 
 // ✅ the test waits for the rejection
 it('throws for missing user', async () => {
-  await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
+  await expect(service.findOne(999)).rejects.toThrow(
+    NotFoundException,
+  );
 });
 
 describe('rate limiter', () => {
@@ -41,7 +43,10 @@ describe('rate limiter', () => {
   afterEach(() => jest.useRealTimers());
 
   it('resets limit after the window', () => {
-    const limiter = new RateLimiter({ maxRequests: 2, windowMs: 60_000 });
+    const limiter = new RateLimiter({
+      maxRequests: 2,
+      windowMs: 60_000,
+    });
     limiter.check('u1');
     limiter.check('u1');
     expect(() => limiter.check('u1')).toThrow('Rate limit exceeded');

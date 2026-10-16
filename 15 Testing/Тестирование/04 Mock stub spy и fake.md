@@ -26,7 +26,9 @@ status: 🔴 не начал
 
 ```ts
 // Stub: canned answer, we assert on the result
-const repo = { findOne: async (id: number) => ({ id, email: 'a@test.com' }) };
+const repo = {
+  findOne: async (id: number) => ({ id, email: 'a@test.com' }),
+};
 
 // Mock: we assert on the interaction
 const mailer = { sendWelcome: jest.fn() };
@@ -41,8 +43,13 @@ spy.mockRestore();
 // Fake: simple but working implementation
 class InMemoryUserRepo implements UserRepository {
   private users = new Map<number, User>();
-  async save(u: User) { this.users.set(u.id, u); return u; }
-  async findOne(id: number) { return this.users.get(id) ?? null; }
+  async save(u: User) {
+    this.users.set(u.id, u);
+    return u;
+  }
+  async findOne(id: number) {
+    return this.users.get(id) ?? null;
+  }
 }
 ```
 

@@ -24,22 +24,28 @@ status: 🔴 не начал
 
 ```ts
 const SearchFilters = z.object({
-  category: z.string().nullable(), brand: z.string().nullable(),
-  color: z.string().nullable(), maxPrice: z.number().nullable(),
+  category: z.string().nullable(),
+  brand: z.string().nullable(),
+  color: z.string().nullable(),
+  maxPrice: z.number().nullable(),
 });
 
-async function parseQuery(query: string): Promise<z.infer<typeof SearchFilters> | null> {
+async function parseQuery(
+  query: string,
+): Promise<z.infer<typeof SearchFilters> | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await client.messages.parse({
       model: 'claude-haiku-5-5',
       max_tokens: 512,
-      system: 'Extract product search filters from the user query. Use null when a filter is not mentioned.',
+      system:
+        'Extract product search filters from the user query. Use null when a filter is not mentioned.',
       messages: [{ role: 'user', content: query }],
       output_config: { format: zodOutputFormat(SearchFilters) },
     });
     const filters = res.parsed_output;
     if (res.stop_reason !== 'end_turn' || !filters) continue;
-    if (filters.maxPrice !== null && filters.maxPrice <= 0) continue; // business rule, not in schema
+    // business rule, not in schema
+    if (filters.maxPrice !== null && filters.maxPrice <= 0) continue;
     return filters;
   }
   return null; // caller falls back to plain full-text search

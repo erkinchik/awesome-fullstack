@@ -30,10 +30,18 @@ export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug })); // pages built at next build
 }
 
-export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Post({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const post = await getPost(slug);
-  return <article><h1>{post.title}</h1></article>;
+  return (
+    <article>
+      <h1>{post.title}</h1>
+    </article>
+  );
 }
 ```
 

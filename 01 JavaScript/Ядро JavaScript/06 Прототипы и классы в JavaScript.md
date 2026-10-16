@@ -25,16 +25,24 @@ status: 🔴 не начал
 
 ```js
 class Animal {
-  constructor(name) { this.name = name; }
-  speak() { return `${this.name} makes a sound`; }
+  constructor(name) {
+    this.name = name;
+  }
+  speak() {
+    return `${this.name} makes a sound`;
+  }
 }
 class Dog extends Animal {
-  speak() { return `${super.speak()} and barks`; }
+  speak() {
+    return `${super.speak()} and barks`;
+  }
 }
 const d = new Dog('Rex');
 console.log(d.speak());
 console.log(Object.getPrototypeOf(d) === Dog.prototype);
-console.log(Object.getPrototypeOf(Dog.prototype) === Animal.prototype);
+console.log(
+  Object.getPrototypeOf(Dog.prototype) === Animal.prototype,
+);
 console.log(Object.hasOwn(d, 'name'), Object.hasOwn(d, 'speak'));
 console.log(typeof Animal);
 ```

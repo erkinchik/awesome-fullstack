@@ -20,11 +20,14 @@ status: 🔴 не начал
 ## Пример: глобальная валидация
 
 ```ts
-app.useGlobalPipes(new ValidationPipe({
-  whitelist: true,            // strip properties without decorators
-  forbidNonWhitelisted: true, // 400 instead of silent strip
-  transform: true,            // plain object -> DTO instance, '5' -> 5 for typed params
-}));
+app.useGlobalPipes(
+  new ValidationPipe({
+    whitelist: true, // strip properties without decorators
+    forbidNonWhitelisted: true, // 400 instead of silent strip
+    // plain object -> DTO instance, '5' -> 5 for typed params
+    transform: true,
+  }),
+);
 
 export class CreateOrderDto {
   @IsUUID() productId: string;

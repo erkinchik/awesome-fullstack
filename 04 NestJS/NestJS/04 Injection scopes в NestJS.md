@@ -28,7 +28,9 @@ status: 🔴 не начал
 @Injectable({ scope: Scope.REQUEST })
 export class TenantContext {
   constructor(@Inject(REQUEST) private readonly req: Request) {}
-  get tenantId() { return this.req.headers['x-tenant-id']; }
+  get tenantId() {
+    return this.req.headers['x-tenant-id'];
+  }
 }
 
 @Injectable() // declared DEFAULT, but becomes REQUEST-scoped

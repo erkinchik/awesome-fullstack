@@ -31,11 +31,11 @@ status: 🔴 не начал
 
 ```ts
 export async function orderWorkflow(order: Order) {
-  await reserveStock(order);                 // activity
+  await reserveStock(order); // activity
   try {
-    await chargeCard(order);                 // activity, retried with backoff
+    await chargeCard(order); // activity, retried with backoff
   } catch (err) {
-    await releaseStock(order);               // compensation
+    await releaseStock(order); // compensation
     throw err;
   }
   await sendConfirmation(order);

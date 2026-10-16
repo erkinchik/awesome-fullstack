@@ -24,8 +24,13 @@ status: 🔴 не начал
 
 ```ts
 @Get('auth/callback')
-async callback(@Query('code') code: string, @Query('state') state: string, @Session() s: AuthSession) {
-  if (!s.oauthState || state !== s.oauthState) throw new UnauthorizedException('Invalid state');
+async callback(
+  @Query('code') code: string,
+  @Query('state') state: string,
+  @Session() s: AuthSession,
+) {
+  if (!s.oauthState || state !== s.oauthState)
+    throw new UnauthorizedException('Invalid state');
 
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -35,7 +40,8 @@ async callback(@Query('code') code: string, @Query('state') state: string, @Sess
       code,
       redirect_uri: REDIRECT_URI,
       client_id: CLIENT_ID,
-      client_secret: CLIENT_SECRET, // confidential client: secret lives on the backend
+      // confidential client: secret lives on the backend
+      client_secret: CLIENT_SECRET,
       code_verifier: s.codeVerifier,
     }),
   });

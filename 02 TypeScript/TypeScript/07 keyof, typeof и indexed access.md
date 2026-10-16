@@ -24,21 +24,22 @@ const ROUTES = {
   settings: '/settings',
 } as const;
 
-type RouteName = keyof typeof ROUTES;            // 'home' | 'users' | 'settings'
-type RoutePath = (typeof ROUTES)[RouteName];     // '/' | '/users' | '/settings'
+type RouteName = keyof typeof ROUTES; // 'home' | 'users' | 'settings'
+type RoutePath = (typeof ROUTES)[RouteName]; // '/' | '/users' | '/settings'
 
 function go(name: RouteName): RoutePath {
   return ROUTES[name];
 }
-go('users');   // OK
-go('admin');   // Error: '"admin"' is not assignable to '"home" | "users" | "settings"'
+go('users'); // OK
+// Error: '"admin"' is not assignable to '"home" | "users" | "settings"'
+go('admin');
 
 interface Order {
   status: 'pending' | 'shipped';
   items: { productId: string; qty: number }[];
 }
-type OrderStatus = Order['status'];       // 'pending' | 'shipped'
-type OrderItem = Order['items'][number];  // { productId: string; qty: number }
+type OrderStatus = Order['status']; // 'pending' | 'shipped'
+type OrderItem = Order['items'][number]; // { productId: string; qty: number }
 ```
 
 **Почему так:**

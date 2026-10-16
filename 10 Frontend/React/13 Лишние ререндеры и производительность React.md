@@ -30,7 +30,10 @@ function Page() {
   const [query, setQuery] = useState('');
   return (
     <>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
       <HeavyChart />
     </>
   );
@@ -39,11 +42,18 @@ function Page() {
 // After: the state lives next to the input
 function SearchInput() {
   const [query, setQuery] = useState('');
-  return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
+  return (
+    <input value={query} onChange={(e) => setQuery(e.target.value)} />
+  );
 }
 
 function Page() {
-  return <><SearchInput /><HeavyChart /></>;
+  return (
+    <>
+      <SearchInput />
+      <HeavyChart />
+    </>
+  );
 }
 ```
 

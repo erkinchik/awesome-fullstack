@@ -33,7 +33,10 @@ export const ORDER_REPOSITORY = Symbol('ORDER_REPOSITORY');
 // core: use case depends only on the port
 @Injectable()
 export class PlaceOrder {
-  constructor(@Inject(ORDER_REPOSITORY) private readonly orders: OrderRepository) {}
+  constructor(
+    @Inject(ORDER_REPOSITORY)
+    private readonly orders: OrderRepository,
+  ) {}
   async execute(id: string) {
     const order = await this.orders.findById(id);
     if (!order) throw new NotFoundException();
@@ -43,10 +46,15 @@ export class PlaceOrder {
 }
 // infrastructure: driven adapter
 @Injectable()
-export class TypeOrmOrderRepository implements OrderRepository { /* TypeORM code */ }
+export class TypeOrmOrderRepository implements OrderRepository {
+  /* TypeORM code */
+}
 
 // orders.module.ts
-providers: [PlaceOrder, { provide: ORDER_REPOSITORY, useClass: TypeOrmOrderRepository }]
+providers: [
+  PlaceOrder,
+  { provide: ORDER_REPOSITORY, useClass: TypeOrmOrderRepository },
+];
 ```
 
 **Почему так:**

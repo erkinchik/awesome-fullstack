@@ -28,13 +28,18 @@ status: 🔴 не начал
 const NEW_ORDERS_SHARE = Number(process.env.NEW_ORDERS_SHARE ?? '0');
 
 function orderTarget(userId: string): string {
-  const bucket = hash(userId) % 100; // the same user always lands in the same bucket
+  // the same user always lands in the same bucket
+  const bucket = hash(userId) % 100;
   return bucket < NEW_ORDERS_SHARE ? ORDERS_SERVICE_URL : LEGACY_URL;
 }
 
 // anti-corruption layer: legacy row -> new domain model
 function fromLegacy(row: LegacyOrderRow): Order {
-  return new Order(row.ORD_ID, mapStatus(row.STATUS_CD), Money.fromCents(row.AMT_KOP));
+  return new Order(
+    row.ORD_ID,
+    mapStatus(row.STATUS_CD),
+    Money.fromCents(row.AMT_KOP),
+  );
 }
 ```
 

@@ -27,20 +27,35 @@ status: 🔴 не начал
 import { db } from '@/lib/db';
 import LikeButton from './like-button';
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const post = await db.post.findUnique({ where: { id } });
   console.log('rendered on the server');
-  return <article><h1>{post?.title}</h1><LikeButton initialLikes={post?.likes ?? 0} /></article>;
+  return (
+    <article>
+      <h1>{post?.title}</h1>
+      <LikeButton initialLikes={post?.likes ?? 0} />
+    </article>
+  );
 }
 
 // app/posts/[id]/like-button.tsx
-'use client';
+('use client');
 import { useState } from 'react';
 
-export default function LikeButton({ initialLikes }: { initialLikes: number }) {
+export default function LikeButton({
+  initialLikes,
+}: {
+  initialLikes: number;
+}) {
   const [likes, setLikes] = useState(initialLikes);
-  return <button onClick={() => setLikes(likes + 1)}>♥ {likes}</button>;
+  return (
+    <button onClick={() => setLikes(likes + 1)}>♥ {likes}</button>
+  );
 }
 ```
 

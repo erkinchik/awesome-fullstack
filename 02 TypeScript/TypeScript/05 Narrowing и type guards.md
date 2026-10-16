@@ -24,13 +24,19 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-interface User { id: number; email: string }
+interface User {
+  id: number;
+  email: string;
+}
 
 function isUser(value: unknown): value is User {
   return (
-    typeof value === 'object' && value !== null &&
-    'id' in value && typeof value.id === 'number' &&
-    'email' in value && typeof value.email === 'string'
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'number' &&
+    'email' in value &&
+    typeof value.email === 'string'
   );
 }
 
@@ -42,7 +48,7 @@ const data: unknown = JSON.parse('{"id":1,"email":"a@b.com"}');
 if (isUser(data)) console.log(data.email); // data: User
 
 assertIsUser(data);
-console.log(data.id);                      // data: User until the end of the scope
+console.log(data.id); // data: User until the end of the scope
 ```
 
 **Почему так:**

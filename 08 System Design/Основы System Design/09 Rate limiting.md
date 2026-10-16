@@ -28,14 +28,20 @@ class TokenBucket {
   private tokens: number;
   private lastRefill = Date.now();
 
-  constructor(private capacity: number, private refillPerSec: number) {
+  constructor(
+    private capacity: number,
+    private refillPerSec: number,
+  ) {
     this.tokens = capacity;
   }
 
   tryConsume(): boolean {
     const now = Date.now();
     const elapsedSec = (now - this.lastRefill) / 1000;
-    this.tokens = Math.min(this.capacity, this.tokens + elapsedSec * this.refillPerSec);
+    this.tokens = Math.min(
+      this.capacity,
+      this.tokens + elapsedSec * this.refillPerSec,
+    );
     this.lastRefill = now;
     if (this.tokens < 1) return false; // respond 429
     this.tokens -= 1;

@@ -26,8 +26,11 @@ status: 🔴 не начал
 
 ```ts
 async refresh(raw: string) {
-  const stored = await this.tokens.findOne({ where: { hash: sha256(raw) } });
-  if (!stored || stored.expiresAt < new Date()) throw new UnauthorizedException();
+  const stored = await this.tokens.findOne({
+    where: { hash: sha256(raw) },
+  });
+  if (!stored || stored.expiresAt < new Date())
+    throw new UnauthorizedException();
 
   if (stored.usedAt) {
     await this.tokens.revokeFamily(stored.familyId); // reuse = theft

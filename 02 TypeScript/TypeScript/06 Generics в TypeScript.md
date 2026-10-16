@@ -22,22 +22,23 @@ status: 🔴 не начал
 function identity<T>(value: T): T {
   return value;
 }
-const n = identity(42);          // n: number
+const n = identity(42); // n: number
 
 function logLength<T extends { length: number }>(item: T): T {
-  console.log(item.length);      // allowed: T is guaranteed to have length
+  console.log(item.length); // allowed: T is guaranteed to have length
   return item;
 }
-logLength('hello');              // OK
-logLength([1, 2, 3]);            // OK
-logLength(42);                   // Error: number has no 'length'
+logLength('hello'); // OK
+logLength([1, 2, 3]); // OK
+logLength(42); // Error: number has no 'length'
 
 function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
 }
 const user = { id: 1, name: 'Alice' };
 const name = getProperty(user, 'name'); // name: string
-getProperty(user, 'age');               // Error: '"age"' is not assignable to '"name" | "id"'
+// Error: '"age"' is not assignable to '"name" | "id"'
+getProperty(user, 'age');
 ```
 
 **Почему так:**

@@ -35,7 +35,9 @@ Authorization: Bearer <token of user 7>
 return this.orders.findOne({ where: { id } });
 
 // ✅ the owner is part of the query
-const order = await this.orders.findOne({ where: { id, userId: user.id } });
+const order = await this.orders.findOne({
+  where: { id, userId: user.id },
+});
 if (!order) throw new NotFoundException();
 return order;
 ```

@@ -24,12 +24,12 @@ status: 🔴 не начал
 
 ```js
 // ❌ read → write → read → write: forced layout on every iteration
-items.forEach(el => {
+items.forEach((el) => {
   el.style.width = el.offsetWidth + 10 + 'px';
 });
 
 // ✅ all reads first, then all writes: one layout before the next frame
-const widths = items.map(el => el.offsetWidth);
+const widths = items.map((el) => el.offsetWidth);
 items.forEach((el, i) => {
   el.style.width = widths[i] + 10 + 'px';
 });

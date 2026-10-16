@@ -30,14 +30,20 @@ new ModuleFederationPlugin({
   name: 'cart',
   filename: 'remoteEntry.js',
   exposes: { './CartWidget': './src/CartWidget' },
-  shared: { react: { singleton: true }, 'react-dom': { singleton: true } },
+  shared: {
+    react: { singleton: true },
+    'react-dom': { singleton: true },
+  },
 });
 
 // host/webpack.config.js — shell: consumes the widget
 new ModuleFederationPlugin({
   name: 'host',
   remotes: { cart: 'cart@https://cart.example.com/remoteEntry.js' },
-  shared: { react: { singleton: true }, 'react-dom': { singleton: true } },
+  shared: {
+    react: { singleton: true },
+    'react-dom': { singleton: true },
+  },
 });
 
 // host code

@@ -21,19 +21,28 @@ status: 🔴 не начал
 
 ```ts
 // prisma/seed.ts — run with: npx prisma db seed
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL }); // Prisma 7 driver adapter
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+}); // Prisma 7 driver adapter
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
   await prisma.user.upsert({
     where: { email: 'admin@example.com' },
     update: {},
-    create: { email: 'admin@example.com', name: 'Admin', role: 'ADMIN' },
+    create: {
+      email: 'admin@example.com',
+      name: 'Admin',
+      role: 'ADMIN',
+    },
   });
 }
 
 main()
-  .catch((err) => { console.error('Seed failed', err); process.exitCode = 1; })
+  .catch((err) => {
+    console.error('Seed failed', err);
+    process.exitCode = 1;
+  })
   .finally(() => prisma.$disconnect());
 ```
 

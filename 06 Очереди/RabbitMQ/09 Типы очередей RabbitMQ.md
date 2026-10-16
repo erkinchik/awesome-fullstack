@@ -25,10 +25,10 @@ status: 🔴 не начал
 
 ```ts
 await ch.assertQueue('payments', {
-  durable: true,                        // quorum queues are always durable
+  durable: true, // quorum queues are always durable
   arguments: {
     'x-queue-type': 'quorum',
-    'x-delivery-limit': 5,              // after 5 deliveries → DLX or drop
+    'x-delivery-limit': 5, // after 5 deliveries → DLX or drop
     'x-dead-letter-exchange': 'payments.dlx',
   },
 });

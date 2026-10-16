@@ -30,15 +30,21 @@ async pay(key: string, dto: PayDto): Promise<PaymentResult> {
   return this.dataSource.transaction(async (m) => {
     const claimed = await m.query(
       `INSERT INTO idempotency_keys (key) VALUES ($1)
-       ON CONFLICT (key) DO NOTHING RETURNING key`,
+     ON CONFLICT (key) DO NOTHING RETURNING key`,
       [key],
     );
     if (claimed.length === 0) {
-      const [row] = await m.query('SELECT response FROM idempotency_keys WHERE key = $1', [key]);
+      const [row] = await m.query(
+        'SELECT response FROM idempotency_keys WHERE key = $1',
+        [key],
+      );
       return row.response; // duplicate: return the stored result
     }
     const result = await this.debitWallet(m, dto);
-    await m.query('UPDATE idempotency_keys SET response = $2 WHERE key = $1', [key, result]);
+    await m.query(
+      'UPDATE idempotency_keys SET response = $2 WHERE key = $1',
+      [key, result],
+    );
     return result;
   });
 }

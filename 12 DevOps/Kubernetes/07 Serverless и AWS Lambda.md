@@ -26,10 +26,16 @@ status: 🔴 не начал
 
 ```ts
 // outside the handler: runs once per cold start, reused by warm invocations
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  max: 1,
+});
 
 export const handler = async (event: APIGatewayProxyEventV2) => {
-  const { rows } = await pool.query('SELECT * FROM orders WHERE id = $1', [event.pathParameters?.id]);
+  const { rows } = await pool.query(
+    'SELECT * FROM orders WHERE id = $1',
+    [event.pathParameters?.id],
+  );
   return { statusCode: 200, body: JSON.stringify(rows[0] ?? null) };
 };
 ```

@@ -30,12 +30,19 @@ status: 🔴 не начал
 ```css
 .header {
   display: flex;
-  align-items: center;      /* vertical centering */
+  align-items: center; /* vertical centering */
   gap: 16px;
 }
-.logo   { flex: 0 0 auto; }
-.search { flex: 1; min-width: 0; }  /* takes all free space */
-.avatar { margin-left: auto; }      /* pushed to the right edge */
+.logo {
+  flex: 0 0 auto;
+}
+.search {
+  flex: 1;
+  min-width: 0;
+} /* takes all free space */
+.avatar {
+  margin-left: auto;
+} /* pushed to the right edge */
 ```
 
 **Почему так:**

@@ -27,14 +27,18 @@ Producer ──publish(routing key)──▶ Exchange ──binding──▶ Que
 import amqp from 'amqplib';
 
 const conn = await amqp.connect('amqp://localhost'); // once per app
-const pubCh = await conn.createChannel();               // channel for publishing
-const subCh = await conn.createChannel();               // separate channel for consuming
+const pubCh = await conn.createChannel(); // channel for publishing
+const subCh = await conn.createChannel(); // separate channel for consuming
 
 await pubCh.assertExchange('orders', 'direct', { durable: true });
 await pubCh.assertQueue('billing', { durable: true });
 await pubCh.bindQueue('billing', 'orders', 'order.created');
 
-pubCh.publish('orders', 'order.created', Buffer.from('{"orderId":42}'));
+pubCh.publish(
+  'orders',
+  'order.created',
+  Buffer.from('{"orderId":42}'),
+);
 ```
 
 **Почему так:**

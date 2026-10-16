@@ -27,10 +27,16 @@ status: 🔴 не начал
 
 ```ts
 // write goes to the primary
-await primary.query('UPDATE users SET name = $1 WHERE id = $2', [name, id]);
+await primary.query('UPDATE users SET name = $1 WHERE id = $2', [
+  name,
+  id,
+]);
 
 // ❌ immediate read from an async replica may return the old name
-const user = await replica.query('SELECT * FROM users WHERE id = $1', [id]);
+const user = await replica.query(
+  'SELECT * FROM users WHERE id = $1',
+  [id],
+);
 ```
 
 **Почему так:**

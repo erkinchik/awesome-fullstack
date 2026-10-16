@@ -25,7 +25,8 @@ status: 🔴 не начал
 // ws: broadcast to a "room" — you track membership yourself
 const rooms = new Map<string, Set<WebSocket>>();
 for (const client of rooms.get('order:42') ?? []) {
-  if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify(payload));
+  if (client.readyState === WebSocket.OPEN)
+    client.send(JSON.stringify(payload));
 }
 
 // Socket.IO: rooms and acks are built in

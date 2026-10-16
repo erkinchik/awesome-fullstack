@@ -31,9 +31,11 @@ status: 🔴 не начал
 ```ts
 // the code is merged to main and deployed, but users don't see it yet
 export function CheckoutPage() {
-  return flags.isEnabled('new-checkout', user)
-    ? <NewCheckout />
-    : <LegacyCheckout />;
+  return flags.isEnabled('new-checkout', user) ? (
+    <NewCheckout />
+  ) : (
+    <LegacyCheckout />
+  );
 }
 ```
 

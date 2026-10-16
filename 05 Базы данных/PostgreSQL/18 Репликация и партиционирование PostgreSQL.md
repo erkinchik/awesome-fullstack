@@ -23,8 +23,14 @@ status: 🔴 не начал
 ## Пример: read-after-write с репликой
 
 ```ts
-await primary.query('UPDATE users SET name = $1 WHERE id = $2', ['Bob', 1]);
-const { rows } = await replica.query('SELECT name FROM users WHERE id = $1', [1]);
+await primary.query('UPDATE users SET name = $1 WHERE id = $2', [
+  'Bob',
+  1,
+]);
+const { rows } = await replica.query(
+  'SELECT name FROM users WHERE id = $1',
+  [1],
+);
 // rows[0].name may still be 'Alice': the replica lags behind
 ```
 

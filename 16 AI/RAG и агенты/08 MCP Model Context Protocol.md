@@ -37,10 +37,19 @@ const server = new McpServer({ name: 'orders', version: '1.0.0' });
 
 server.registerTool(
   'get_order_status',
-  { description: 'Get status of the current user\'s order by its number', inputSchema: z.object({ orderId: z.string() }) },
+  {
+    description:
+      "Get status of the current user's order by its number",
+    inputSchema: z.object({ orderId: z.string() }),
+  },
   async ({ orderId }) => {
-    const order = await ordersApi.getForCurrentUser(orderId); // auth comes from the server, not the model
-    return { content: [{ type: 'text', text: `Order ${orderId}: ${order.status}` }] };
+    // auth comes from the server, not the model
+    const order = await ordersApi.getForCurrentUser(orderId);
+    return {
+      content: [
+        { type: 'text', text: `Order ${orderId}: ${order.status}` },
+      ],
+    };
   },
 );
 

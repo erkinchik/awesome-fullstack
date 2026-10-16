@@ -38,7 +38,8 @@ const dto: CreateUserDto = result.data; // typed and checked at runtime
 
 try {
   await createUser(dto);
-} catch (err) {               // err: unknown
+} catch (err) {
+  // err: unknown
   const message = err instanceof Error ? err.message : String(err);
   logger.error({ message }, 'createUser failed');
   throw new Error('User creation failed', { cause: err });

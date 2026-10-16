@@ -31,7 +31,9 @@ location /api/ {
 ```
 
 ```ts
-const app = await NestFactory.create<NestExpressApplication>(AppModule);
+const app = await NestFactory.create<NestExpressApplication>(
+  AppModule,
+);
 app.set('trust proxy', 1); // trust exactly one hop: our nginx
 // now req.ip is the client IP and req.protocol is 'https'
 ```

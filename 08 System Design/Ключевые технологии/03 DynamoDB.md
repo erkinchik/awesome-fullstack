@@ -33,13 +33,20 @@ status: 🔴 не начал
 ## Пример: бронирование места без двойной продажи
 
 ```ts
-await ddb.send(new UpdateCommand({
-  TableName: 'app',
-  Key: { PK: 'EVENT#42', SK: 'SEAT#A7' },
-  UpdateExpression: 'SET holder = :u, heldUntil = :t',
-  ConditionExpression: 'attribute_not_exists(holder) OR heldUntil < :now',
-  ExpressionAttributeValues: { ':u': userId, ':t': now + 600, ':now': now },
-}));
+await ddb.send(
+  new UpdateCommand({
+    TableName: 'app',
+    Key: { PK: 'EVENT#42', SK: 'SEAT#A7' },
+    UpdateExpression: 'SET holder = :u, heldUntil = :t',
+    ConditionExpression:
+      'attribute_not_exists(holder) OR heldUntil < :now',
+    ExpressionAttributeValues: {
+      ':u': userId,
+      ':t': now + 600,
+      ':now': now,
+    },
+  }),
+);
 ```
 
 **Почему так:**

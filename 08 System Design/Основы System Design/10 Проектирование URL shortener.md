@@ -24,7 +24,8 @@ GET  /abc123   → LB → app → Redis ──hit──► 302 Location: https:/
 ## Пример: Base62
 
 ```ts
-const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ALPHABET =
+  '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 function toBase62(id: bigint): string {
   if (id === 0n) return '0';

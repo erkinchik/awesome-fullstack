@@ -30,11 +30,14 @@ export class PaymentsClient {
   private readonly breaker: CircuitBreaker<[PayDto], PayResult>;
 
   constructor(private readonly http: HttpService) {
-    this.breaker = new CircuitBreaker((dto: PayDto) => this.callPayments(dto), {
-      timeout: 3000,                 // a call slower than 3s counts as a failure
-      errorThresholdPercentage: 50,  // open when half of recent calls fail
-      resetTimeout: 30_000,          // after 30s let one probe call through
-    });
+    this.breaker = new CircuitBreaker(
+      (dto: PayDto) => this.callPayments(dto),
+      {
+        timeout: 3000, // a call slower than 3s counts as a failure
+        errorThresholdPercentage: 50, // open when half of recent calls fail
+        resetTimeout: 30_000, // after 30s let one probe call through
+      },
+    );
     this.breaker.fallback(() => ({ status: 'pending' }));
   }
 

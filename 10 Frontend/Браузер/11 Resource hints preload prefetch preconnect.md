@@ -25,13 +25,28 @@ status: 🔴 не начал
 
 ```html
 <head>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://analytics.example.com">
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+  <link rel="dns-prefetch" href="https://analytics.example.com" />
 
-  <link rel="preload" as="image" href="/hero.avif" fetchpriority="high">
-  <link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+  <link
+    rel="preload"
+    as="image"
+    href="/hero.avif"
+    fetchpriority="high"
+  />
+  <link
+    rel="preload"
+    as="font"
+    href="/inter.woff2"
+    type="font/woff2"
+    crossorigin
+  />
 
-  <link rel="prefetch" href="/checkout.js">
+  <link rel="prefetch" href="/checkout.js" />
 </head>
 ```
 

@@ -28,7 +28,14 @@ status: 🔴 не начал
 
 ```ts
 await redis.xadd('orders', '*', 'orderId', '42');
-const msgs = await redis.xreadgroup('GROUP', 'notify', 'worker-1', 'STREAMS', 'orders', '>');
+const msgs = await redis.xreadgroup(
+  'GROUP',
+  'notify',
+  'worker-1',
+  'STREAMS',
+  'orders',
+  '>',
+);
 // ...process...
 await redis.xack('orders', 'notify', messageId);
 ```

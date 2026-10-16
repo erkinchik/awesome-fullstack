@@ -29,7 +29,7 @@ const buf = Buffer.from([0x12, 0x34, 0x56, 0x78]);
 buf.readUInt32BE(0); // 305419896  = 0x12345678
 buf.readUInt32LE(0); // 2018915346 = 0x78563412
 
-os.endianness();     // 'LE' on x86 and Apple Silicon
+os.endianness(); // 'LE' on x86 and Apple Silicon
 
 const out = Buffer.alloc(4);
 out.writeUInt32BE(1024); // <00 00 04 00>: length prefix for the network

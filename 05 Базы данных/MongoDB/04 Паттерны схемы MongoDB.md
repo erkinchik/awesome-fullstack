@@ -23,12 +23,12 @@ status: 🔴 не начал
 ```js
 // one document per sensor per hour
 db.readings.updateOne(
-  { sensorId: 7, hour: ISODate("2026-10-17T10:00:00Z") },
+  { sensorId: 7, hour: ISODate('2026-10-17T10:00:00Z') },
   {
     $push: { values: { t: new Date(), v: 21.5 } },
-    $inc: { count: 1, sum: 21.5 },          // computed: avg = sum / count
+    $inc: { count: 1, sum: 21.5 }, // computed: avg = sum / count
   },
-  { upsert: true },                          // creates the bucket on first reading
+  { upsert: true }, // creates the bucket on first reading
 );
 ```
 

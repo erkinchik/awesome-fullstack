@@ -39,12 +39,13 @@ env:
   - name: DATABASE_URL
     valueFrom:
       secretKeyRef:
-        name: api-secrets   # created by External Secrets, not committed to git
+        name: api-secrets # created by External Secrets, not committed to git
         key: database-url
 ```
 
 ```bash
-echo 'cG9zdGdyZXM6Ly91OnBAZGI=' | base64 -d   # postgres://u:p@db — anyone can decode it
+# postgres://u:p@db — anyone can decode it
+echo 'cG9zdGdyZXM6Ly91OnBAZGI=' | base64 -d
 ```
 
 **Почему так:**

@@ -28,14 +28,14 @@ MongoDB — это NoSQL-база документного типа. Всего 
 
 ```js
 db.users.insertOne({
-  name: "Erkin",
-  address: { city: "Bishkek", street: "Chui 1" }, // nested object
-  tags: ["admin", "beta"],                         // array
-  createdAt: new Date(),                           // BSON Date, not a string
+  name: 'Erkin',
+  address: { city: 'Bishkek', street: 'Chui 1' }, // nested object
+  tags: ['admin', 'beta'], // array
+  createdAt: new Date(), // BSON Date, not a string
 });
 // MongoDB adds _id: ObjectId("...") automatically
 
-db.users.find({ "address.city": "Bishkek", tags: "admin" });
+db.users.find({ 'address.city': 'Bishkek', tags: 'admin' });
 ```
 
 **Почему так:**

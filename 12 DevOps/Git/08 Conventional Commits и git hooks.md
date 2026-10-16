@@ -38,7 +38,9 @@ npx --no -- commitlint --edit "$1"
 
 ```json
 {
-  "lint-staged": { "*.{ts,tsx}": ["eslint --fix", "prettier --write"] }
+  "lint-staged": {
+    "*.{ts,tsx}": ["eslint --fix", "prettier --write"]
+  }
 }
 ```
 

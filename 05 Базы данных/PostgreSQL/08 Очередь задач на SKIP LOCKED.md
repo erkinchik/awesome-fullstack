@@ -28,7 +28,8 @@ SELECT id, payload FROM jobs
 WHERE status = 'pending'
 ORDER BY created_at
 LIMIT 1
-FOR UPDATE SKIP LOCKED;          -- lock one job, ignore jobs other workers hold
+-- lock one job, ignore jobs other workers hold
+FOR UPDATE SKIP LOCKED;
 
 -- ...process the job in the app...
 

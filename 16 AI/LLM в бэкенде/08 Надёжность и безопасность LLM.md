@@ -28,19 +28,33 @@ status: 🔴 не начал
 ## Пример: обёртка вызова с логированием
 
 ```ts
-async function callLlm(input: { userId: string; promptVersion: string; text: string }) {
+async function callLlm(input: {
+  userId: string;
+  promptVersion: string;
+  text: string;
+}) {
   const started = Date.now();
   const res = await client.messages.create({
-    model: 'claude-sonnet-5-5', max_tokens: 1024, system: SUPPORT_SYSTEM,
-    messages: [{ role: 'user', content: maskPii(input.text) }], // phones, emails -> placeholders
+    model: 'claude-sonnet-5-5',
+    max_tokens: 1024,
+    system: SUPPORT_SYSTEM,
+    // phones, emails -> placeholders
+    messages: [{ role: 'user', content: maskPii(input.text) }],
   });
   logger.info({
-    msg: 'llm_call', model: res.model, promptVersion: input.promptVersion, stopReason: res.stop_reason,
-    inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens,
-    latencyMs: Date.now() - started, userId: input.userId, // no raw prompt text with PII
+    msg: 'llm_call',
+    model: res.model,
+    promptVersion: input.promptVersion,
+    stopReason: res.stop_reason,
+    inputTokens: res.usage.input_tokens,
+    outputTokens: res.usage.output_tokens,
+    latencyMs: Date.now() - started,
+    userId: input.userId, // no raw prompt text with PII
   });
-  if (res.stop_reason === 'refusal') return { kind: 'refused' as const };
-  return { kind: 'ok' as const, text: extractText(res) };        // escaped later by the UI
+  if (res.stop_reason === 'refusal')
+    return { kind: 'refused' as const };
+  // escaped later by the UI
+  return { kind: 'ok' as const, text: extractText(res) };
 }
 ```
 

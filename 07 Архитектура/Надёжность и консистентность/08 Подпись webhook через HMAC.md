@@ -27,18 +27,24 @@ async handle(
   @Headers('x-signature') signature: string,
   @Headers('x-timestamp') timestamp: string,
 ) {
-  if (!req.rawBody) throw new BadRequestException('Raw body is missing');
+  if (!req.rawBody)
+    throw new BadRequestException('Raw body is missing');
   const age = Math.abs(Date.now() / 1000 - Number(timestamp));
-  if (!Number.isFinite(age) || age > 300) throw new UnauthorizedException('Stale webhook');
+  if (!Number.isFinite(age) || age > 300)
+    throw new UnauthorizedException('Stale webhook');
 
   const expected = createHmac('sha256', this.secret)
-    .update(`${timestamp}.`).update(req.rawBody).digest('hex');
+    .update(`${timestamp}.`)
+    .update(req.rawBody)
+    .digest('hex');
   const a = Buffer.from(expected);
   const b = Buffer.from(signature ?? '');
-  if (a.length !== b.length || !timingSafeEqual(a, b)) throw new UnauthorizedException();
+  if (a.length !== b.length || !timingSafeEqual(a, b))
+    throw new UnauthorizedException();
 
   const event = JSON.parse(req.rawBody.toString('utf8'));
-  await this.webhooks.processOnce(event.id, event); // dedupe on the delivery id
+  // dedupe on the delivery id
+  await this.webhooks.processOnce(event.id, event);
   return { received: true };
 }
 ```

@@ -33,22 +33,30 @@ status: 🔴 не начал
   display: grid;
   grid-template-columns: 250px 1fr;
   grid-template-areas:
-    "header header"
-    "sidebar main"
-    "footer footer";
+    'header header'
+    'sidebar main'
+    'footer footer';
   gap: 16px;
   min-height: 100vh;
   grid-template-rows: auto 1fr auto;
 }
-.header  { grid-area: header; }
-.sidebar { grid-area: sidebar; }
-.main    { grid-area: main; }
-.footer  { grid-area: footer; }
+.header {
+  grid-area: header;
+}
+.sidebar {
+  grid-area: sidebar;
+}
+.main {
+  grid-area: main;
+}
+.footer {
+  grid-area: footer;
+}
 
 @media (max-width: 768px) {
   .page {
     grid-template-columns: 1fr;
-    grid-template-areas: "header" "main" "sidebar" "footer";
+    grid-template-areas: 'header' 'main' 'sidebar' 'footer';
   }
 }
 ```

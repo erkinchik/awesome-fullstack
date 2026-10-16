@@ -25,7 +25,8 @@ bubble:   li → ul → body → html → document → window
 
 ```js
 document.querySelector('#list').addEventListener('click', (e) => {
-  const item = e.target.closest('li'); // click could land on <span> inside <li>
+  // click could land on <span> inside <li>
+  const item = e.target.closest('li');
   if (!item || !e.currentTarget.contains(item)) return;
   item.classList.toggle('selected');
 });

@@ -32,7 +32,7 @@ spec:
       startupProbe:
         httpGet: { path: /health/live, port: 3000 }
         periodSeconds: 5
-        failureThreshold: 24          # up to 2 minutes to start
+        failureThreshold: 24 # up to 2 minutes to start
       livenessProbe:
         httpGet: { path: /health/live, port: 3000 }
         periodSeconds: 10
@@ -41,7 +41,8 @@ spec:
         periodSeconds: 5
       lifecycle:
         preStop:
-          exec: { command: ["sleep", "10"] }   # wait until endpoints are updated
+          # wait until endpoints are updated
+          exec: { command: ['sleep', '10'] }
 ```
 
 **Почему так:**

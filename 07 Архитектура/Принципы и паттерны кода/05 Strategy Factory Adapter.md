@@ -19,20 +19,30 @@ status: 🔴 не начал
 ## Пример: доставка
 
 ```ts
-interface ShippingStrategy { cost(order: Order): number; }
+interface ShippingStrategy {
+  cost(order: Order): number;
+}
 
 class CourierShipping implements ShippingStrategy {
-  cost(order: Order) { return 500 + order.weightKg * 50; }
+  cost(order: Order) {
+    return 500 + order.weightKg * 50;
+  }
 }
 
 // Adapter: third-party SDK has its own API
 class CdekShipping implements ShippingStrategy {
   constructor(private readonly sdk: CdekSdk) {}
-  cost(order: Order) { return this.sdk.calculateTariff({ weight: order.weightKg * 1000 }).price; }
+  cost(order: Order) {
+    return this.sdk.calculateTariff({ weight: order.weightKg * 1000 })
+      .price;
+  }
 }
 
 // Factory: the only place that knows concrete classes
-function createShipping(type: 'courier' | 'cdek', sdk: CdekSdk): ShippingStrategy {
+function createShipping(
+  type: 'courier' | 'cdek',
+  sdk: CdekSdk,
+): ShippingStrategy {
   const map: Record<typeof type, () => ShippingStrategy> = {
     courier: () => new CourierShipping(),
     cdek: () => new CdekShipping(sdk),
@@ -40,7 +50,8 @@ function createShipping(type: 'courier' | 'cdek', sdk: CdekSdk): ShippingStrateg
   return map[type]();
 }
 
-const total = order.sum + createShipping(order.shippingType, sdk).cost(order);
+const total =
+  order.sum + createShipping(order.shippingType, sdk).cost(order);
 ```
 
 **Почему так:**

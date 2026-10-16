@@ -83,3 +83,14 @@
   padding-bottom: 6px;
   border-bottom: 1px solid var(--background-modifier-border);
 }
+
+/* Code blocks: never soft-wrap code; long lines scroll horizontally */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  overflow-x: auto;
+}
+.markdown-rendered pre code {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}

@@ -29,9 +29,17 @@ function ClickTracker() {
 
   return (
     <>
-      <button onClick={() => { clicks.current += 1; }}>Click</button>
+      <button
+        onClick={() => {
+          clicks.current += 1;
+        }}
+      >
+        Click
+      </button>
       <button onClick={() => setShown(clicks.current)}>Show</button>
-      <p>ref: {clicks.current}, state: {shown}</p>
+      <p>
+        ref: {clicks.current}, state: {shown}
+      </p>
     </>
   );
 }

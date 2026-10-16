@@ -37,11 +37,23 @@ const upper = new Transform({
     cb(null, s.toUpperCase());
   },
 });
-const out = new Writable({ write(chunk, _enc, cb) { console.log('write', chunk.toString()); cb(); } });
+const out = new Writable({
+  write(chunk, _enc, cb) {
+    console.log('write', chunk.toString());
+    cb();
+  },
+});
 
 pipeline(Readable.from(['a', 'b', 'bad', 'c']), upper, out)
   .then(() => console.log('done'))
-  .catch((err) => console.log('pipeline failed:', err.message, '| out destroyed:', out.destroyed));
+  .catch((err) =>
+    console.log(
+      'pipeline failed:',
+      err.message,
+      '| out destroyed:',
+      out.destroyed,
+    ),
+  );
 // write A
 // write B
 // pipeline failed: bad chunk | out destroyed: true

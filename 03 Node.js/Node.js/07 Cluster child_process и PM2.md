@@ -31,11 +31,15 @@ const os = require('node:os');
 if (cluster.isPrimary) {
   for (let i = 0; i < os.availableParallelism(); i++) cluster.fork();
   cluster.on('exit', (worker) => {
-    console.log(`worker ${worker.process.pid} died, starting a new one`);
+    console.log(
+      `worker ${worker.process.pid} died, starting a new one`,
+    );
     cluster.fork();
   });
 } else {
-  http.createServer((_req, res) => res.end(`pid ${process.pid}`)).listen(3000);
+  http
+    .createServer((_req, res) => res.end(`pid ${process.pid}`))
+    .listen(3000);
 }
 ```
 

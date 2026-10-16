@@ -29,15 +29,38 @@ status: 🔴 не начал
 ## Пример: кэш system prompt и запасная модель
 
 ```ts
-async function ask(messages: Anthropic.MessageParam[]): Promise<Anthropic.Message> {
-  const params = { max_tokens: 1024, messages,
-    system: [{ type: 'text' as const, text: SUPPORT_SYSTEM, cache_control: { type: 'ephemeral' as const } }] };
+async function ask(
+  messages: Anthropic.MessageParam[],
+): Promise<Anthropic.Message> {
+  const params = {
+    max_tokens: 1024,
+    messages,
+    system: [
+      {
+        type: 'text' as const,
+        text: SUPPORT_SYSTEM,
+        cache_control: { type: 'ephemeral' as const },
+      },
+    ],
+  };
   try {
-    return await client.messages.create({ ...params, model: 'claude-sonnet-5-5' });
+    return await client.messages.create({
+      ...params,
+      model: 'claude-sonnet-5-5',
+    });
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError || (err instanceof Anthropic.APIError && err.status === 529)) {
-      logger.warn({ msg: 'primary model unavailable, using fallback', status: err.status });
-      return client.messages.create({ ...params, model: 'claude-haiku-5-5' });
+    if (
+      err instanceof Anthropic.RateLimitError ||
+      (err instanceof Anthropic.APIError && err.status === 529)
+    ) {
+      logger.warn({
+        msg: 'primary model unavailable, using fallback',
+        status: err.status,
+      });
+      return client.messages.create({
+        ...params,
+        model: 'claude-haiku-5-5',
+      });
     }
     throw err;
   }

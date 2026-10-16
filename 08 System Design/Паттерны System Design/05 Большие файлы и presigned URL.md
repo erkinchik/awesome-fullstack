@@ -32,9 +32,15 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 const key = `uploads/${userId}/${randomUUID()}`;
 await db.files.insert({ key, userId, status: 'pending' });
-const url = await getSignedUrl(s3,
-  new PutObjectCommand({ Bucket: 'media', Key: key, ContentType: type }),
-  { expiresIn: 600 });
+const url = await getSignedUrl(
+  s3,
+  new PutObjectCommand({
+    Bucket: 'media',
+    Key: key,
+    ContentType: type,
+  }),
+  { expiresIn: 600 },
+);
 return { url, key };
 ```
 

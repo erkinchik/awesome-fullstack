@@ -26,19 +26,32 @@ status: 🔴 не начал
 
 ```ts
 const MAX_STEPS = 8;
-const messages: Anthropic.MessageParam[] = [{ role: 'user', content: userQuestion }];
+const messages: Anthropic.MessageParam[] = [
+  { role: 'user', content: userQuestion },
+];
 
 for (let step = 0; step < MAX_STEPS; step++) {
-  const res = await anthropic.messages.create({ model: 'claude-sonnet-5-5', max_tokens: 1024, tools, messages });
+  const res = await anthropic.messages.create({
+    model: 'claude-sonnet-5-5',
+    max_tokens: 1024,
+    tools,
+    messages,
+  });
   usage.add(res.usage);
-  if (usage.costUsd() > BUDGET_USD) throw new BudgetExceededError(usage.costUsd());
+  if (usage.costUsd() > BUDGET_USD)
+    throw new BudgetExceededError(usage.costUsd());
 
   messages.push({ role: 'assistant', content: res.content });
   if (res.stop_reason !== 'tool_use') return res;
 
   const results = await Promise.all(
-    res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use').map((b) => runTool(b)),
-  ); // runTool returns { type: 'tool_result', tool_use_id, content, is_error? }
+    res.content
+      .filter(
+        (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use',
+      )
+      .map((b) => runTool(b)),
+  // runTool returns { type: 'tool_result', tool_use_id, content, is_error? }
+  );
   messages.push({ role: 'user', content: results });
 }
 throw new AgentStepLimitError(MAX_STEPS);

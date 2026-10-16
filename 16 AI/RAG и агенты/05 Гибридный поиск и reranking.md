@@ -24,7 +24,8 @@ status: 🔴 не начал
 
 ```ts
 async search(q: string): Promise<Product[]> {
-  const { text, filters } = await this.rewriter.rewrite(q);  // LLM: typo fix + filters
+  // LLM: typo fix + filters
+  const { text, filters } = await this.rewriter.rewrite(q);
   const [byText, byVector] = await Promise.all([
     this.es.bm25(text, filters, 100),
     this.pg.vectorSearch(await this.embedder.embedQuery(text), filters, 100),

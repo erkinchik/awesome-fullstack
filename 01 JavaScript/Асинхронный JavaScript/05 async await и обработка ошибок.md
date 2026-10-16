@@ -31,10 +31,18 @@ const data = getData();
 console.log(data);
 data.then((res) => console.log(res));
 async function withoutAwait() {
-  try { return Promise.reject(new Error('boom')); } catch { return 'caught inside'; }
+  try {
+    return Promise.reject(new Error('boom'));
+  } catch {
+    return 'caught inside';
+  }
 }
 async function withAwait() {
-  try { return await Promise.reject(new Error('boom')); } catch { return 'caught inside'; }
+  try {
+    return await Promise.reject(new Error('boom'));
+  } catch {
+    return 'caught inside';
+  }
 }
 withoutAwait().catch((e) => console.log('caller got:', e.message));
 withAwait().then((v) => console.log('withAwait:', v));

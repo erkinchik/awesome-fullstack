@@ -25,7 +25,10 @@ app.get('/updates', (req, res) => {
     res.json(event);
   };
   bus.once('event', onEvent);
-  req.on('close', () => { clearTimeout(timer); bus.off('event', onEvent); });
+  req.on('close', () => {
+    clearTimeout(timer);
+    bus.off('event', onEvent);
+  });
 });
 ```
 

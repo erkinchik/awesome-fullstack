@@ -26,14 +26,17 @@ CREATE TABLE ledger_entries (
   id              BIGSERIAL PRIMARY KEY,
   account_id      BIGINT        NOT NULL,
   amount          NUMERIC(20,4) NOT NULL,   -- signed: +credit / -debit
-  operation_id    UUID          NOT NULL,   -- groups the legs of one operation
+  -- groups the legs of one operation
+  operation_id    UUID          NOT NULL,
   idempotency_key TEXT UNIQUE,
   created_at      TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
 
 BEGIN;
-SELECT id FROM accounts WHERE id = 7 FOR UPDATE;            -- serialize spends of wallet 7
-SELECT COALESCE(SUM(amount), 0) FROM ledger_entries WHERE account_id = 7;  -- app checks >= 30
+-- serialize spends of wallet 7
+SELECT id FROM accounts WHERE id = 7 FOR UPDATE;
+-- app checks >= 30
+SELECT COALESCE(SUM(amount), 0) FROM ledger_entries WHERE account_id = 7;
 INSERT INTO ledger_entries (account_id, amount, operation_id, idempotency_key)
 VALUES (7, -30, $1, $2), (99, 30, $1, NULL);
 COMMIT;

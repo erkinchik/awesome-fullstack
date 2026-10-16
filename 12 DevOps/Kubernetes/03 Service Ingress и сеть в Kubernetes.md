@@ -29,10 +29,10 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: api            # pods from the Deployment
+    app: api # pods from the Deployment
   ports:
-    - port: 80          # port of the Service
-      targetPort: 3000  # port of the container
+    - port: 80 # port of the Service
+      targetPort: 3000 # port of the container
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

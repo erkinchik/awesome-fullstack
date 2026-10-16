@@ -23,7 +23,8 @@ await producer.send({
 
 await consumer.run({
   partitionsConsumedConcurrently: 4,
-  eachMessage: async ({ message }) => handleInOrder(message), // awaited, one at a time per partition
+  // awaited, one at a time per partition
+  eachMessage: async ({ message }) => handleInOrder(message),
 });
 ```
 

@@ -33,7 +33,8 @@ function handleRequest(id) {
   cache.set(id, 'x'.repeat(1_000)); // added on every request, never deleted
 }
 
-const heapMb = () => Math.round(process.memoryUsage().heapUsed / 1024 / 1024);
+const heapMb = () =>
+  Math.round(process.memoryUsage().heapUsed / 1024 / 1024);
 console.log('before:', heapMb(), 'MB');
 for (let i = 0; i < 100_000; i++) handleRequest(`req-${i}`);
 console.log('after: ', heapMb(), 'MB');

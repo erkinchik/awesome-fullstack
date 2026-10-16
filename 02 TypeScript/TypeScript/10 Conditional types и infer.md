@@ -19,21 +19,23 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-type MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
-type R1 = MyReturnType<() => string>;            // string
+type MyReturnType<T> = T extends (...args: any[]) => infer R
+  ? R
+  : never;
+type R1 = MyReturnType<() => string>; // string
 
 type UnpackPromise<T> = T extends Promise<infer U> ? U : T;
-type P1 = UnpackPromise<Promise<number>>;        // number
-type P2 = UnpackPromise<boolean>;                // boolean
+type P1 = UnpackPromise<Promise<number>>; // number
+type P2 = UnpackPromise<boolean>; // boolean
 
 type ElementType<T> = T extends (infer E)[] ? E : never;
-type E1 = ElementType<string[]>;                 // string
+type E1 = ElementType<string[]>; // string
 
 type IsString<T> = T extends string ? true : false;
-type D = IsString<string | number>;              // boolean (true | false)
+type D = IsString<string | number>; // boolean (true | false)
 
 type IsStringStrict<T> = [T] extends [string] ? true : false;
-type N = IsStringStrict<string | number>;        // false
+type N = IsStringStrict<string | number>; // false
 
 type MyNonNullable<T> = T extends null | undefined ? never : T;
 type NN = MyNonNullable<string | null | undefined>; // string

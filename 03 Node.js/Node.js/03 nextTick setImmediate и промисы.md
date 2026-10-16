@@ -44,7 +44,10 @@ console.log('sync');
 function readConfig(path, cb) {
   if (typeof path !== 'string') {
     // keep the callback always async, even for an early error
-    return process.nextTick(cb, new TypeError('path must be a string'));
+    return process.nextTick(
+      cb,
+      new TypeError('path must be a string'),
+    );
   }
   fs.readFile(path, cb);
 }

@@ -21,15 +21,21 @@ status: 🔴 не начал
 
 ```ts
 let shuttingDown = false;
-process.on('SIGTERM', () => { shuttingDown = true; /* then graceful shutdown */ });
+process.on('SIGTERM', () => {
+  shuttingDown = true; /* then graceful shutdown */
+});
 
 // liveness: the event loop responds, nothing else
 app.get('/health/live', (_req, res) => res.json({ status: 'ok' }));
 
 // readiness: dependencies are reachable and we are not shutting down
 app.get('/health/ready', async (_req, res) => {
-  if (shuttingDown) return res.status(503).json({ status: 'shutting down' });
-  const dbOk = await db.ping().then(() => true, () => false);
+  if (shuttingDown)
+    return res.status(503).json({ status: 'shutting down' });
+  const dbOk = await db.ping().then(
+    () => true,
+    () => false,
+  );
   res.status(dbOk ? 200 : 503).json({ db: dbOk });
 });
 ```

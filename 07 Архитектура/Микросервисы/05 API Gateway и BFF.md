@@ -20,9 +20,15 @@ status: 🔴 не начал
 
 ```graphql
 # users subgraph owns User
-type User @key(fields: "id") { id: ID!  name: String! }
+type User @key(fields: "id") {
+  id: ID!
+  name: String!
+}
 # orders subgraph adds a field to User
-extend type User @key(fields: "id") { id: ID! @external  orders: [Order!]! }
+extend type User @key(fields: "id") {
+  id: ID! @external
+  orders: [Order!]!
+}
 ```
 
 Запрос `user { name orders }` gateway разбивает на два subgraph и склеивает ответ по `@key`.

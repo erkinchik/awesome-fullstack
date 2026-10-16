@@ -24,7 +24,7 @@ status: 🔴 не начал
 
 ```yaml
 permissions:
-  id-token: write   # allow the job to request an OIDC token
+  id-token: write # allow the job to request an OIDC token
   contents: read
 
 steps:
@@ -32,7 +32,7 @@ steps:
     with:
       role-to-assume: arn:aws:iam::123456789012:role/DeployRole
       aws-region: eu-central-1
-  - run: aws sts get-caller-identity   # shows the assumed role
+  - run: aws sts get-caller-identity # shows the assumed role
 ```
 
 **Почему так:**

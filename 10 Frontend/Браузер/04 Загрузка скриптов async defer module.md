@@ -27,9 +27,12 @@ status: 🔴 не начал
 
 ```html
 <script defer src="vendor.js"></script>
-<script defer src="app.js"></script>     <!-- always after vendor.js -->
-<script async src="analytics.js"></script> <!-- independent, any moment -->
-<script type="module" src="main.js"></script> <!-- deferred by default -->
+<script defer src="app.js"></script>
+<!-- always after vendor.js -->
+<script async src="analytics.js"></script>
+<!-- independent, any moment -->
+<script type="module" src="main.js"></script>
+<!-- deferred by default -->
 
 <script>
   document.addEventListener('DOMContentLoaded', () => initUI());  // DOM is ready

@@ -26,8 +26,10 @@ CREATE EXTENSION vector;
 ALTER TABLE products ADD COLUMN embedding vector(1024);
 CREATE INDEX ON products USING hnsw (embedding vector_cosine_ops);
 
-SET hnsw.ef_search = 100;                      -- default 40: more = better recall, slower
-SET hnsw.iterative_scan = relaxed_order;       -- keep scanning if filters drop rows
+-- default 40: more = better recall, slower
+SET hnsw.ef_search = 100;
+-- keep scanning if filters drop rows
+SET hnsw.iterative_scan = relaxed_order;
 
 SELECT id, title, 1 - (embedding <=> $1) AS similarity
 FROM products

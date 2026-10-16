@@ -27,17 +27,25 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const res = ctx.getResponse<Response>();
     const req = ctx.getRequest<Request>();
-    const status = exception instanceof HttpException
-      ? exception.getStatus()
-      : HttpStatus.INTERNAL_SERVER_ERROR;
+    const status =
+      exception instanceof HttpException
+        ? exception.getStatus()
+        : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    if (status >= 500) this.logger.error(exception, `${req.method} ${req.url}`);
-    res.status(status).json({ statusCode: status, path: req.url, timestamp: new Date().toISOString() });
+    if (status >= 500)
+      this.logger.error(exception, `${req.method} ${req.url}`);
+    res
+      .status(status)
+      .json({
+        statusCode: status,
+        path: req.url,
+        timestamp: new Date().toISOString(),
+      });
   }
 }
 
 // app.module.ts — registered through DI, so Logger can be injected
-providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]
+providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }];
 ```
 
 **Почему так:**

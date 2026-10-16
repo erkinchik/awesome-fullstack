@@ -26,7 +26,10 @@ status: 🔴 не начал
 ## Пример
 
 ```ts
-import { PostgreSqlContainer, StartedPostgreSqlContainer } from '@testcontainers/postgresql';
+import {
+  PostgreSqlContainer,
+  StartedPostgreSqlContainer,
+} from '@testcontainers/postgresql';
 
 let container: StartedPostgreSqlContainer;
 let dataSource: DataSource;
@@ -34,20 +37,29 @@ let dataSource: DataSource;
 beforeAll(async () => {
   container = await new PostgreSqlContainer('postgres:16').start();
   dataSource = new DataSource({
-    type: 'postgres', url: container.getConnectionUri(),
-    entities: [User], migrations: ['src/migrations/*.ts'],
+    type: 'postgres',
+    url: container.getConnectionUri(),
+    entities: [User],
+    migrations: ['src/migrations/*.ts'],
   });
   await dataSource.initialize();
   await dataSource.runMigrations();
 }, 60_000); // container start takes time
 
-afterAll(async () => { await dataSource.destroy(); await container.stop(); });
-beforeEach(() => dataSource.query('TRUNCATE "user" RESTART IDENTITY CASCADE'));
+afterAll(async () => {
+  await dataSource.destroy();
+  await container.stop();
+});
+beforeEach(() =>
+  dataSource.query('TRUNCATE "user" RESTART IDENTITY CASCADE'),
+);
 
 it('rejects duplicate email', async () => {
   const repo = dataSource.getRepository(User);
   await repo.save({ email: 'a@test.com' });
-  await expect(repo.save({ email: 'a@test.com' })).rejects.toThrow(/duplicate key/);
+  await expect(repo.save({ email: 'a@test.com' })).rejects.toThrow(
+    /duplicate key/,
+  );
 });
 ```
 

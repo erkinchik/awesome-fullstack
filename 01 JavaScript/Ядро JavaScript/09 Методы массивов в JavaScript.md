@@ -33,7 +33,11 @@ const users = [
 ];
 console.log(users.filter((u) => u.active).map((u) => u.name));
 console.log(users.reduce((sum, u) => sum + u.age, 0));
-console.log(users.find((u) => u.age < 18)?.name, users.some((u) => u.age < 18), users.every((u) => u.age > 10));
+console.log(
+  users.find((u) => u.age < 18)?.name,
+  users.some((u) => u.age < 18),
+  users.every((u) => u.age > 10),
+);
 console.log([10, 1, 2].sort());
 console.log([10, 1, 2].sort((a, b) => a - b));
 console.log(['a b', 'c'].flatMap((s) => s.split(' ')));

@@ -24,27 +24,35 @@ status: 🔴 не начал
 
 ```ts
 class Money {
-  constructor(readonly amount: number, readonly currency: string) {} // amount in cents
+  // amount in cents
+  constructor(readonly amount: number, readonly currency: string) {}
   add(other: Money): Money {
-    if (other.currency !== this.currency) throw new Error('Currency mismatch');
+    if (other.currency !== this.currency)
+      throw new Error('Currency mismatch');
     return new Money(this.amount + other.amount, this.currency);
   }
 }
 
-class Order { // aggregate root
+class Order {
+  // aggregate root
   private items: OrderItem[] = [];
   private status: 'draft' | 'placed' = 'draft';
 
-  constructor(readonly id: string, readonly customerId: string) {} // other aggregate by id
+  // other aggregate by id
+  constructor(readonly id: string, readonly customerId: string) {}
 
   addItem(productId: string, qty: number, price: Money) {
-    if (this.status !== 'draft') throw new Error('Order is already placed');
+    if (this.status !== 'draft')
+      throw new Error('Order is already placed');
     if (qty <= 0) throw new Error('Quantity must be positive');
     this.items.push(new OrderItem(productId, qty, price));
   }
 
   total(): Money {
-    return this.items.reduce((sum, i) => sum.add(i.subtotal()), new Money(0, 'USD'));
+    return this.items.reduce(
+      (sum, i) => sum.add(i.subtotal()),
+      new Money(0, 'USD'),
+    );
   }
 }
 ```

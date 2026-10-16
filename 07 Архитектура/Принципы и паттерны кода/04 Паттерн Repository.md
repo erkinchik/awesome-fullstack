@@ -28,7 +28,10 @@ interface OrderRepository {
 // infrastructure layer: TypeORM details stay here
 @Injectable()
 export class TypeOrmOrderRepository implements OrderRepository {
-  constructor(@InjectRepository(OrderEntity) private readonly repo: Repository<OrderEntity>) {}
+  constructor(
+    @InjectRepository(OrderEntity)
+    private readonly repo: Repository<OrderEntity>,
+  ) {}
 
   async findById(id: string) {
     const row = await this.repo.findOne({ where: { id } });
@@ -37,7 +40,9 @@ export class TypeOrmOrderRepository implements OrderRepository {
 
   findUnpaidOlderThan(date: Date) {
     return this.repo
-      .find({ where: { status: 'unpaid', createdAt: LessThan(date) } })
+      .find({
+        where: { status: 'unpaid', createdAt: LessThan(date) },
+      })
       .then((rows) => rows.map(OrderMapper.toDomain));
   }
 

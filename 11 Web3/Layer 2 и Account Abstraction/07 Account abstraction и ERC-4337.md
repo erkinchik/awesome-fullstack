@@ -27,19 +27,42 @@ Account abstraction заменяет «аккаунт — это ключ» на
 ## Пример: отправка UserOperation в viem
 
 ```ts
-import { createBundlerClient, toCoinbaseSmartAccount } from 'viem/account-abstraction';
+import {
+  createBundlerClient,
+  toCoinbaseSmartAccount,
+} from 'viem/account-abstraction';
 
-const bundlerClient = createBundlerClient({ client: publicClient, transport: http(BUNDLER_URL) });
-const account = await toCoinbaseSmartAccount({ client: publicClient, owners: [owner], version: '1.1' });
+const bundlerClient = createBundlerClient({
+  client: publicClient,
+  transport: http(BUNDLER_URL),
+});
+const account = await toCoinbaseSmartAccount({
+  client: publicClient,
+  owners: [owner],
+  version: '1.1',
+});
 
 const hash = await bundlerClient.sendUserOperation({
   account,
-  calls: [   // two actions, one signature
-    { to: USDC, abi: erc20Abi, functionName: 'approve', args: [DEX, amount] },
-    { to: DEX, abi: dexAbi, functionName: 'swap', args: [USDC, WETH, amount] },
+  calls: [
+    // two actions, one signature
+    {
+      to: USDC,
+      abi: erc20Abi,
+      functionName: 'approve',
+      args: [DEX, amount],
+    },
+    {
+      to: DEX,
+      abi: dexAbi,
+      functionName: 'swap',
+      args: [USDC, WETH, amount],
+    },
   ],
 });
-const receipt = await bundlerClient.waitForUserOperationReceipt({ hash });
+const receipt = await bundlerClient.waitForUserOperationReceipt({
+  hash,
+});
 ```
 
 **Почему так:**

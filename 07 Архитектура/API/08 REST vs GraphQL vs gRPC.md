@@ -24,8 +24,13 @@ status: 🔴 не начал
 query {
   user(id: 42) {
     name
-    orders(limit: 3) { id total }
-    bonuses { balance }
+    orders(limit: 3) {
+      id
+      total
+    }
+    bonuses {
+      balance
+    }
   }
 }
 ```

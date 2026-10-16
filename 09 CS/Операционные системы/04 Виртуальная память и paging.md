@@ -24,8 +24,8 @@ status: 🔴 не начал
 ```ts
 const m = process.memoryUsage();
 console.log({
-  rss: m.rss,             // pages actually resident in physical RAM
-  heapUsed: m.heapUsed,   // memory used by JS objects inside V8 heap
+  rss: m.rss, // pages actually resident in physical RAM
+  heapUsed: m.heapUsed, // memory used by JS objects inside V8 heap
 });
 ```
 

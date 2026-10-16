@@ -23,19 +23,34 @@ status: 🔴 не начал
 ## Пример
 
 ```js
-async function load() { throw new Error('db down'); }
+async function load() {
+  throw new Error('db down');
+}
 
 async function noAwait() {
-  try { return load(); } catch { return 'fallback'; }
+  try {
+    return load();
+  } catch {
+    return 'fallback';
+  }
 }
 async function withAwait() {
-  try { return await load(); } catch { return 'fallback'; }
+  try {
+    return await load();
+  } catch {
+    return 'fallback';
+  }
 }
 withAwait().then((v) => console.log('withAwait:', v));
-noAwait().then((v) => console.log('noAwait:', v), (e) => console.log('noAwait rejected:', e.message));
+noAwait().then(
+  (v) => console.log('noAwait:', v),
+  (e) => console.log('noAwait rejected:', e.message),
+);
 
 try {
-  setTimeout(() => { throw new Error('boom'); }, 0);
+  setTimeout(() => {
+    throw new Error('boom');
+  }, 0);
 } catch {
   console.log('never printed');
 }

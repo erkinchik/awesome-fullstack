@@ -20,11 +20,19 @@ Workers нужны для CPU-задач на JS: обработка изобр�
 ## Пример
 
 ```js
-const { Worker, isMainThread, parentPort, workerData } = require('node:worker_threads');
+const {
+  Worker,
+  isMainThread,
+  parentPort,
+  workerData,
+} = require('node:worker_threads');
 const fib = (n) => (n < 2 ? n : fib(n - 1) + fib(n - 2));
 
 if (isMainThread) {
-  const tick = setInterval(() => console.log('main thread is alive'), 300);
+  const tick = setInterval(
+    () => console.log('main thread is alive'),
+    300,
+  );
   const worker = new Worker(__filename, { workerData: 40 });
   worker.on('message', (result) => {
     console.log('fib(40) =', result);

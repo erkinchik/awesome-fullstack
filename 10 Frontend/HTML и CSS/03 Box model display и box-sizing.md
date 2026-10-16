@@ -25,11 +25,25 @@ margin → border → padding → content (width × height)
 ## Пример
 
 ```css
-.a { box-sizing: content-box; width: 200px; padding: 20px; border: 5px solid; }
-.b { box-sizing: border-box;  width: 200px; padding: 20px; border: 5px solid; }
+.a {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid;
+}
+.b {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid;
+}
 
 /* the usual global reset */
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 ```
 
 **Почему так:**

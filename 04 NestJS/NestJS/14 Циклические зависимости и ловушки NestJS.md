@@ -26,14 +26,22 @@ status: 🔴 не начал
 // ❌ cycle: UsersService <-> OrdersService
 @Injectable()
 export class UsersService {
-  constructor(@Inject(forwardRef(() => OrdersService)) private orders: OrdersService) {}
+  constructor(
+    @Inject(forwardRef(() => OrdersService))
+    private orders: OrdersService,
+  ) {}
 }
 
 // ✅ extract the shared logic both services need
 @Injectable()
 export class UserOrdersService {
-  constructor(private users: UsersRepository, private orders: OrdersRepository) {}
-  async deleteUserWithOrders(id: string) { /* ... */ }
+  constructor(
+    private users: UsersRepository,
+    private orders: OrdersRepository,
+  ) {}
+  async deleteUserWithOrders(id: string) {
+    /* ... */
+  }
 }
 ```
 

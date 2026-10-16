@@ -38,7 +38,13 @@ const httpDuration = new client.Histogram({
 
 app.use((req, res, next) => {
   const end = httpDuration.startTimer();
-  res.on('finish', () => end({ method: req.method, route: req.route?.path ?? 'unknown', status: res.statusCode }));
+  res.on('finish', () =>
+    end({
+      method: req.method,
+      route: req.route?.path ?? 'unknown',
+      status: res.statusCode,
+    }),
+  );
   next();
 });
 

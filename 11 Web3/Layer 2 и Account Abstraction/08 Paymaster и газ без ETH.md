@@ -28,7 +28,9 @@ Paymaster — открытый контракт, поэтому решать, з
 // frontend: the bundler's paymaster sponsors gas (e.g. Pimlico supports this)
 const hash = await bundlerClient.sendUserOperation({
   account,
-  calls: [{ to: GAME, abi: gameAbi, functionName: 'claimReward', args: [] }],
+  calls: [
+    { to: GAME, abi: gameAbi, functionName: 'claimReward', args: [] },
+  ],
   paymaster: true,
 });
 ```

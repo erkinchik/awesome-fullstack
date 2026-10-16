@@ -27,13 +27,15 @@ status: 🔴 не начал
 ```ts
 // Unit: repository is a test double, no database
 repo.findOne.mockResolvedValue({ id: 1, email: 'a@test.com' });
-await expect(service.createUser({ email: 'a@test.com', password: 'x' }))
-  .rejects.toThrow(ConflictException);
+await expect(
+  service.createUser({ email: 'a@test.com', password: 'x' }),
+).rejects.toThrow(ConflictException);
 expect(repo.save).not.toHaveBeenCalled();
 
 // Integration: HTTP -> controller -> service -> real DB
 await request(app.getHttpServer())
-  .post('/users').send({ email: 'new@test.com', password: 'Password1!' })
+  .post('/users')
+  .send({ email: 'new@test.com', password: 'Password1!' })
   .expect(201);
 
 // E2E: a real browser (Playwright)

@@ -35,7 +35,10 @@ export class CatsModule {}
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot({ type: 'postgres', url: process.env.DATABASE_URL }),
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      url: process.env.DATABASE_URL,
+    }),
     CatsModule,
   ],
 })

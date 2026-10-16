@@ -29,14 +29,18 @@ status: 🔴 не начал
 
 ```ts
 // pages/product/ui/ProductPage.tsx
-import { AddToCart } from '@/features/add-to-cart';   // ✅ page -> feature (down)
-import { ProductCard } from '@/widgets/product-card'; // ✅ page -> widget (down)
+// ✅ page -> feature (down)
+import { AddToCart } from '@/features/add-to-cart';
+// ✅ page -> widget (down)
+import { ProductCard } from '@/widgets/product-card';
 
 // features/add-to-cart/ui/AddToCart.tsx
-import { Product } from '@/entities/product';         // ✅ feature -> entity (down)
-import { ProductPage } from '@/pages/product';        // ❌ feature -> page (up)
-import { AuthForm } from '@/features/auth';           // ❌ feature -> feature (same layer)
-import { cartApi } from '@/features/cart/api/cartApi'; // ❌ bypasses the public API
+import { Product } from '@/entities/product'; // ✅ feature -> entity (down)
+import { ProductPage } from '@/pages/product'; // ❌ feature -> page (up)
+// ❌ feature -> feature (same layer)
+import { AuthForm } from '@/features/auth';
+// ❌ bypasses the public API
+import { cartApi } from '@/features/cart/api/cartApi';
 ```
 
 **Почему так:**

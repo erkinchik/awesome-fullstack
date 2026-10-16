@@ -32,13 +32,29 @@ function SendUsdc({ to }: { to: Address }) {
   const receipt = useWaitForTransactionReceipt({ hash: write.data });
 
   if (!isConnected)
-    return <button onClick={() => connect.mutate({ connector: connectors[0] })}>Connect</button>;
+    return (
+      <button
+        onClick={() => connect.mutate({ connector: connectors[0] })}
+      >
+        Connect
+      </button>
+    );
 
   return (
     <>
-      <button disabled={write.isPending} onClick={() => write.mutate({
-        address: USDC, abi: erc20Abi, functionName: 'transfer', args: [to, 1_000_000n],
-      })}>Send 1 USDC</button>
+      <button
+        disabled={write.isPending}
+        onClick={() =>
+          write.mutate({
+            address: USDC,
+            abi: erc20Abi,
+            functionName: 'transfer',
+            args: [to, 1_000_000n],
+          })
+        }
+      >
+        Send 1 USDC
+      </button>
       {write.isPending && <p>Confirm in your wallet…</p>}
       {receipt.isLoading && <p>Waiting for the block…</p>}
       {receipt.isSuccess && <p>Done</p>}

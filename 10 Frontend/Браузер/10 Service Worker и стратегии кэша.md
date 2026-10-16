@@ -26,19 +26,25 @@ status: 🔴 не начал
 
 ```js
 self.addEventListener('fetch', (event) => {
-  event.respondWith((async () => {
-    const cache = await caches.open('runtime-v1');
-    const cached = await cache.match(event.request);
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open('runtime-v1');
+      const cached = await cache.match(event.request);
 
-    const update = fetch(event.request).then((res) => {
-      cache.put(event.request, res.clone()); // body can be read only once
-      return res;
-    });
-    // keep the worker alive until the cache is updated
-    event.waitUntil(update.catch((err) => console.warn('revalidate failed', event.request.url, err)));
+      const update = fetch(event.request).then((res) => {
+        cache.put(event.request, res.clone()); // body can be read only once
+        return res;
+      });
+      // keep the worker alive until the cache is updated
+      event.waitUntil(
+        update.catch((err) =>
+          console.warn('revalidate failed', event.request.url, err),
+        ),
+      );
 
-    return cached || update;
-  })());
+      return cached || update;
+    })(),
+  );
 });
 ```
 

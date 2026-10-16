@@ -27,7 +27,10 @@ async handle(cmd: CreateOrderCommand) {
   const order = Order.create(cmd);
   await this.dataSource.transaction(async (m) => {
     await m.save(order);
-    await m.save(Outbox, { event: 'order_created', payload: order.toEvent() });
+    await m.save(Outbox, {
+      event: 'order_created',
+      payload: order.toEvent(),
+    });
   });
 }
 
@@ -36,14 +39,17 @@ async handle(cmd: CreateOrderCommand) {
 async project(@Payload() e: OrderCreatedEvent) {
   await this.readDb.query(
     `INSERT INTO order_summaries (id, customer_name, total, items_count, status)
-     VALUES ($1, $2, $3, $4, 'pending') ON CONFLICT (id) DO NOTHING`,
+   VALUES ($1, $2, $3, $4, 'pending') ON CONFLICT (id) DO NOTHING`,
     [e.orderId, e.customerName, e.total, e.items.length],
   );
 }
 
 // query side: one flat SELECT, no joins
 getSummary(id: string) {
-  return this.readDb.query('SELECT * FROM order_summaries WHERE id = $1', [id]);
+  return this.readDb.query(
+    'SELECT * FROM order_summaries WHERE id = $1',
+    [id],
+  );
 }
 ```
 

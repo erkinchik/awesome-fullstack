@@ -30,9 +30,13 @@ const visibleTodos = computed(() =>
 );
 
 // side effect with explicit source and old value
-watch(userId, async (id, oldId) => {
-  user.value = await fetchUser(id);
-}, { immediate: true });
+watch(
+  userId,
+  async (id, oldId) => {
+    user.value = await fetchUser(id);
+  },
+  { immediate: true },
+);
 
 // auto-tracked: userId is read before await, so it is tracked
 watchEffect(async () => {

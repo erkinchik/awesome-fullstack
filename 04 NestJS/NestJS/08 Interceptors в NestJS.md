@@ -25,14 +25,21 @@ status: 🔴 не начал
 ```ts
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {
-  intercept(ctx: ExecutionContext, next: CallHandler): Observable<unknown> {
+  intercept(
+    ctx: ExecutionContext,
+    next: CallHandler,
+  ): Observable<unknown> {
     const startedAt = Date.now();
     const { method, url } = ctx.switchToHttp().getRequest();
 
     return next.handle().pipe(
       timeout(5000),
       map((data) => ({ data })),
-      tap(() => this.logger.log(`${method} ${url} ${Date.now() - startedAt}ms`)),
+      tap(() =>
+        this.logger.log(
+          `${method} ${url} ${Date.now() - startedAt}ms`,
+        ),
+      ),
     );
   }
 }

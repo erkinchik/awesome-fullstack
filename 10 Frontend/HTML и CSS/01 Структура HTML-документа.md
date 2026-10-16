@@ -20,22 +20,27 @@ status: 🔴 не начал
 ```html
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Каталог</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script defer src="/app.js"></script>
-</head>
-<body>
-  <button data-product-id="42" data-action="add-to-cart">В корзину</button>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Каталог</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <button data-product-id="42" data-action="add-to-cart">
+      В корзину
+    </button>
+  </body>
 </html>
 ```
 
 ```js
 btn.dataset.productId; // "42" — always a string
-btn.dataset.action;    // "add-to-cart"
+btn.dataset.action; // "add-to-cart"
 ```
 
 **Почему так:**

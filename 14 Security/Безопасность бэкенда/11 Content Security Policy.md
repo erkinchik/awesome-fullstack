@@ -25,19 +25,26 @@ CSP — второй слой защиты. Экранирование выво�
 ```ts
 app.use((req, res, next) => {
   res.locals.nonce = crypto.randomBytes(16).toString('base64');
-  res.setHeader('Content-Security-Policy', [
-    `script-src 'nonce-${res.locals.nonce}' 'strict-dynamic'`,
-    "object-src 'none'",
-    "base-uri 'none'",
-    "frame-ancestors 'none'",
-  ].join('; '));
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      `script-src 'nonce-${res.locals.nonce}' 'strict-dynamic'`,
+      "object-src 'none'",
+      "base-uri 'none'",
+      "frame-ancestors 'none'",
+    ].join('; '),
+  );
   next();
 });
 ```
 
 ```html
-<script nonce="{{nonce}}" src="/app.js"></script>  <!-- runs -->
-<script>stealToken()</script>                       <!-- injected, blocked -->
+<script nonce="{{nonce}}" src="/app.js"></script>
+<!-- runs -->
+<script>
+  stealToken()
+</script>
+<!-- injected, blocked -->
 ```
 
 **Почему так:**

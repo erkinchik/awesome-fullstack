@@ -34,9 +34,11 @@ await this.dataSource.transaction(async (tx) => {
 // Worker (BullMQ) consumes outbox events
 async reindex(productId: string): Promise<void> {
   const product = await this.products.findOneOrFail(productId);
-  const chunks = splitProduct(product);                  // title + attributes + description
+  // title + attributes + description
+  const chunks = splitProduct(product);
   const vectors = await this.embedder.embed(chunks.map((c) => c.text), 'document');
-  await this.chunks.replaceForSource(productId, chunks, vectors); // delete old + insert new
+  // delete old + insert new
+  await this.chunks.replaceForSource(productId, chunks, vectors);
 }
 ```
 

@@ -24,17 +24,24 @@ status: 🔴 не начал
 ```tsx
 type State = { error: string | null };
 
-async function updateName(prev: State, formData: FormData): Promise<State> {
+async function updateName(
+  prev: State,
+  formData: FormData,
+): Promise<State> {
   const error = await saveName(String(formData.get('name')));
   return { error };
 }
 
 function NameForm() {
-  const [state, formAction, isPending] = useActionState(updateName, { error: null });
+  const [state, formAction, isPending] = useActionState(updateName, {
+    error: null,
+  });
   return (
     <form action={formAction}>
       <input name="name" />
-      <button disabled={isPending}>{isPending ? 'Saving...' : 'Save'}</button>
+      <button disabled={isPending}>
+        {isPending ? 'Saving...' : 'Save'}
+      </button>
       {state.error && <p>{state.error}</p>}
     </form>
   );

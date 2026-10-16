@@ -25,8 +25,14 @@ status: 🔴 не начал
 const client = await pool.connect();
 try {
   await client.query('BEGIN');
-  await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [100, 1]);
-  await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [100, 2]);
+  await client.query(
+    'UPDATE accounts SET balance = balance - $1 WHERE id = $2',
+    [100, 1],
+  );
+  await client.query(
+    'UPDATE accounts SET balance = balance + $1 WHERE id = $2',
+    [100, 2],
+  );
   await client.query('COMMIT');
 } catch (err) {
   await client.query('ROLLBACK');

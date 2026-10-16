@@ -26,13 +26,16 @@ class Semaphore {
   constructor(private free: number) {}
 
   async acquire(): Promise<void> {
-    if (this.free > 0) { this.free--; return; }
+    if (this.free > 0) {
+      this.free--;
+      return;
+    }
     await new Promise<void>((resolve) => this.waiters.push(resolve));
   }
 
   release(): void {
     const next = this.waiters.shift();
-    if (next) next();          // hand the slot directly to the next waiter
+    if (next) next(); // hand the slot directly to the next waiter
     else this.free++;
   }
 }
@@ -40,8 +43,11 @@ class Semaphore {
 const sem = new Semaphore(5);
 async function fetchItem(id: string) {
   await sem.acquire();
-  try { return await fetch(`https://api.example.com/items/${id}`); }
-  finally { sem.release(); }
+  try {
+    return await fetch(`https://api.example.com/items/${id}`);
+  } finally {
+    sem.release();
+  }
 }
 ```
 

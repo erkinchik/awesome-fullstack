@@ -25,9 +25,11 @@ status: 🔴 не начал
 
 ```ts
 // deopt.js
-function add(a, b) { return a + b; }
+function add(a, b) {
+  return a + b;
+}
 for (let i = 0; i < 1e6; i++) add(i, 1); // hot, always small integers
-add('x', 1);                              // the bet breaks
+add('x', 1); // the bet breaks
 ```
 
 ```

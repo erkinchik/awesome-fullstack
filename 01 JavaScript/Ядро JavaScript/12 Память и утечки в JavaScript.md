@@ -27,14 +27,24 @@ const { EventEmitter } = require('node:events');
 const bus = new EventEmitter();
 class LeakyPoller {
   handle() {}
-  start() { bus.on('tick', this.handle.bind(this)); }
-  stop() { bus.off('tick', this.handle.bind(this)); } // a new function every call
+  start() {
+    bus.on('tick', this.handle.bind(this));
+  }
+  stop() {
+    bus.off('tick', this.handle.bind(this));
+  } // a new function every call
 }
 class FixedPoller {
-  constructor() { this.handle = this.handle.bind(this); } // bind once
+  constructor() {
+    this.handle = this.handle.bind(this);
+  } // bind once
   handle() {}
-  start() { bus.on('tick', this.handle); }
-  stop() { bus.off('tick', this.handle); }
+  start() {
+    bus.on('tick', this.handle);
+  }
+  stop() {
+    bus.off('tick', this.handle);
+  }
 }
 const leaky = new LeakyPoller();
 leaky.start();

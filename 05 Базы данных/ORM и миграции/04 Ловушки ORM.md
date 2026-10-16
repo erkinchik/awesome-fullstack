@@ -24,12 +24,12 @@ TypeOrmModule.forRoot({
   url: process.env.DATABASE_URL,
   autoLoadEntities: true,
   synchronize: process.env.NODE_ENV !== 'production',
-  logging: ['query', 'error'],   // shows every SQL statement, helps catch N+1
+  logging: ['query', 'error'], // shows every SQL statement, helps catch N+1
 });
 
 @Entity()
 class User {
-  @Column() fullName: string;    // was: name
+  @Column() fullName: string; // was: name
 }
 ```
 

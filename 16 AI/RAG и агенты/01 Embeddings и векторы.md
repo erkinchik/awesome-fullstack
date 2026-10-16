@@ -22,14 +22,29 @@ status: 🔴 не начал
 ```ts
 const res = await fetch('https://ai.mongodb.com/v1/embeddings', {
   method: 'POST',
-  headers: { Authorization: `Bearer ${process.env.VOYAGE_API_KEY}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify({ model: 'voyage-4', input: ['тёплая куртка до -20'], input_type: 'query' }),
+  headers: {
+    Authorization: `Bearer ${process.env.VOYAGE_API_KEY}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'voyage-4',
+    input: ['тёплая куртка до -20'],
+    input_type: 'query',
+  }),
 });
-const { data } = (await res.json()) as { data: { embedding: number[] }[] };
+const { data } = (await res.json()) as {
+  data: { embedding: number[] }[];
+};
 
 function cosine(a: number[], b: number[]): number {
-  let dot = 0, na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] ** 2; nb += b[i] ** 2; }
+  let dot = 0,
+    na = 0,
+    nb = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    na += a[i] ** 2;
+    nb += b[i] ** 2;
+  }
   return dot / (Math.sqrt(na) * Math.sqrt(nb));
 }
 ```

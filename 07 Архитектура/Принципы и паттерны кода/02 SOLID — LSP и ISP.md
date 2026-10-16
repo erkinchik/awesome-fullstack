@@ -23,13 +23,25 @@ status: 🔴 не начал
 // ❌ Square breaks the Rectangle contract
 class Rectangle {
   constructor(protected w: number, protected h: number) {}
-  setWidth(w: number) { this.w = w; }
-  setHeight(h: number) { this.h = h; }
-  area() { return this.w * this.h; }
+  setWidth(w: number) {
+    this.w = w;
+  }
+  setHeight(h: number) {
+    this.h = h;
+  }
+  area() {
+    return this.w * this.h;
+  }
 }
 class Square extends Rectangle {
-  setWidth(w: number) { this.w = w; this.h = w; }
-  setHeight(h: number) { this.w = h; this.h = h; }
+  setWidth(w: number) {
+    this.w = w;
+    this.h = w;
+  }
+  setHeight(h: number) {
+    this.w = h;
+    this.h = h;
+  }
 }
 function stretch(r: Rectangle) {
   r.setWidth(5);
@@ -37,20 +49,33 @@ function stretch(r: Rectangle) {
   return r.area(); // expects 20, Square returns 16
 }
 // ✅ no inheritance: both implement a shared read-only contract
-interface Shape { area(): number; }
+interface Shape {
+  area(): number;
+}
 ```
 
 ## Пример: ISP
 
 ```ts
 // ❌ a robot is forced to implement eat()
-interface Worker { work(): void; eat(): void; }
+interface Worker {
+  work(): void;
+  eat(): void;
+}
 
 // ✅ small focused interfaces
-interface Workable { work(): void; }
-interface Feedable { eat(): void; }
-class Human implements Workable, Feedable { /* ... */ }
-class Robot implements Workable { /* ... */ }
+interface Workable {
+  work(): void;
+}
+interface Feedable {
+  eat(): void;
+}
+class Human implements Workable, Feedable {
+  /* ... */
+}
+class Robot implements Workable {
+  /* ... */
+}
 ```
 
 **Почему так:** квадрат математически — прямоугольник, но по поведению нет. Код, написанный для `Rectangle`, ждёт, что ширина и высота меняются независимо. Наследование — это про совместимость поведения, а не про «является» в жизни.

@@ -21,16 +21,20 @@ status: 🔴 не начал
 
 ```ts
 await ch.prefetch(10); // at most 10 unacked messages per consumer
-await ch.consume('emails', async (msg) => {
-  if (!msg) return;                       // consumer was cancelled by the broker
-  try {
-    await sendEmail(JSON.parse(msg.content.toString()));
-    ch.ack(msg);
-  } catch (err) {
-    console.error('email failed', msg.properties.messageId, err);
-    ch.nack(msg, false, false);
-  }
-}, { noAck: false });
+await ch.consume(
+  'emails',
+  async (msg) => {
+    if (!msg) return; // consumer was cancelled by the broker
+    try {
+      await sendEmail(JSON.parse(msg.content.toString()));
+      ch.ack(msg);
+    } catch (err) {
+      console.error('email failed', msg.properties.messageId, err);
+      ch.nack(msg, false, false);
+    }
+  },
+  { noAck: false },
+);
 ```
 
 **Почему так:**

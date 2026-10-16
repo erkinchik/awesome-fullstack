@@ -31,7 +31,12 @@ status: 🔴 не начал
 function Controlled() {
   const [name, setName] = useState('');
   console.log('render');
-  return <input value={name} onChange={(e) => setName(e.target.value.toUpperCase())} />;
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value.toUpperCase())}
+    />
+  );
 }
 
 function Uncontrolled() {

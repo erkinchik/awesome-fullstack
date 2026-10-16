@@ -25,8 +25,12 @@ class OrderService {
 }
 
 // ✅ depends on abstractions, receives them from outside
-interface OrderRepository { save(order: Order): Promise<void>; }
-interface PaymentGateway { charge(amount: number): Promise<void>; }
+interface OrderRepository {
+  save(order: Order): Promise<void>;
+}
+interface PaymentGateway {
+  charge(amount: number): Promise<void>;
+}
 
 class OrderService {
   constructor(
@@ -41,7 +45,10 @@ class OrderService {
 }
 
 // test: no database, no network
-const service = new OrderService(new InMemoryOrderRepository(), new FakePaymentGateway());
+const service = new OrderService(
+  new InMemoryOrderRepository(),
+  new FakePaymentGateway(),
+);
 ```
 
 **Почему так:**

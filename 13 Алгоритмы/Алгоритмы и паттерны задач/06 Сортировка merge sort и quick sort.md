@@ -33,17 +33,19 @@ function mergeSort(arr) {
   const left = mergeSort(arr.slice(0, mid));
   const right = mergeSort(arr.slice(mid));
   const out = [];
-  let i = 0, j = 0;
+  let i = 0,
+    j = 0;
   while (i < left.length && j < right.length) {
-    out.push(left[i] <= right[j] ? left[i++] : right[j++]); // <= keeps it stable
+    // <= keeps it stable
+    out.push(left[i] <= right[j] ? left[i++] : right[j++]);
   }
   return out.concat(left.slice(i), right.slice(j));
 }
 mergeSort([5, 2, 9, 1, 5, 6]); // [1, 2, 5, 5, 6, 9]
 
-[10, 1, 2].sort();                 // [1, 10, 2]  compared as strings
-[10, 1, 2].sort((a, b) => a - b);  // [1, 2, 10]
-[3, 1, 2].sort((a, b) => a > b);   // [3, 1, 2]  boolean comparator is broken
+[10, 1, 2].sort(); // [1, 10, 2]  compared as strings
+[10, 1, 2].sort((a, b) => a - b); // [1, 2, 10]
+[3, 1, 2].sort((a, b) => a > b); // [3, 1, 2]  boolean comparator is broken
 ```
 
 **Почему так:**

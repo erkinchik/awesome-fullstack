@@ -28,11 +28,16 @@ await ch.assertExchange('orders', 'direct', { durable: true });
 await ch.assertQueue('billing', { durable: true });
 await ch.bindQueue('billing', 'orders', 'order.created');
 
-ch.publish('orders', 'order.created', Buffer.from(JSON.stringify(event)), {
-  persistent: true,          // deliveryMode 2: written to disk
-  messageId: event.id,       // lets consumers deduplicate
-});
-await ch.waitForConfirms();  // rejects if the broker nacked a message
+ch.publish(
+  'orders',
+  'order.created',
+  Buffer.from(JSON.stringify(event)),
+  {
+    persistent: true, // deliveryMode 2: written to disk
+    messageId: event.id, // lets consumers deduplicate
+  },
+);
+await ch.waitForConfirms(); // rejects if the broker nacked a message
 ```
 
 **Почему так:**

@@ -23,17 +23,25 @@ import { randomUUID } from 'node:crypto';
 
 const logger = pino({
   level: process.env.LOG_LEVEL ?? 'info',
-  redact: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.cardNumber'],
+  redact: [
+    'req.headers.authorization',
+    'req.headers.cookie',
+    '*.password',
+    '*.cardNumber',
+  ],
 });
 
-app.use(pinoHttp({
-  logger,
-  genReqId: (req, res) => {
-    const id = (req.headers['x-request-id'] as string) ?? randomUUID();
-    res.setHeader('x-request-id', id);
-    return id;
-  },
-}));
+app.use(
+  pinoHttp({
+    logger,
+    genReqId: (req, res) => {
+      const id =
+        (req.headers['x-request-id'] as string) ?? randomUUID();
+      res.setHeader('x-request-id', id);
+      return id;
+    },
+  }),
+);
 
 app.post('/orders', async (req, res) => {
   req.log.info({ orderId: 'o_17', amount: 100 }, 'order created');
